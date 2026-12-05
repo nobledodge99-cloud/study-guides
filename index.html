@@ -451,6 +451,27 @@ text-align:center;
 .scope-chip{font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.03em;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;}
 .scope-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
 .result-course{font-family:var(--mono);font-size:0.66rem;color:#8a8578;margin-bottom:2px;}
+
+/* ---- Suggestions ---- */
+#sugg-btn{font-family:var(--mono);font-size:0.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:4px;cursor:pointer;}
+#sugg-btn:hover{background:var(--accent-dim);}
+#sugg-overlay{position:fixed;inset:0;z-index:950;background:rgba(27,43,38,0.35);display:none;align-items:flex-start;justify-content:center;padding:8vh 20px 20px;overflow-y:auto;}
+#sugg-overlay.open{display:flex;}
+#sugg-panel{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,0.25);padding:20px 22px 22px;}
+#sugg-panel h2{margin:0 0 4px;font-size:1.25rem;}
+#sugg-panel .sub{font-size:0.88rem;color:#5c574c;margin:0 0 14px;}
+#sugg-panel label{display:block;font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);margin:12px 0 4px;}
+#sugg-panel input,#sugg-panel select,#sugg-panel textarea{width:100%;font-family:var(--serif);font-size:0.98rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:9px 10px;}
+#sugg-panel textarea{min-height:120px;resize:vertical;}
+#sugg-panel input:focus,#sugg-panel select:focus,#sugg-panel textarea:focus{outline:2px solid var(--accent-dim);border-color:var(--accent);}
+#sugg-panel .opt{color:#8a8578;text-transform:none;letter-spacing:0;}
+#sugg-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}
+.sugg-actions{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;}
+#sugg-send{font-family:var(--mono);font-size:0.85rem;background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:4px;cursor:pointer;}
+#sugg-send:disabled{opacity:0.55;cursor:default;}
+#sugg-cancel{font-family:var(--mono);font-size:0.8rem;background:var(--accent-dim);color:var(--ink);border:1px solid var(--line);padding:9px 14px;border-radius:4px;cursor:pointer;}
+#sugg-msg{font-family:var(--mono);font-size:0.8rem;color:var(--accent);}
+#sugg-msg.err{color:#a33a2a;}
 </style>
 </head>
 <body>
@@ -461,6 +482,7 @@ text-align:center;
 </div>
 <div class="header-actions">
 <button id="search-btn">Search all guides <kbd>Ctrl/&#8984; F</kbd></button>
+<button id="sugg-btn">Suggestions</button>
 <button id="copy-btn">Copy site link</button>
 <span id="copy-feedback"></span>
 </div>
@@ -873,6 +895,38 @@ text-align:center;
 </div>
 </div>
 
+<!-- Suggestions modal -->
+<div id="sugg-overlay">
+<div id="sugg-panel" role="dialog" aria-labelledby="sugg-title">
+<h2 id="sugg-title">Suggestions &amp; requests</h2>
+<p class="sub">Spot an error, want a new guide, or have an idea to make the site better? Send it here.</p>
+<form id="sugg-form" autocomplete="off">
+<label for="sugg-name">Your name</label>
+<input id="sugg-name" required maxlength="80" placeholder="So I know who to thank">
+<label for="sugg-email">Email <span class="opt">(optional, only if you want a reply)</span></label>
+<input id="sugg-email" type="email" maxlength="120">
+<label for="sugg-type">Type</label>
+<select id="sugg-type">
+<option>Feature or idea</option>
+<option>Request a new guide</option>
+<option>Error or typo in a guide</option>
+<option>Something is broken</option>
+<option>Other</option>
+</select>
+<label for="sugg-page">Which guide or page? <span class="opt">(optional)</span></label>
+<input id="sugg-page" maxlength="160" placeholder="e.g. GI II Exam 1 Pathology Cheat Sheet">
+<label for="sugg-text">Your suggestion</label>
+<textarea id="sugg-text" required maxlength="2000"></textarea>
+<input id="sugg-hp" tabindex="-1" aria-hidden="true" name="website">
+<div class="sugg-actions">
+<button type="submit" id="sugg-send">Send</button>
+<button type="button" id="sugg-cancel">Close</button>
+<span id="sugg-msg"></span>
+</div>
+</form>
+</div>
+</div>
+
 <script>
 const btn = document.getElementById('copy-btn');
 const feedback = document.getElementById('copy-feedback');
@@ -1165,6 +1219,47 @@ toggle.setAttribute('aria-expanded', String(willOpen));
       const items = Array.from(resultsEl.querySelectorAll('.result-item'));
       items[activeIndex]?.click();
     }
+  });
+})();
+
+/* =========================================================
+   Suggestions form -> Google Sheet (Apps Script web app)
+   Paste your Apps Script "Web app" URL below.
+   ========================================================= */
+(function(){
+  const SUGGESTIONS_URL = 'https://script.google.com/macros/s/AKfycbxGwxJhHRsR4r3y7tc8MhDhueSzv_Nt5zTcQYbkQSgXGkICZznJNd4s5EAFhUgZ6sI/exec';
+  const overlay = document.getElementById('sugg-overlay');
+  const form = document.getElementById('sugg-form');
+  const msg = document.getElementById('sugg-msg');
+  const sendBtn = document.getElementById('sugg-send');
+  const $ = id => document.getElementById(id);
+  function open(){ overlay.classList.add('open'); msg.textContent=''; msg.className=''; setTimeout(()=>$('sugg-name').focus(),50); }
+  function close(){ overlay.classList.remove('open'); }
+  $('sugg-btn').addEventListener('click', open);
+  $('sugg-cancel').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+  try { const n = localStorage.getItem('omsii-sugg-name'); if (n) $('sugg-name').value = n; } catch(e) {}
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('sugg-hp').value) return; // bot trap
+    if (SUGGESTIONS_URL.indexOf('PASTE_') === 0) { msg.className='err'; msg.textContent='Suggestions are not connected yet.'; return; }
+    let last = 0; try { last = +sessionStorage.getItem('omsii-sugg-t') || 0; } catch(e) {}
+    if (Date.now() - last < 20000) { msg.className='err'; msg.textContent='Please wait a few seconds before sending another.'; return; }
+    sendBtn.disabled = true; msg.className=''; msg.textContent='Sending…';
+    const body = new URLSearchParams({
+      name: $('sugg-name').value.trim(), email: $('sugg-email').value.trim(),
+      type: $('sugg-type').value, page: $('sugg-page').value.trim(),
+      text: $('sugg-text').value.trim(), from: location.href
+    });
+    try {
+      await fetch(SUGGESTIONS_URL, { method:'POST', mode:'no-cors', body });
+      try { localStorage.setItem('omsii-sugg-name', $('sugg-name').value.trim()); sessionStorage.setItem('omsii-sugg-t', String(Date.now())); } catch(e) {}
+      $('sugg-text').value=''; $('sugg-page').value='';
+      msg.textContent='Sent. Thank you!';
+      setTimeout(close, 1400);
+    } catch(err) { msg.className='err'; msg.textContent='Could not send. Check your connection and try again.'; }
+    sendBtn.disabled = false;
   });
 })();
 </script>
