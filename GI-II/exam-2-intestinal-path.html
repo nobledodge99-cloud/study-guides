@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intestinal Pathology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ee;--cream-card:#fffdf8;--forest-dark:#1f3d2c;--forest:#2f5540;--sage:#7c9885;--sage-light:#e8efe6;--border:#d9d0bd;--accent:#b5602f;--text-main:#2b2620;--text-soft:#6b6357;--correct:#2f7a4a;--incorrect:#b23a2e;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Lora',serif;background:var(--cream);color:var(--text-main);line-height:1.55;}
+  .back-btn{position:fixed;top:18px;left:18px;z-index:70;background:var(--cream-card);border:1px solid var(--border);color:var(--forest-dark);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;padding:8px 14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .back-btn:hover{background:var(--sage-light);}
+  .header{background:var(--forest-dark);color:var(--cream);padding:56px 24px 30px;text-align:center;}
+  .header h1{font-size:1.8rem;margin:0 0 8px;font-weight:700;}
+  .header p{margin:0;color:var(--sage-light);font-family:'IBM Plex Mono',monospace;font-size:.82rem;}
+  .top-contents{max-width:820px;margin:26px auto 0;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:18px 26px;}
+  .top-contents b{font-family:'IBM Plex Mono',monospace;font-size:.8rem;text-transform:uppercase;color:var(--forest);}
+  .top-contents ul{columns:2;margin:10px 0 0;padding-left:20px;}
+  .top-contents li{margin-bottom:6px;font-size:.92rem;}
+  .top-contents a{color:var(--text-main);text-decoration:none;}
+  .top-contents a:hover{color:var(--accent);text-decoration:underline;}
+  .sidenav-toggle{position:fixed;right:0;top:140px;z-index:70;background:var(--forest);color:var(--cream);border:none;font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:10px;writing-mode:vertical-rl;cursor:pointer;border-radius:8px 0 0 8px;}
+  .sidenav-panel{position:fixed;right:-250px;top:0;height:100vh;width:230px;background:var(--cream-card);border-left:1px solid var(--border);box-shadow:-2px 0 8px rgba(0,0,0,.08);z-index:69;padding:80px 18px 18px;transition:right .25s ease;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+  .sidenav-panel.open{right:0;}
+  .sidenav-panel a{color:var(--forest-dark);text-decoration:none;font-size:.85rem;padding:6px 8px;border-radius:6px;}
+  .sidenav-panel a:hover,.sidenav-panel a.active{background:var(--sage-light);font-weight:600;}
+  .container{max-width:900px;margin:0 auto;padding:20px 20px 80px;}
+  section.card{background:var(--cream-card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  section.card h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--forest-dark);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:0;}
+  section.card h3{font-family:'IBM Plex Mono',monospace;font-size:.86rem;text-transform:uppercase;color:var(--accent);margin:22px 0 8px;letter-spacing:.02em;}
+  section.card p,section.card li{font-size:.94rem;}
+  section.card ul{padding-left:22px;margin:6px 0;}
+  .hi{background:#fdf0d5;padding:1px 4px;border-radius:3px;}
+  .callout{background:var(--sage-light);border:1px solid var(--sage);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:.9rem;}
+  .callout.warn{background:#fbeee4;border-color:#d9a781;}
+  .callout b.lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--forest);margin-bottom:4px;}
+  .callout.warn b.lbl{color:var(--accent);}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;background:#f1e3c4;color:#8a5a14;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:4px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.85rem;background:var(--cream-card);}
+  table th{background:var(--forest);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.66rem;text-transform:uppercase;padding:8px 10px;text-align:left;border:1px solid var(--forest-dark);}
+  table td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;}
+  table tr:nth-child(even) td{background:#f5f0e5;}
+  .tw{overflow-x:auto;}
+  .figure{text-align:center;margin:14px 0;}
+  .figure img{cursor:zoom-in;max-width:100%;height:auto;max-height:430px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px;}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text-soft);margin-top:6px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#f5f0e5;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;}
+  .quiz-mini-header{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;color:var(--forest);margin:0 0 6px;}
+  .quiz-q{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fffefb;}
+  .quiz-q p{margin:0 0 8px;font-weight:600;}
+  .quiz-choice{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;color:var(--text-main);}
+  .quiz-choice:hover{background:var(--sage-light);}
+  .quiz-choice.correct{background:#dff0e4;border-color:var(--correct);}
+  .quiz-choice.incorrect{background:#f8e1de;border-color:var(--incorrect);}
+  .quiz-choice:disabled{cursor:default;}
+  .quiz-explain{display:none;margin-top:8px;font-size:.88rem;background:var(--sage-light);border-left:3px solid var(--forest);padding:8px 12px;border-radius:4px;}
+  details.ans{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:#fffefb;}
+  details.ans summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--forest);}
+  .practice{border-top:2px dashed var(--sage);margin-top:24px;padding-top:4px}
+  .score{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--forest-dark);}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}.top-contents ul{columns:1;}section.card{padding:20px 16px;}.header{padding-top:64px;}.header h1{font-size:1.45rem;}}
+</style>
+<!--FC1--><style>
+.fc-foot{margin:36px 0 10px;text-align:center}
+.fc-badge{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(31,61,44,.3)}
+.fc-badge:hover{background:var(--forest-dark)}
+.fc-badge span{background:var(--cream);color:var(--forest-dark);border-radius:999px;padding:1px 9px;font-weight:600}
+.fc-ov{position:fixed;inset:0;background:rgba(31,61,44,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.fc-ov.on{display:flex}
+.fc-box{background:var(--cream);border:1px solid var(--border);border-radius:14px;width:min(680px,100%);max-height:96vh;overflow:auto;padding:16px 18px;font-family:'Lora',serif;color:var(--text-main)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fc-top b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;color:var(--forest)}
+.fc-x{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1rem;color:var(--text-soft)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{border:1px solid var(--border);background:var(--cream-card);border-radius:999px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;cursor:pointer;color:var(--text-main)}
+.fc-chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fc-card{min-height:230px;border:1px solid var(--border);border-radius:12px;background:var(--cream-card);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:1.05rem;line-height:1.5;text-align:center;user-select:none}
+.fc-card.back{background:var(--sage-light);border-color:var(--sage);font-size:.98rem;text-align:left}
+.fc-lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;text-align:center}
+.fc-card.back .fc-lab{text-align:left}
+.fc-card b{color:var(--forest-dark)}
+.fc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fc-row button{font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid var(--border);background:var(--cream-card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--text-main)}
+.fc-row .fc-ok{background:var(--correct);color:#fff;border-color:var(--correct)}
+.fc-row .fc-no{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.fc-row .sp{flex:1}
+.fc-prog{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--text-soft)}
+</style><!--/FC1-->
+<style>.rd{color:#b3261e}details.pq{margin-top:22px;border:1px dashed var(--sage);border-radius:10px;padding:6px 14px;background:#fffefb}details.pq>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--forest);padding:6px 0}.score{margin:6px 0}</style>
+</head><body>
+<a href="../index.html" class="back-btn">&larr; Back to Study Guides</a>
+<div class="header"><h1>Intestinal Pathology</h1><p>Built from Dr. McCuen's pathology video lecture series (5 parts), slides and student study guide &middot; GI II &middot; Exam 2</p></div>
+<div class="top-contents"><b>Contents</b><ul><li><a href="#sec-cong">1. Congenital Disorders of the Intestine</a></li><li><a href="#sec-obs">2. Structural Disorders: Bowel Obstruction</a></li><li><a href="#sec-div">3. Diverticulosis and Diverticulitis</a></li><li><a href="#sec-isch">4. Ischemic Bowel Disease</a></li><li><a href="#sec-vasc">5. Angiodysplasia and Hemorrhoids</a></li><li><a href="#sec-mal">6. Malabsorption Disorders</a></li><li><a href="#sec-inf">7. Infectious Enterocolitis: How to Classify</a></li><li><a href="#sec-path">8. Key Pathogens: Cholera, Salmonella, E. coli, Norovirus, Giardia</a></li><li><a href="#sec-acute">9. Pseudomembranous Colitis, Appendicitis and Peritonitis</a></li><li><a href="#sec-sum">10. High-Yield Summary Table</a></li></ul></div>
+<button class="sidenav-toggle" id="sidenavToggle">&#9776; Sections</button>
+<div class="sidenav-panel" id="sidenavPanel"><a href="#sec-cong">Congenital</a><a href="#sec-obs">Bowel Obstruction</a><a href="#sec-div">Diverticular Disease</a><a href="#sec-isch">Ischemic Bowel</a><a href="#sec-vasc">Angiodysplasia & Hemorrhoids</a><a href="#sec-mal">Malabsorption</a><a href="#sec-inf">Infectious Enterocolitis</a><a href="#sec-path">Pathogens</a><a href="#sec-acute">C. difficile, Appendicitis, Peritonitis</a><a href="#sec-sum">High-Yield Summary</a></div>
+<div class="container">
+<div class="callout" style="margin-top:0"><b class="lbl">How this guide is built</b>Built from the lecture slides, narration and the student study guide answer key. Practice questions sit in a collapsed tab at the end of each section; the last section is a high-yield summary table.</div>
+<section class="card" id="sec-cong"><h2>1. Congenital Disorders of the Intestine</h2>
+<div class="tw"><table><thead><tr><th>Disorder</th><th>Key points</th></tr></thead><tbody>
+<tr><td><b>Intestinal (duodenal) atresia</b></td><td>A segment fails to develop, leaving a <b>disconnected lumen</b> (duodenum to small intestine). <b>1 in 6000 births; associated with Down syndrome.</b> Incomplete atresia leaves <b>stenosis</b> from dense fibrous thickening; can also be acquired from inflammatory scarring.</td></tr>
+<tr><td><b>Malrotation</b></td><td>Improper rotation of intestines as they return to the abdomen. <b>Ladd bands</b> (peritoneal connective tissue) are characteristic and can cause <b>obstruction or volvulus</b> with ischemia. Treatment: <b>Ladd procedure</b> (untwist, divide bands, widen mesenteric base).</td></tr>
+<tr><td><b>Meckel diverticulum</b></td><td><b>True diverticulum</b> (all three layers) of the <b>ileum</b>, a remnant of the <b>vitelline (omphalomesenteric) duct</b> that failed to regress (the duct attaches to the distal ileum). <b>Rule of 2s:</b> 2% of population, ~2 inches long, within 2 feet of the ileocecal valve, 2:1 male:female, diagnosed by age 2, 2 types of ectopic tissue (<b>gastric or pancreatic</b>). Usually asymptomatic; <b>gastric tissue causes ulceration and bleeding</b>; excision is curative.</td></tr>
+<tr><td><b>Hirschsprung disease</b></td><td><b>Functional obstruction</b> from absent ganglion cells (<b>congenital aganglionic megacolon</b>). 1 in 5000 live births; <b>male:female 4:1</b>; 10% Down syndrome, 5% neurologic deficits. <b>Neural crest cells fail to migrate</b>; <b>RET proto-oncogene</b> association. Aganglionic distal segment cannot relax, so the proximal colon dilates (<b>megacolon</b>). Short-segment (rectosigmoid) or long-segment. <b>First sign: failure to pass meconium</b>; distension, bilious vomiting. Diagnosis: <b>biopsy</b> showing absent ganglion cells with <b>enlarged, numerous submucosal nerves</b>. Treatment: resect the aganglionic segment.</td></tr>
+</tbody></table></div>
+<h3>Abdominal wall defects</h3>
+<div class="tw"><table><thead><tr><th></th><th>Omphalocele</th><th>Gastroschisis</th></tr></thead><tbody>
+<tr><td>Location</td><td><b>Midline</b></td><td><b>Lateral</b> to the midline</td></tr>
+<tr><td>Peritoneal sac</td><td><b>Covered by a sac</b></td><td><b>No sac</b></td></tr>
+<tr><td>Associations</td><td>Cardiac and renal malformations, chromosomal abnormalities</td><td>More common; usually isolated</td></tr>
+</tbody></table></div>
+<p>Both have intestines outside the abdomen; treatment is corrective surgery.</p>
+</section>
+<section class="card" id="sec-obs"><h2>2. Structural Disorders: Bowel Obstruction</h2>
+<h3>Types of obstruction</h3>
+<ul>
+<li><b>Mechanical:</b> luminal narrowing (atresia, stricture, inflammation, tumor); objects (fecalith, gallstone, foreign body, parasite); <b>extrinsic causes: hernia, adhesions, intussusception, volvulus</b>.</li>
+<li><b>Functional (ileus):</b> neurologic or muscular failure of peristalsis with no physical blockage; after abdominal surgery, systemic illness or infection; also Hirschsprung disease.</li>
+</ul>
+<h3>Progression</h3>
+<p>Backup and distension &rarr; &uarr; luminal pressure &rarr; <b>venous congestion</b>, edema, inflammation &rarr; <b>arterial compromise and ischemia</b> &rarr; infarction &rarr; <b>perforation</b> &rarr; peritonitis, sepsis.</p>
+<div class="tw"><table><thead><tr><th>Cause</th><th>Key points</th></tr></thead><tbody>
+<tr><td><b>Hernia</b></td><td>Protrusion of a serous peritoneal sac (with bowel) through a weak abdominal wall; <b>most common cause of obstruction worldwide</b>. <b>Inguinal</b> (most common overall, men), <b>femoral</b> (women), <b>umbilical</b> (infants/children). <b>Reducible</b> (most common, painless) &rarr; <b>incarcerated</b> (irreducible, painful) &rarr; <b>strangulated</b> (ischemia, intense pain). Monitor; surgery if symptomatic.</td></tr>
+<tr><td><b>Adhesion</b></td><td>Fibrous bridges between bowel segments, usually after <b>surgery</b> (also infection, peritoneal inflammation). Often asymptomatic; surgery for obstruction is <b>less ideal because surgery can create new adhesions</b>.</td></tr>
+<tr><td><b>Intussusception</b></td><td><b>Telescoping</b> of one segment into another. <b>Most common cause of obstruction in children under 2</b>; idiopathic or after viral infection (<b>rotavirus</b>). Adults: a <b>lead point</b> such as a tumor. Treatment: <b>air contrast enema</b> (diagnostic and therapeutic), then surgery. Target/bullseye on imaging.</td></tr>
+<tr><td><b>Volvulus</b></td><td><b>Twisting around the mesenteric attachment.</b> Children: small intestine; adults: <b>sigmoid colon or cecum</b>. Causes: high-fiber diet, chronic constipation, <b>Chagas disease</b>. Plain film: <b>coffee bean</b> sign. Treatment: colonoscopy/sigmoidoscopy to untwist, or surgery.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-div"><h2>3. Diverticulosis and Diverticulitis</h2>
+<div class="tw"><table><thead><tr><th></th><th>Diverticulosis</th><th>Diverticulitis</th></tr></thead><tbody>
+<tr><td>What</td><td>Acquired <b>pseudo (false) diverticula</b>: outpouchings of <b>mucosa and submucosa</b> through the muscularis propria (not all three layers)</td><td>Uncommon <b>infectious/inflammatory complication</b> of diverticulosis</td></tr>
+<tr><td>Who</td><td>Over 60; <b>Western cultures</b></td><td>&mdash;</td></tr>
+<tr><td>Pathogenesis</td><td><b>Low-fiber diet</b> &rarr; less stool bulk &rarr; more peristaltic contraction &rarr; &uarr; intraluminal pressure &rarr; herniation at weak points where <b>nerves/arteries penetrate</b> the muscularis. <b>Sigmoid colon</b> (strongest contractions). <b>Regularly spaced</b> because weak points are regularly spaced.</td><td><b>Impacted fecalith</b> in a diverticulum &rarr; obstructed lymphatics/vessels &rarr; local ischemia &rarr; infection &rarr; <b>abscess or perforation</b> (peritonitis, sepsis)</td></tr>
+<tr><td>Presentation</td><td>Usually asymptomatic; discomfort, constipation, <b>painless rectal bleeding</b>; incidental on colonoscopy (holes in wall); barium enema shows small outpouchings</td><td><b>Left lower quadrant pain, fever, leukocytosis</b></td></tr>
+<tr><td>Management</td><td><b>High-fiber diet</b>; surgery only in severe cases</td><td><b>Barium enema and colonoscopy contraindicated</b> (perforation); antibiotics and rest; <b>emergency surgery if perforation</b></td></tr>
+</tbody></table></div>
+<p>Colonoscopy is useful after recovery to confirm diverticula and exclude other causes.</p>
+</section>
+<section class="card" id="sec-isch"><h2>4. Ischemic Bowel Disease</h2>
+<ul>
+<li><b>Mechanism:</b> decreased blood flow &rarr; oxygen starvation. If restored, may reverse; if persistent &rarr; infarction, necrosis, gangrene, perforation, sepsis.</li>
+<li><b>Ischemic colitis:</b> most common, ~<b>70 years</b>, F &gt; M; cramping, abdominal pain, bloody diarrhea that mimics other bowel disease (diagnosis delayed). The <b>mucosa</b> is hit first (highest metabolic demand, farthest from the mesenteric supply).</li>
+</ul>
+<h3>Watershed zones</h3>
+<p>Ends of arterial territories with the least redundant supply: <b>splenic flexure</b> (superior and inferior mesenteric arteries) and <b>rectosigmoid junction</b> (inferior mesenteric, pudendal, iliac).</p>
+<div class="tw"><table><thead><tr><th>Depth</th><th>Pattern</th></tr></thead><tbody>
+<tr><td><b>Mucosal / mural</b></td><td>Mucosa only, or mucosa + submucosa; <b>hypoperfusion</b> (ischemic colitis)</td></tr>
+<tr><td><b>Transmural</b></td><td>All three layers; <b>acute vascular obstruction</b> (acute mesenteric ischemia); most severe</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th></th><th>Causes</th><th>Morphology</th></tr></thead><tbody>
+<tr><td><b>Acute: hypoperfusion</b></td><td>Cardiac failure, shock, dehydration, vasoconstrictor drugs (diffuse watershed injury)</td><td>Dusky, hemorrhagic, edematous bowel; sloughed mucosa with neutrophil <b>pseudomembrane</b></td></tr>
+<tr><td><b>Acute: obstruction</b></td><td><b>Thrombosis/embolism</b> (atherosclerosis at mesenteric origin; emboli from heart/aorta), rare <b>mesenteric venous thrombosis</b> (hypercoagulable states), mechanical (volvulus, intussusception)</td><td>Focal severe infarction</td></tr>
+<tr><td><b>Chronic</b></td><td><b>Atherosclerosis</b> (most common), radiation enterocolitis, CMV</td><td><b>"Withering" (atrophic) crypts</b> with lamina propria fibrosis. Mimics IBD (bloody stools, pain, food avoidance, weight loss); can progress to acute infarction after plaque rupture.</td></tr>
+</tbody></table></div>
+<div class="callout"><b class="lbl">Reperfusion injury</b>Restoring flow can cause <b>more damage than the ischemia</b> (free radicals, inflammation, leakage of bacterial products into circulation), especially in mucosal or mural ischemia.</div>
+</section>
+<section class="card" id="sec-vasc"><h2>5. Angiodysplasia and Hemorrhoids</h2>
+<div class="tw"><table><thead><tr><th></th><th>Angiodysplasia</th><th>Hemorrhoids</th></tr></thead><tbody>
+<tr><td>What</td><td><b>Dilated, tortuous mucosal and submucosal vessels</b> with thin walls; age-related malformation</td><td><b>Venous</b> dilation of internal or external hemorrhoidal plexus; dilated veins, <b>thrombosis</b></td></tr>
+<tr><td>Who/cause</td><td>&gt;60 years, &lt;1% of adults</td><td>Increased venous pressure: <b>straining, pregnancy/labor, portal hypertension</b></td></tr>
+<tr><td>Bleeding</td><td>Accounts for <b>20% of lower GI bleeds in older adults</b>; intermittent to massive; often occult</td><td><b>Painless bright red</b> bleeding (internal) or <b>painful</b> (external, differing innervation); <b>can mimic colorectal cancer</b>, so exclude cancer; prolapse</td></tr>
+<tr><td>Site</td><td>Often colon (anywhere in GI tract)</td><td>Anorectal</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-mal"><h2>6. Malabsorption Disorders</h2>
+<p><b>Normal absorption:</b> luminal enzymes break down macromolecules &rarr; brush-border terminal digestion &rarr; transepithelial transport &rarr; blood or <b>lymphatics (lipids)</b>. Malabsorption can disrupt any step. <b>Hallmark: steatorrhea</b> (fatty, frothy, greasy yellowish stool), plus diarrhea, weight loss, and nutrient-specific deficits.</p>
+<div class="tw"><table><thead><tr><th>Disease</th><th>Pathogenesis</th><th>Key morphology/clinical</th></tr></thead><tbody>
+<tr><td><b>Lactase deficiency</b></td><td>Lactase (brush-border enzyme) breaks lactose into glucose and galactose. Undigested lactose is fermented by bacteria (gas, acid: flatulence, pain) and draws water in (<b>osmotic diarrhea</b>). <b>Congenital:</b> rare, gene mutation, explosive diarrhea in infants (use lactose-free/soy formula). <b>Acquired:</b> common, downregulated expression with reduced milk intake; higher in Asian and African American populations.</td><td>Normal histology</td></tr>
+<tr><td><b>Celiac disease</b></td><td>Immune-mediated gluten hypersensitivity (duodenum/jejunum). Gluten &rarr; gliadin &rarr; <b>deamidated by tissue transglutaminase 2 (TG2)</b> &rarr; peptides bind <b>HLA-DQ2 (~90%) or DQ8</b> on antigen-presenting cells &rarr; CD4<sup>+</sup> T cells and plasma cells (<b>anti-TG2 IgA</b>) &rarr; CD8<sup>+</sup> T cells attack epithelium &rarr; brush-border loss.</td><td><b>Villous atrophy, crypt hyperplasia, intraepithelial CD8<sup>+</sup> lymphocytes.</b> Adult: 30-60 years, F &gt; M (iron deficiency), <b>dermatitis herpetiformis</b> in 10%. Childhood: 6-24 months, F = M, arthritis, anemia, delayed puberty. Dx: histology + <b>TG2 serology</b>; <b>HLA-DQ2/8 negative rules it out</b>. Risk of <b>T-cell lymphoma (EATL)</b>. Treat: <b>gluten-free diet</b>.</td></tr>
+<tr><td><b>Environmental enteric dysfunction (EED)</b>, formerly tropical sprue</td><td>B<sub>12</sub> and folate malabsorption in under-resourced, poorly sanitary regions (>150 million children); likely chronic pathogen exposure; cause unknown.</td><td>Macrocytic anemia, malnutrition, stunting. Shortened villi, crypt hyperplasia, intraepithelial lymphocytes (celiac-like) but <b>across the whole small intestine</b>; <b>not gluten-responsive</b>. Treat with antibiotics and supplements (do not reverse).</td></tr>
+<tr><td><b>Abetalipoproteinemia</b></td><td>Mutated <b>microsomal triglyceride transfer protein (MTP)</b>: lipid not transferred to apolipoprotein B in ER &rarr; intracellular lipid accumulation, low plasma apoB, poor absorption of <b>fat-soluble vitamins A, D, E, K</b>.</td><td>Infants: failure to thrive, steatorrhea. <b>Acanthocytes</b> (spiky red cells) on smear.</td></tr>
+<tr><td><b>Whipple disease</b></td><td>Gram-positive actinomycete <b><i>Tropheryma whipplei</i></b>; macrophages engulf bacteria and accumulate in lamina propria and mesenteric nodes &rarr; <b>lymphatic obstruction</b>.</td><td><b>Foamy, PAS-positive, acid-fast-negative macrophages.</b> Men 40-50 of northern European descent (10:1), soil/animal exposure. Diarrhea, weight loss, arthralgia/arthritis, lymphadenopathy, neurologic, cardiac, pulmonary disease. <b>Mycobacterial infection looks similar but is acid-fast positive.</b></td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-inf"><h2>7. Infectious Enterocolitis: How to Classify</h2>
+<p>Classify by <b>source</b>, <b>mode of damage</b>, and <b>pattern of diarrhea</b>.</p>
+<div class="tw"><table><thead><tr><th>Source</th><th>Pathogens</th></tr></thead><tbody>
+<tr><td><b>Bacterial</b></td><td><i>Vibrio cholerae</i>, <i>Campylobacter</i>, <i>Shigella</i>, <i>Salmonella</i>, <i>Yersinia</i>, <i>E. coli</i></td></tr>
+<tr><td><b>Viral</b></td><td>Norovirus, rotavirus, adenovirus, SARS-CoV-2</td></tr>
+<tr><td><b>Parasitic</b></td><td><i>Ascaris</i>, <i>Strongyloides</i>, <i>Necator</i>, <i>Trichuris</i>, <i>Enterobius</i>, schistosomiasis, cestodes, <i>Entamoeba</i>, <i>Giardia</i>, <i>Cryptosporidium</i></td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>Mode of damage</th><th>Mechanism</th><th>Diarrhea</th><th>Examples</th></tr></thead><tbody>
+<tr><td><b>Secretion</b></td><td>Pathogen increases fluid/electrolyte secretion</td><td><b>Secretory</b></td><td><i>V. cholerae</i>, ETEC</td></tr>
+<tr><td><b>Invasion/inflammation</b></td><td>Mucosal invasion, immune-mediated damage</td><td><b>Exudative</b></td><td><i>Campylobacter</i>, <i>Shigella</i>, <i>Salmonella</i>, <i>Yersinia</i>, EIEC, <i>Strongyloides</i>, <i>Trichuris</i>, schistosomiasis, <i>Entamoeba</i></td></tr>
+<tr><td><b>Epithelial injury</b></td><td>Direct damage by virus or toxin</td><td>Secretory (EHEC exudative)</td><td>Norovirus, rotavirus, EPEC, EHEC, EAEC</td></tr>
+<tr><td><b>Malabsorption</b></td><td>Pathogen competes for nutrients or impairs absorption</td><td><b>Malabsorptive</b></td><td><i>Giardia</i>, <i>Cryptosporidium</i>, cestodes</td></tr>
+<tr><td><b>Mechanical</b></td><td>Obstruction or attachment</td><td>Minimal to none</td><td><i>Ascaris</i>, <i>Necator</i>, <i>Enterobius</i></td></tr>
+</tbody></table></div>
+<h3>Patterns of diarrhea</h3>
+<ul>
+<li><b>Secretory:</b> watery; <b>persists with fasting</b>.</li>
+<li><b>Malabsorptive:</b> fatty (steatorrhea); <b>relieved by fasting</b> (fats come from food).</li>
+<li><b>Exudative:</b> purulent or bloody; <b>persists with fasting</b>.</li>
+<li>Some parasitic infections cause no diarrhea.</li>
+</ul>
+</section>
+<section class="card" id="sec-path"><h2>8. Key Pathogens: Cholera, Salmonella, E. coli, Norovirus, Giardia</h2>
+<div class="tw"><table><thead><tr><th>Pathogen</th><th>Pathogenesis</th><th>Pearls</th></tr></thead><tbody>
+<tr><td><b><i>Vibrio cholerae</i></b> (gram-negative)</td><td>Fecal-oral, contaminated water. <b>Cholera toxin B subunits bind GM1 ganglioside</b>; A subunit enters cytosol, activates the G protein (ADP-ribosylation) &rarr; <b>adenylate cyclase &uarr; cAMP</b> &rarr; opens <b>CFTR</b> &rarr; chloride and water secretion.</td><td><b>Secretory diarrhea</b>, <b>unremarkable histology</b> (no enterocyte destruction)</td></tr>
+<tr><td><b><i>Salmonella</i></b></td><td>Fecal-oral. <b>Salmonellosis</b> (<i>S. enteritidis</i>): undercooked meat, poultry, eggs, milk; infects enterocytes and <b>M cells over Peyer patches</b> in terminal ileum &rarr; inflammation, enlarged Peyer patches/nodes. <b>Typhoid</b> (<i>S. typhi/paratyphi</i>): low-resource regions (India, Mexico, Pakistan, Haiti) and travelers; bacteria <b>engulfed by macrophages but not killed</b> &rarr; systemic spread, splenic enlargement.</td><td><b>Exudative diarrhea</b> (invasion/inflammation)</td></tr>
+<tr><td><b>ETEC</b></td><td>Fecal-oral; <b>toxin-mediated like cholera</b></td><td><b>Traveler's diarrhea</b>; secretory</td></tr>
+<tr><td><b>EPEC</b></td><td>Non-invasive, non-toxigenic; <b>attaching and effacing (A/E) lesions</b> flatten microvilli</td><td>Young children (~2 years); secretory</td></tr>
+<tr><td><b>EHEC</b></td><td>Beef, milk, vegetables; A/E lesions plus <b>Shiga-like toxin</b> &rarr; cell death</td><td><b>Hemolytic uremic syndrome (HUS)</b>; hemorrhage and necrosis; exudative (exception)</td></tr>
+<tr><td><b>EIEC</b></td><td>Invades enterocytes; fecal-oral or contact</td><td>Dysentery-like; neutrophils; exudative</td></tr>
+<tr><td><b>EAEC</b></td><td>Layers on enterocytes, forms <b>biofilm</b>, secretes enterotoxins</td><td>Secretory</td></tr>
+<tr><td><b>Norovirus</b></td><td>ssRNA icosahedral virus; <b>most common cause of diarrhea worldwide</b>; outbreaks in schools, hospitals, nursing homes; proliferates in enterocytes &rarr; lysis</td><td>Nonspecific histology: immune infiltrate, crypt hypertrophy; secretory</td></tr>
+<tr><td><b><i>Giardia lamblia</i></b></td><td>Flagellated protozoan, <b>most common parasitic pathogen</b>; cyst and trophozoite; contaminated water, <b>chlorine-resistant</b>; adheres to epithelium, competes for nutrients, downregulates brush-border enzymes</td><td><b>Malabsorptive, fatty</b> diarrhea</td></tr>
+</tbody></table></div>
+<h3>Other associations</h3>
+<div class="tw"><table><thead><tr><th>Pathogen</th><th>Association</th></tr></thead><tbody>
+<tr><td><i>Campylobacter</i></td><td>Poultry; <b>Guillain-Barr&eacute; syndrome</b></td></tr>
+<tr><td><i>Shigella</i></td><td>Dysentery</td></tr>
+<tr><td><i>Yersinia</i></td><td><b>Mimics appendicitis</b>; dense immune infiltrates, epithelial erosion</td></tr>
+<tr><td>Rotavirus, adenovirus</td><td>Pediatric</td></tr>
+<tr><td>SARS-CoV-2</td><td>50% report GI symptoms</td></tr>
+<tr><td><i>Ascaris</i></td><td>Physical obstruction</td></tr>
+<tr><td><i>Strongyloides</i></td><td>Autoinfection, peripheral eosinophilia</td></tr>
+<tr><td><i>Necator duodenale</i></td><td>Iron-deficiency anemia</td></tr>
+<tr><td><i>Trichuris</i></td><td>Rectal prolapse</td></tr>
+<tr><td><i>Enterobius</i></td><td>Perianal pruritus</td></tr>
+<tr><td>Schistosomiasis</td><td>Eggs cause granulomatous inflammation</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-acute"><h2>9. Pseudomembranous Colitis, Appendicitis and Peritonitis</h2>
+<h3>Pseudomembranous colitis (<i>Clostridioides difficile</i>)</h3>
+<ul>
+<li><b>Antibiotics</b> disrupt the microbiome &rarr; <i>C. difficile</i> overgrowth &rarr; toxin damages epithelium and neutrophils.</li>
+<li><b>Gross:</b> tan-green shiny <b>pseudomembrane</b>. <b>Micro:</b> <b>volcano lesion</b> (dilated crypt erupting neutrophils).</li>
+<li>Common in <b>hospitals</b>; severe: <b>toxic megacolon</b>. Dx: <b><i>C. difficile</i> antigen in stool + histology</b>.</li>
+</ul>
+<h3>Acute appendicitis</h3>
+<ul>
+<li>Appendix = normal diverticulum of the cecum; adolescents and young adults.</li>
+<li><b>Pathogenesis:</b> rising intraluminal pressure &rarr; venous outflow compromised &rarr; inflammation, ischemia, ulceration, necrosis; <b>50-80% from luminal obstruction</b> (fecalith, gallstone, tumor, worms). Low-fiber diet &rarr; firm stool and fecaliths.</li>
+<li><b>Clinical:</b> periumbilical pain moving to the RLQ (<b>McBurney sign</b>), nausea, fever, leukocytosis; young and elderly may present atypically. <b>Diagnosis: neutrophils in the muscularis propria.</b> Treatment: <b>appendectomy</b>.</li>
+<li>Complications: perforation &rarr; peritonitis, sepsis, death; liver abscess, portal vein thrombosis.</li>
+</ul>
+<h3>Peritonitis</h3>
+<ul>
+<li>Inflammation of the peritoneum from <b>bacteria</b> (perforation of intestines or biliary tract: appendicitis, diverticulitis, ischemia) or <b>chemical irritation</b> (acute hemorrhagic pancreatitis enzymes, bile, gastric acid; foreign material from surgery causing granulomas/scarring).</li>
+<li>Purulent exudate; can form <b>subhepatic or subdiaphragmatic abscesses</b>.</li>
+</ul>
+</section>
+<section class="card" id="sec-sum"><h2>10. High-Yield Summary Table</h2>
+<div class="tw"><table><thead><tr><th>If you see&hellip;</th><th>Think&hellip;</th><th>Key pearl</th></tr></thead><tbody>
+<tr><td>Failure to pass meconium, megacolon</td><td>Hirschsprung disease</td><td>Absent ganglion cells; RET; neural crest</td></tr>
+<tr><td>Rule of 2s, ectopic gastric tissue</td><td>Meckel diverticulum</td><td>True diverticulum; vitelline duct; bleeding</td></tr>
+<tr><td>Down syndrome with duodenal obstruction</td><td>Duodenal atresia</td><td>1 in 6000</td></tr>
+<tr><td>Ladd bands</td><td>Malrotation</td><td>Volvulus risk; Ladd procedure</td></tr>
+<tr><td>Midline defect with sac</td><td>Omphalocele</td><td>Associated anomalies</td></tr>
+<tr><td>Lateral defect, no sac</td><td>Gastroschisis</td><td>Usually isolated</td></tr>
+<tr><td>Obstruction in a child under 2; bullseye</td><td>Intussusception</td><td>Air enema; adult: lead point tumor</td></tr>
+<tr><td>Coffee bean sign</td><td>Sigmoid volvulus</td><td>Chagas, constipation</td></tr>
+<tr><td>Regularly spaced pouches in sigmoid, over 60</td><td>Diverticulosis</td><td>False diverticula; low fiber</td></tr>
+<tr><td>LLQ pain + fever + leukocytosis</td><td>Diverticulitis</td><td>No barium enema or colonoscopy</td></tr>
+<tr><td>Bloody diarrhea in an older patient, splenic flexure</td><td>Ischemic colitis</td><td>Watershed; reperfusion injury</td></tr>
+<tr><td>Withering crypts and fibrosis</td><td>Chronic ischemia</td><td>Atherosclerosis; mimics IBD</td></tr>
+<tr><td>Older adult occult GI bleed</td><td>Angiodysplasia</td><td>20% of lower GI bleeds</td></tr>
+<tr><td>Painless bright red blood</td><td>Internal hemorrhoid</td><td>Portal hypertension; exclude cancer</td></tr>
+<tr><td>Villous atrophy, crypt hyperplasia, CD8 IELs, HLA-DQ2</td><td>Celiac disease</td><td>Anti-TG2; dermatitis herpetiformis; EATL</td></tr>
+<tr><td>Foamy PAS+ AFB&minus; macrophages</td><td>Whipple disease</td><td><i>T. whipplei</i>; lymphatic block</td></tr>
+<tr><td>Acanthocytes + steatorrhea in an infant</td><td>Abetalipoproteinemia</td><td>MTP; apoB</td></tr>
+<tr><td>Poor sanitation, B<sub>12</sub>/folate, stunting</td><td>Environmental enteric dysfunction</td><td>Whole small bowel, not gluten</td></tr>
+<tr><td>Rice-water diarrhea, no histology</td><td>Cholera</td><td>cAMP, CFTR</td></tr>
+<tr><td>Traveler's diarrhea</td><td>ETEC</td><td>Toxin; secretory</td></tr>
+<tr><td>Bloody diarrhea + HUS</td><td>EHEC</td><td>Shiga-like toxin</td></tr>
+<tr><td>Typhoid</td><td><i>Salmonella typhi</i></td><td>Macrophage spread</td></tr>
+<tr><td>Fatty diarrhea from contaminated stream water</td><td><i>Giardia</i></td><td>Chlorine resistant</td></tr>
+<tr><td>Volcano lesion after antibiotics</td><td><i>C. difficile</i></td><td>Toxic megacolon</td></tr>
+<tr><td>Periumbilical pain to RLQ, McBurney</td><td>Appendicitis</td><td>Neutrophils in muscularis propria</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="fc-foot"><button class="fc-badge" id="fcOpen">&#127183; Flashcards <span id="fcN"></span></button></div>
+<div class="fc-ov" id="fcOv"><div class="fc-box" role="dialog" aria-label="Flashcards">
+<div class="fc-top"><b>Flashcards &middot; lecture wording</b><button class="fc-x" id="fcX" aria-label="Close">&times;</button></div>
+<div class="fc-chips" id="fcChips"></div>
+<div class="fc-card" id="fcCard"></div>
+<div class="fc-row"><button id="fcPrev">&larr; Prev</button><button id="fcFlip">Flip</button><button id="fcNext">Next &rarr;</button><span class="sp"></span><span class="fc-prog" id="fcProg"></span></div>
+<div class="fc-row"><button class="fc-no" id="fcMiss">Missed</button><button class="fc-ok" id="fcGot">Got it</button><span class="sp"></span><button id="fcShuf">Shuffle</button><button id="fcRev">Review missed</button><button id="fcRst">Reset</button></div>
+</div></div>
+</div>
+<script>
+const QS=[{"s": "sec-cong", "q": "A newborn fails to pass meconium and has a distended abdomen. A rectal biopsy would most likely show what?", "c": ["Absent ganglion cells with enlarged submucosal nerves", "Foamy PAS-positive macrophages", "Villous blunting with CD8 lymphocytes", "Heterotopic gastric mucosa", "Neutrophilic crypt abscesses"], "a": 0, "e": "Hirschsprung disease: neural crest cells fail to migrate (RET)."}, {"s": "sec-cong", "q": "A 2-year-old has painless rectal bleeding. Which finding explains this?", "c": ["Absent myenteric plexus", "Ectopic gastric mucosa in an ileal true diverticulum", "Pancreatic enzyme deficiency", "Telescoping bowel", "Dilated veins in the anal canal"], "a": 1, "e": "Meckel diverticulum; rule of 2s."}, {"s": "sec-cong", "q": "Which defect is midline and covered by a peritoneal sac?", "c": ["Gastroschisis", "Hirschsprung disease", "Omphalocele", "Malrotation", "Duodenal atresia"], "a": 2, "e": "Gastroschisis is lateral with no sac."}, {"s": "sec-obs", "q": "A 9-month-old has colicky pain, red currant stool and a recent rotavirus illness. What is the most likely diagnosis and treatment?", "c": ["Volvulus; colonoscopy", "Hernia; observation", "Adhesion; surgery", "Intussusception; air contrast enema", "Malrotation; Ladd procedure"], "a": 3, "e": "Intussusception is the most common obstruction under 2."}, {"s": "sec-obs", "q": "A coffee bean sign on abdominal film in an elderly constipated patient suggests what?", "c": ["Intussusception", "Diverticulitis", "Ischemic colitis", "Hernia", "Sigmoid volvulus"], "a": 4, "e": "Twisting around the mesenteric attachment."}, {"s": "sec-obs", "q": "Why is surgery less desirable for adhesion-related obstruction?", "c": ["Surgery can create new adhesions", "Adhesions are malignant", "Adhesions bleed", "Surgery cannot access them", "Adhesions are always asymptomatic"], "a": 0, "e": "Adhesions commonly follow surgery."}, {"s": "sec-obs", "q": "Which hernia is the most common overall and is more prevalent in men?", "c": ["Femoral", "Inguinal", "Umbilical", "Hiatal", "Incisional"], "a": 1, "e": "Femoral hernias are more common in women."}, {"s": "sec-div", "q": "Which statement about diverticulosis is correct?", "c": ["It involves all three layers", "It is a congenital condition", "It involves mucosa and submucosa herniating through weak points where vessels penetrate", "It usually occurs in the ascending colon", "It requires surgery"], "a": 2, "e": "False diverticula in the sigmoid colon from low fiber."}, {"s": "sec-div", "q": "A patient with LLQ pain, fever and leukocytosis has diverticulitis. Which test should be avoided?", "c": ["CT scan", "Blood cultures", "Antibiotics", "Barium enema or colonoscopy during the acute episode", "Complete blood count"], "a": 3, "e": "Risk of perforation."}, {"s": "sec-div", "q": "Diverticulitis most commonly begins with what event?", "c": ["Mucosal polyp", "Arterial thrombosis", "Viral infection", "Hirschsprung disease", "Impacted fecalith in a diverticulum"], "a": 4, "e": "Leads to ischemia, infection, abscess or perforation."}, {"s": "sec-isch", "q": "Which colonic region is a classic watershed zone?", "c": ["Splenic flexure", "Cecum", "Transverse colon midpoint", "Hepatic flexure", "Descending colon"], "a": 0, "e": "Also the rectosigmoid junction."}, {"s": "sec-isch", "q": "A 72-year-old woman develops bloody diarrhea after hypotension. Which finding is most likely?", "c": ["Transmural infarction from embolus", "Mucosal/mural ischemia in a watershed area", "Granulomas", "Villous atrophy", "Pseudomembrane from toxin"], "a": 1, "e": "Hypoperfusion causes mucosal or mural ischemia."}, {"s": "sec-isch", "q": "Which histologic finding suggests chronic ischemia?", "c": ["Foamy macrophages", "Volcano lesions", "Withering crypts with fibrosis", "Intraepithelial lymphocytes with villous atrophy", "Granulomas"], "a": 2, "e": "Chronic ischemia mimics IBD."}, {"s": "sec-isch", "q": "Why can restoring blood flow worsen ischemic injury?", "c": ["Thrombosis", "Vasospasm", "Antibody formation", "Reactive oxygen species and inflammation cause reperfusion injury", "Bacterial toxin release only"], "a": 3, "e": "Often worse than the original injury."}, {"s": "sec-vasc", "q": "Which finding differentiates angiodysplasia from hemorrhoids?", "c": ["Painless bright red blood", "Portal hypertension", "Pregnancy", "Thrombosed veins", "It occurs in older adults, often in the colon, with occult bleeding"], "a": 4, "e": "Hemorrhoids are venous dilation from increased pressure."}, {"s": "sec-vasc", "q": "Which condition is associated with hemorrhoids?", "c": ["Portal hypertension", "Celiac disease", "Whipple disease", "Hirschsprung disease", "Meckel diverticulum"], "a": 0, "e": "Also straining and pregnancy; exclude colorectal cancer."}, {"s": "sec-mal", "q": "A man has diarrhea, arthralgias, lymphadenopathy and biopsy showing foamy PAS-positive macrophages that are acid-fast negative. What is the diagnosis?", "c": ["Mycobacterium avium infection", "Whipple disease", "Celiac disease", "Giardiasis", "Abetalipoproteinemia"], "a": 1, "e": "Tropheryma whipplei causes lymphatic obstruction."}, {"s": "sec-mal", "q": "Which triad characterizes celiac disease histologically?", "c": ["Granulomas, fibrosis, strictures", "Foamy macrophages, PAS positivity", "Villous atrophy, crypt hyperplasia and intraepithelial lymphocytes", "Neutrophils, volcano lesion", "Dilated vessels, thrombosis"], "a": 2, "e": "Treat with gluten-free diet."}, {"s": "sec-mal", "q": "Which genotype result essentially rules out celiac disease?", "c": ["Positive anti-TG2 IgA", "Positive HLA-DQ2", "CD8 lymphocytosis", "Negative HLA-DQ2/DQ8", "Villous atrophy"], "a": 3, "e": "A positive test does not confirm disease."}, {"s": "sec-mal", "q": "A child has steatorrhea and spiky red blood cells. Which defect is responsible?", "c": ["Lactase gene", "TG2", "RET", "Chloride channel", "Microsomal triglyceride transfer protein"], "a": 4, "e": "Abetalipoproteinemia causes apoB deficiency and acanthocytes."}, {"s": "sec-mal", "q": "Which feature distinguishes environmental enteric dysfunction from celiac disease?", "c": ["Damage spans the small intestine and does not respond to gluten avoidance", "Anti-TG2 positivity", "HLA-DQ2", "Dermatitis herpetiformis", "Foamy macrophages"], "a": 0, "e": "Both show blunted villi and intraepithelial lymphocytes."}, {"s": "sec-inf", "q": "Which diarrhea pattern is relieved by fasting?", "c": ["Secretory", "Malabsorptive", "Exudative", "Cholera-like", "Viral secretory"], "a": 1, "e": "Fat comes from food; secretory and exudative persist."}, {"s": "sec-inf", "q": "Which pathogen causes malabsorption by competing for nutrients and reducing brush-border enzymes?", "c": ["Vibrio cholerae", "Norovirus", "Giardia lamblia", "Ascaris", "Shigella"], "a": 2, "e": "Fatty diarrhea from contaminated water."}, {"s": "sec-inf", "q": "Which pathogen is mostly associated with mechanical damage?", "c": ["Salmonella", "ETEC", "Norovirus", "Ascaris lumbricoides", "Giardia"], "a": 3, "e": "Parasitic obstruction."}, {"s": "sec-path", "q": "What is the mechanism of cholera toxin?", "c": ["Inhibits protein synthesis", "Binds brush border enzymes", "Invades M cells", "Forms attaching lesions", "Activates adenylate cyclase raising cAMP and opening CFTR"], "a": 4, "e": "Histology is unremarkable."}, {"s": "sec-path", "q": "A patient develops hemolytic uremic syndrome after eating undercooked beef. Which pathotype?", "c": ["EHEC", "ETEC", "EPEC", "EIEC", "EAEC"], "a": 0, "e": "Shiga-like toxin."}, {"s": "sec-path", "q": "Which pathotype causes traveler's diarrhea through a cholera-like toxin?", "c": ["EPEC", "ETEC", "EHEC", "EIEC", "EAEC"], "a": 1, "e": "Secretory diarrhea."}, {"s": "sec-path", "q": "What distinguishes typhoid fever from salmonellosis?", "c": ["Exudative diarrhea only", "Toxin-mediated secretion", "Macrophages carry the bacteria systemically", "No fecal-oral transmission", "Occurs only in the colon"], "a": 2, "e": "Typhoid is more prevalent in low-resource regions."}, {"s": "sec-acute", "q": "A hospitalized patient on antibiotics has diarrhea with tan-green pseudomembranes. Which histologic feature is expected?", "c": ["Foamy macrophages", "Villous atrophy", "Granulomas", "Volcano lesion", "Withering crypts"], "a": 3, "e": "Clostridioides difficile."}, {"s": "sec-acute", "q": "Which finding confirms appendicitis histologically?", "c": ["Granulomas", "Foamy macrophages", "Villous atrophy", "Dilated vessels", "Neutrophils in the muscularis propria"], "a": 4, "e": "Appendectomy is the treatment."}, {"s": "sec-acute", "q": "Which is a chemical cause of peritonitis?", "c": ["Leakage of pancreatic enzymes in acute hemorrhagic pancreatitis", "Bowel perforation with bacteria", "Appendicitis", "Diverticulitis", "Cholera"], "a": 0, "e": "Bacterial causes include perforation."}];
+const CARDS=[{"l": "Congenital", "f": "Duodenal atresia?", "b": "1 in 6000; <b>Down syndrome</b>; disconnected lumen."}, {"l": "Congenital", "f": "Malrotation?", "b": "<b>Ladd bands</b>; obstruction/volvulus; Ladd procedure."}, {"l": "Congenital", "f": "Meckel rule of 2s?", "b": "2%, 2 inches, 2 feet from ileocecal valve, 2:1 M:F, age 2, 2 tissue types (gastric, pancreatic)."}, {"l": "Congenital", "f": "Meckel pathogenesis?", "b": "Persistent <b>vitelline duct</b>; <b>true</b> diverticulum of ileum."}, {"l": "Congenital", "f": "Hirschsprung cause?", "b": "Neural crest cells fail to migrate; <b>RET</b>; no ganglion cells; functional obstruction."}, {"l": "Congenital", "f": "Hirschsprung presentation and Dx?", "b": "No meconium, megacolon; biopsy shows absent ganglia, large submucosal nerves."}, {"l": "Congenital", "f": "Omphalocele vs gastroschisis?", "b": "Omphalocele: midline, sac, associated defects. Gastroschisis: lateral, no sac."}, {"l": "Obstruction", "f": "Mechanical vs functional?", "b": "Mechanical: physical block. Functional: <b>ileus</b>."}, {"l": "Obstruction", "f": "Obstruction progression?", "b": "Distension &rarr; venous congestion &rarr; ischemia &rarr; infarction &rarr; perforation."}, {"l": "Obstruction", "f": "Hernia types?", "b": "Inguinal (most common), femoral (women), umbilical (children); reducible, incarcerated, strangulated."}, {"l": "Obstruction", "f": "Adhesion?", "b": "Fibrous bridge after surgery; surgery can worsen."}, {"l": "Obstruction", "f": "Intussusception?", "b": "Telescoping; under 2 and rotavirus; adults lead point; air enema."}, {"l": "Obstruction", "f": "Volvulus?", "b": "Twisting; sigmoid/cecum; coffee bean; Chagas."}, {"l": "Diverticular", "f": "Diverticulosis?", "b": "False diverticula; low fiber; sigmoid; regularly spaced."}, {"l": "Diverticular", "f": "Diverticulitis?", "b": "Fecalith, ischemia, infection; LLQ pain; avoid barium/colonoscopy."}, {"l": "Ischemia", "f": "Watershed zones?", "b": "Splenic flexure and rectosigmoid junction."}, {"l": "Ischemia", "f": "Ischemic colitis?", "b": "&gt;70 years, F &gt; M; bloody diarrhea; mucosal/mural."}, {"l": "Ischemia", "f": "Acute ischemia causes?", "b": "Hypoperfusion (failure, shock, dehydration, vasoconstrictors) or obstruction (thrombosis, embolism, volvulus)."}, {"l": "Ischemia", "f": "Chronic ischemia?", "b": "Atherosclerosis, radiation, CMV; withering crypts; mimics IBD."}, {"l": "Ischemia", "f": "Reperfusion injury?", "b": "ROS, inflammation, bacterial products; worse than ischemia."}, {"l": "Vascular", "f": "Angiodysplasia?", "b": "Dilated thin-walled vessels; older; 20% of lower GI bleeds."}, {"l": "Vascular", "f": "Hemorrhoids?", "b": "Venous dilation; straining, pregnancy, portal HTN; internal painless, external painful."}, {"l": "Malabsorption", "f": "Malabsorption hallmark?", "b": "Steatorrhea; weight loss; deficiency symptoms."}, {"l": "Malabsorption", "f": "Lactase deficiency?", "b": "Osmotic diarrhea + fermentation gas; congenital vs acquired."}, {"l": "Malabsorption", "f": "Celiac pathogenesis?", "b": "Gliadin &rarr; TG2 deamidation &rarr; HLA-DQ2/8 &rarr; T cells &rarr; villous atrophy."}, {"l": "Malabsorption", "f": "Celiac histology and Dx?", "b": "Villous atrophy, crypt hyperplasia, CD8 IELs; anti-TG2; HLA-DQ2/8 negative excludes."}, {"l": "Malabsorption", "f": "Celiac associations?", "b": "Dermatitis herpetiformis; EATL; gluten-free diet."}, {"l": "Malabsorption", "f": "EED?", "b": "Poor sanitation; B12/folate; stunting; whole small bowel; not gluten-responsive."}, {"l": "Malabsorption", "f": "Abetalipoproteinemia?", "b": "MTP mutation; apoB; fat-soluble vitamin deficiency; acanthocytes."}, {"l": "Malabsorption", "f": "Whipple disease?", "b": "T. whipplei; foamy PAS+ AFB&minus; macrophages; lymphatic obstruction; men 40-50."}, {"l": "Infection", "f": "Modes of damage?", "b": "Secretion, invasion/inflammation, epithelial injury, malabsorption, mechanical."}, {"l": "Infection", "f": "Diarrhea patterns and fasting?", "b": "Secretory and exudative persist; malabsorptive relieved."}, {"l": "Infection", "f": "Cholera mechanism?", "b": "Toxin &rarr; G protein &rarr; adenylate cyclase &uarr; cAMP &rarr; CFTR chloride secretion; normal histology."}, {"l": "Infection", "f": "Salmonellosis vs typhoid?", "b": "Local inflammation vs macrophage-borne systemic spread; typhoid in low-resource regions."}, {"l": "Infection", "f": "E. coli pathotypes?", "b": "ETEC toxin; EPEC A/E; EHEC Shiga toxin/HUS; EIEC invasive; EAEC biofilm."}, {"l": "Infection", "f": "Norovirus and Giardia?", "b": "Norovirus: most common diarrhea, secretory. Giardia: malabsorptive, chlorine-resistant."}, {"l": "Infection", "f": "Pseudomembranous colitis?", "b": "Antibiotics &rarr; C. difficile; pseudomembrane, volcano lesion; toxic megacolon."}, {"l": "Infection", "f": "Appendicitis?", "b": "Luminal obstruction (fecalith); McBurney; neutrophils in muscularis; appendectomy."}, {"l": "Infection", "f": "Peritonitis causes?", "b": "Bacterial: perforation. Chemical: pancreatic enzymes, bile, acid."}];
+
+(function(){
+ const hosts={};
+ QS.forEach((o)=>{
+  const sec=document.getElementById(o.s); if(!sec)return;
+  let host=hosts[o.s];
+  if(!host){host=document.createElement('details');host.className='pq';host.dataset.done=0;host.dataset.ok=0;host.dataset.n=0;
+   host.innerHTML='<summary>Check yourself (<span class="cnt"></span> questions) &mdash; click to open</summary><p class="score">Click an answer to see the explanation.</p>';sec.appendChild(host);hosts[o.s]=host;}
+  host.dataset.n=+host.dataset.n+1;host.querySelector('.cnt').textContent=host.dataset.n;const num=host.dataset.n;
+  const d=document.createElement('div');d.className='quiz-q';
+  d.innerHTML='<div class="quiz-mini-header">Practice '+num+'</div><p>'+o.q+'</p>';
+  const ex=document.createElement('div');ex.className='quiz-explain';ex.innerHTML=o.e;
+  o.c.forEach((t,j)=>{const b=document.createElement('button');b.className='quiz-choice';b.innerHTML=t;
+   b.onclick=()=>{[...d.querySelectorAll('.quiz-choice')].forEach((x,k)=>{x.disabled=true;if(k===o.a)x.classList.add('correct');});
+    if(j!==o.a)b.classList.add('incorrect');host.dataset.done=+host.dataset.done+1;if(j===o.a)host.dataset.ok=+host.dataset.ok+1;ex.style.display='block';
+    host.querySelector('.score').textContent='Score: '+host.dataset.ok+' / '+host.dataset.done+' of '+host.dataset.n;};
+   d.appendChild(b);});
+  d.appendChild(ex);host.appendChild(d);});
+})();
+const tg=document.getElementById('sidenavToggle'),pn=document.getElementById('sidenavPanel');
+tg.onclick=()=>pn.classList.toggle('open');
+pn.querySelectorAll('a').forEach(a=>a.onclick=()=>pn.classList.remove('open'));
+const secs=[...document.querySelectorAll('section.card')],links=[...pn.querySelectorAll('a')];
+function spy(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((l,i)=>l.classList.toggle('active',i===cur));}
+addEventListener('scroll',spy);spy();
+document.querySelectorAll('.figure img').forEach(im=>{im.title='Click to open full size';im.onclick=()=>{try{const [h,b]=im.src.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);window.open(URL.createObjectURL(new Blob([u],{type:m})),'_blank');}catch(e){}};});
+
+(function(){
+const ov=document.getElementById('fcOv'),card=document.getElementById('fcCard'),chips=document.getElementById('fcChips');
+const LECS=['All'].concat(Array.from(new Set(CARDS.map(c=>c.l))));
+document.getElementById('fcN').textContent=CARDS.length;
+let lec='All',deck=[],i=0,back=false,got={},miss={},onlyMiss=false;
+CARDS.forEach((c,k)=>c.id=k);
+function build(){deck=CARDS.filter(c=>(lec==='All'||c.l===lec)&&(!onlyMiss||miss[c.id]));i=0;back=false;draw();}
+function draw(){
+ chips.innerHTML=LECS.map(l=>'<button class="fc-chip'+(l===lec?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('');
+ chips.querySelectorAll('.fc-chip').forEach(b=>b.onclick=()=>{lec=b.dataset.l;onlyMiss=false;build();});
+ if(!deck.length){card.className='fc-card';card.innerHTML='<div class="fc-lab">Nothing here</div>No cards in this view.';document.getElementById('fcProg').textContent='';return;}
+ const c=deck[i];card.className='fc-card'+(back?' back':'');
+ card.innerHTML='<div class="fc-lab">'+c.l+' &middot; '+(back?'answer':'prompt')+'</div><div class="fc-body">'+(back?c.b:c.f)+'</div>';
+ const g=Object.keys(got).length,m=Object.keys(miss).length;
+ document.getElementById('fcProg').textContent=(i+1)+' / '+deck.length+'  ·  got '+g+' · missed '+m;
+}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw();}
+function mark(ok){if(!deck.length)return;const c=deck[i];if(ok){got[c.id]=1;delete miss[c.id];}else{miss[c.id]=1;delete got[c.id];}go(1);}
+document.getElementById('fcOpen').onclick=()=>{ov.classList.add('on');build();};
+document.getElementById('fcX').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+card.onclick=()=>{back=!back;draw();};
+document.getElementById('fcFlip').onclick=()=>{back=!back;draw();};
+document.getElementById('fcPrev').onclick=()=>go(-1);
+document.getElementById('fcNext').onclick=()=>go(1);
+document.getElementById('fcGot').onclick=()=>mark(true);
+document.getElementById('fcMiss').onclick=()=>mark(false);
+document.getElementById('fcShuf').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;back=false;draw();};
+document.getElementById('fcRev').onclick=()=>{onlyMiss=true;build();};
+document.getElementById('fcRst').onclick=()=>{got={};miss={};onlyMiss=false;lec='All';build();};
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key==='Escape')ov.classList.remove('on');
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();back=!back;draw();}
+ else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+})();
+</script></body></html>
