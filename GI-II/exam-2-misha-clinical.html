@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBD, Diverticular Disease and Ano-Rectal Diseases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ee;--cream-card:#fffdf8;--forest-dark:#1f3d2c;--forest:#2f5540;--sage:#7c9885;--sage-light:#e8efe6;--border:#d9d0bd;--accent:#b5602f;--text-main:#2b2620;--text-soft:#6b6357;--correct:#2f7a4a;--incorrect:#b23a2e;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Lora',serif;background:var(--cream);color:var(--text-main);line-height:1.55;}
+  .back-btn{position:fixed;top:18px;left:18px;z-index:70;background:var(--cream-card);border:1px solid var(--border);color:var(--forest-dark);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;padding:8px 14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .back-btn:hover{background:var(--sage-light);}
+  .header{background:var(--forest-dark);color:var(--cream);padding:56px 24px 30px;text-align:center;}
+  .header h1{font-size:1.8rem;margin:0 0 8px;font-weight:700;}
+  .header p{margin:0;color:var(--sage-light);font-family:'IBM Plex Mono',monospace;font-size:.82rem;}
+  .top-contents{max-width:820px;margin:26px auto 0;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:18px 26px;}
+  .top-contents b{font-family:'IBM Plex Mono',monospace;font-size:.8rem;text-transform:uppercase;color:var(--forest);}
+  .top-contents ul{columns:2;margin:10px 0 0;padding-left:20px;}
+  .top-contents li{margin-bottom:6px;font-size:.92rem;}
+  .top-contents a{color:var(--text-main);text-decoration:none;}
+  .top-contents a:hover{color:var(--accent);text-decoration:underline;}
+  .sidenav-toggle{position:fixed;right:0;top:140px;z-index:70;background:var(--forest);color:var(--cream);border:none;font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:10px;writing-mode:vertical-rl;cursor:pointer;border-radius:8px 0 0 8px;}
+  .sidenav-panel{position:fixed;right:-250px;top:0;height:100vh;width:230px;background:var(--cream-card);border-left:1px solid var(--border);box-shadow:-2px 0 8px rgba(0,0,0,.08);z-index:69;padding:80px 18px 18px;transition:right .25s ease;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+  .sidenav-panel.open{right:0;}
+  .sidenav-panel a{color:var(--forest-dark);text-decoration:none;font-size:.85rem;padding:6px 8px;border-radius:6px;}
+  .sidenav-panel a:hover,.sidenav-panel a.active{background:var(--sage-light);font-weight:600;}
+  .container{max-width:900px;margin:0 auto;padding:20px 20px 80px;}
+  section.card{background:var(--cream-card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  section.card h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--forest-dark);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:0;}
+  section.card h3{font-family:'IBM Plex Mono',monospace;font-size:.86rem;text-transform:uppercase;color:var(--accent);margin:22px 0 8px;letter-spacing:.02em;}
+  section.card p,section.card li{font-size:.94rem;}
+  section.card ul{padding-left:22px;margin:6px 0;}
+  .hi{background:#fdf0d5;padding:1px 4px;border-radius:3px;}
+  .callout{background:var(--sage-light);border:1px solid var(--sage);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:.9rem;}
+  .callout.warn{background:#fbeee4;border-color:#d9a781;}
+  .callout b.lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--forest);margin-bottom:4px;}
+  .callout.warn b.lbl{color:var(--accent);}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;background:#f1e3c4;color:#8a5a14;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:4px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.85rem;background:var(--cream-card);}
+  table th{background:var(--forest);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.66rem;text-transform:uppercase;padding:8px 10px;text-align:left;border:1px solid var(--forest-dark);}
+  table td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;}
+  table tr:nth-child(even) td{background:#f5f0e5;}
+  .tw{overflow-x:auto;}
+  .figure{text-align:center;margin:14px 0;}
+  .figure img{cursor:zoom-in;max-width:100%;height:auto;max-height:430px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px;}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text-soft);margin-top:6px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#f5f0e5;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;}
+  .quiz-mini-header{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;color:var(--forest);margin:0 0 6px;}
+  .quiz-q{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fffefb;}
+  .quiz-q p{margin:0 0 8px;font-weight:600;}
+  .quiz-choice{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;color:var(--text-main);}
+  .quiz-choice:hover{background:var(--sage-light);}
+  .quiz-choice.correct{background:#dff0e4;border-color:var(--correct);}
+  .quiz-choice.incorrect{background:#f8e1de;border-color:var(--incorrect);}
+  .quiz-choice:disabled{cursor:default;}
+  .quiz-explain{display:none;margin-top:8px;font-size:.88rem;background:var(--sage-light);border-left:3px solid var(--forest);padding:8px 12px;border-radius:4px;}
+  details.ans{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:#fffefb;}
+  details.ans summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--forest);}
+  .practice{border-top:2px dashed var(--sage);margin-top:24px;padding-top:4px}
+  .score{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--forest-dark);}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}.top-contents ul{columns:1;}section.card{padding:20px 16px;}.header{padding-top:64px;}.header h1{font-size:1.45rem;}}
+</style>
+<!--FC1--><style>
+.fc-foot{margin:36px 0 10px;text-align:center}
+.fc-badge{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(31,61,44,.3)}
+.fc-badge:hover{background:var(--forest-dark)}
+.fc-badge span{background:var(--cream);color:var(--forest-dark);border-radius:999px;padding:1px 9px;font-weight:600}
+.fc-ov{position:fixed;inset:0;background:rgba(31,61,44,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.fc-ov.on{display:flex}
+.fc-box{background:var(--cream);border:1px solid var(--border);border-radius:14px;width:min(680px,100%);max-height:96vh;overflow:auto;padding:16px 18px;font-family:'Lora',serif;color:var(--text-main)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fc-top b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;color:var(--forest)}
+.fc-x{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1rem;color:var(--text-soft)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{border:1px solid var(--border);background:var(--cream-card);border-radius:999px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;cursor:pointer;color:var(--text-main)}
+.fc-chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fc-card{min-height:230px;border:1px solid var(--border);border-radius:12px;background:var(--cream-card);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:1.05rem;line-height:1.5;text-align:center;user-select:none}
+.fc-card.back{background:var(--sage-light);border-color:var(--sage);font-size:.98rem;text-align:left}
+.fc-lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;text-align:center}
+.fc-card.back .fc-lab{text-align:left}
+.fc-card b{color:var(--forest-dark)}
+.fc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fc-row button{font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid var(--border);background:var(--cream-card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--text-main)}
+.fc-row .fc-ok{background:var(--correct);color:#fff;border-color:var(--correct)}
+.fc-row .fc-no{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.fc-row .sp{flex:1}
+.fc-prog{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--text-soft)}
+</style><!--/FC1-->
+<style>.rd{color:#b3261e}details.pq{margin-top:22px;border:1px dashed var(--sage);border-radius:10px;padding:6px 14px;background:#fffefb}details.pq>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--forest);padding:6px 0}.score{margin:6px 0}</style>
+</head><body>
+<a href="../index.html" class="back-btn">&larr; Back to Study Guides</a>
+<div class="header"><h1>IBD, Diverticular Disease and Ano-Rectal Diseases</h1><p>Built from Dr. Coleman's clinical video lecture series (3 parts) and slides &middot; GI II &middot; Exam 2</p></div>
+<div class="top-contents"><b>Contents</b><ul><li><a href="#sec-cd">1. Crohn Disease: Case, Work-Up and Diagnosis</a></li><li><a href="#sec-cdtx">2. Crohn Disease: Course, Severity, Treatment, Surgery, Complications</a></li><li><a href="#sec-uc">3. Ulcerative Colitis: Case, Work-Up and Diagnosis</a></li><li><a href="#sec-uctx">4. Ulcerative Colitis: Severity, Treatment, Surgery and Complications</a></li><li><a href="#sec-comp">5. Crohn Disease vs Ulcerative Colitis</a></li><li><a href="#sec-ibs">6. Irritable Bowel Syndrome (IBS) vs IBD</a></li><li><a href="#sec-div">7. Diverticular Disease</a></li><li><a href="#sec-ano">8. Anorectal Diseases: Fissure, Hemorrhoids, Abscess, Fistula</a></li><li><a href="#sec-fis">9. Rectovaginal and Colovesical Fistulas; Anal Tumors</a></li><li><a href="#sec-sum">10. High-Yield Summary Table</a></li></ul></div>
+<button class="sidenav-toggle" id="sidenavToggle">&#9776; Sections</button>
+<div class="sidenav-panel" id="sidenavPanel"><a href="#sec-cd">Crohn Case & Dx</a><a href="#sec-cdtx">Crohn Treatment</a><a href="#sec-uc">UC Case & Dx</a><a href="#sec-uctx">UC Treatment</a><a href="#sec-comp">Crohn vs UC</a><a href="#sec-ibs">IBS vs IBD</a><a href="#sec-div">Diverticular Disease</a><a href="#sec-ano">Anorectal Disease</a><a href="#sec-fis">Fistulas & Anal Cancer</a><a href="#sec-sum">High-Yield Summary</a></div>
+<div class="container">
+<div class="callout" style="margin-top:0"><b class="lbl">How this guide is built</b>Built from the three lecture decks and Dr. Coleman's narration; the four cases are folded into the sections they teach. Practice questions sit in a collapsed tab at the end of each section; the last section is a high-yield summary table.</div>
+<section class="card" id="sec-cd"><h2>1. Crohn Disease: Case, Work-Up and Diagnosis</h2>
+<div class="callout"><b class="lbl">Case 1</b>29-year-old woman, 6 months of <b>right lower quadrant (RLQ) pain and diarrhea</b>, fatigue. Mother has ulcerative colitis. <b>Smokes 1 pack/day for 10 years.</b> Low-grade fever (100), <b>shallow ulcers inside the lower lip</b> (aphthous), RLQ tenderness and fullness without peritoneal signs, normal perianal exam, <b>guaiac-positive stool</b>, <b>two tender erythematous nodules on the pretibial lower leg (erythema nodosum)</b>.</div>
+<p><b>Cardinal symptoms:</b> abdominal pain and diarrhea (with or without gross blood), fatigue, weight loss. Symptoms may precede diagnosis by years or present suddenly.</p>
+<h3>Differential diagnosis</h3>
+<p>Appendicitis, Meckel diverticulitis, ovarian problems (torsion, cyst, ectopic pregnancy, tubo-ovarian abscess), nephrolithiasis, infectious colitis, and medication-associated colitis (NSAIDs cause diarrhea and bleeding without major inflammation).</p>
+<h3>Work-up</h3>
+<div class="tw"><table><thead><tr><th>Test</th><th>Crohn case result / point</th></tr></thead><tbody>
+<tr><td>CBC</td><td>Hemoglobin/hematocrit normal; WBC 12,100 with normal differential</td></tr>
+<tr><td>ESR, CRP</td><td><b>Elevated</b> (nonspecific inflammation)</td></tr>
+<tr><td><b>ASCA</b> (anti-<i>Saccharomyces cerevisiae</i> antibody)</td><td><b>Elevated in Crohn</b>; p-ANCA not elevated; IgA and IgG elevated. The IBD serologic panel is <b>specific but not very sensitive</b>.</td></tr>
+<tr><td>Stool</td><td>Enteric pathogen PCR; <b>calprotectin and lactoferrin</b> differentiate IBD from irritable bowel syndrome</td></tr>
+<tr><td><b>Colonoscopy</b></td><td>Best confirmation: normal colonic mucosa; <b>discontinuous</b> erythema and ulcerations; <b>cobblestone ileal mucosa</b></td></tr>
+<tr><td><b>MR enterography</b> (preferred if elective) or CT enterography</td><td>Contrast images of small-bowel mucosa; <b>skip areas in the ileum</b>. Radiographic enteroclysis (contrast pumped by tube through the small bowel) gives fine mucosal detail.</td></tr>
+</tbody></table></div>
+<p><b>Diagnosis:</b> Crohn disease because of ileal ulceration and cobblestoning on colonoscopy plus numerous skip areas on bowel imaging.</p>
+<h3>Pathology</h3>
+<ul>
+<li>Cobblestone surface: <b>serpiginous (snake-like), anastomosing ulcers outlining islands of intact mucosa</b>.</li>
+<li>Histology: <b>transmural inflammation with submucosal and subserosal granulomas</b>, crypt distortion.</li>
+</ul>
+</section>
+<section class="card" id="sec-cdtx"><h2>2. Crohn Disease: Course, Severity, Treatment, Surgery, Complications</h2>
+<h3>Prognosis and disease course</h3>
+<ul>
+<li>Chronic and intermittent, or continuous and progressive. About <b>20%</b> have prolonged remission after the first presentation.</li>
+<li>About <b>50%</b> develop complications (<b>strictures, fistulas, abscesses</b>) at 20 years. <b>Ileal involvement</b> shortens the time to complications.</li>
+<li><b>Risk factors for progressive disease:</b> age &lt;40 at onset, <b>tobacco use</b>, <b>perianal or rectal involvement</b>, and <b>glucocorticoid-requiring disease</b>.</li>
+</ul>
+<h3>Severity</h3>
+<div class="tw"><table><thead><tr><th>Severity</th><th>Features</th></tr></thead><tbody>
+<tr><td><b>Mild</b></td><td>Ambulatory, eating and drinking normally; &lt;10% weight loss; diarrhea or pain but <b>no fever, dehydration or obstruction</b></td></tr>
+<tr><td><b>Moderate</b></td><td>Prominent symptoms or failed treatment for mild disease</td></tr>
+<tr><td><b>Severe</b></td><td>Significant weight loss; symptoms despite aggressive therapy (steroids + anti-TNF); tachycardia, obstruction or abscess</td></tr>
+</tbody></table></div>
+<h3>Treatment algorithm (as taught)</h3>
+<ul>
+<li>Aim: reduce inflammation, induce and maintain clinical remission, and <b>heal the mucosa</b>. Therapy is chosen by <b>location, extent, severity and prognosis</b>.</li>
+<li><b>Mild-moderate:</b> anti-TNF-&alpha; or a steroid such as <b>budesonide</b>, depending on region. Upper GI disease: immunomodulator; <b>ileitis, ileocolitis, colitis: steroids</b>; <b>perianal and fistulizing disease: anti-TNF-&alpha;</b> (antibiotics sometimes, though debated).</li>
+<li><b>Moderate-severe:</b> add anti-TNF agents plus supportive induction: <b>NPO (bowel rest) or total parenteral nutrition (TPN)</b>.</li>
+<li>Severe, refractory disease, <b>perforation or blockage</b> &rarr; surgery. Perianal/fistula disease: possible temporary diverting surgery.</li>
+</ul>
+<h3>Complications</h3>
+<p>Bowel obstruction/stricture, perforation, abscess, fistulas, perianal disease, and increased colon cancer risk (possibly as high as in ulcerative colitis).</p>
+<h3>Surgery</h3>
+<div class="callout"><b class="lbl">Operate only when complications occur</b>Perforation, obstruction (stricture) or abscess. <b>Because</b> there is a substantial recurrence rate after surgery and multiple resections can cause <b>short bowel syndrome</b>.</div>
+<p>Know: presentation and diagnosis, classic GI and extraintestinal manifestations, treatment by severity/location/progression risk, and surgical complications.</p>
+<h3>Crohn review</h3>
+<ul>
+<li>Smoking is a risk factor. <b>Bimodal</b>: peak 2nd-3rd decade, minor peak 6th-7th.</li>
+<li>Location: <b>40% small bowel only (ileum)</b>, <b>30% ileum + colon</b>, <b>30% colon only</b>; rarely duodenum, stomach, esophagus, mouth.</li>
+<li>Pathology: non-contiguous inflammation with skip areas, aphthous and serpiginous ulcers, fissures, cobblestoning, <b>fibrosing ileal strictures</b>, perforation/abscess, <b>creeping fat</b>; fistulas between bowel loops, bladder, vagina, perianal skin.</li>
+</ul>
+</section>
+<section class="card" id="sec-uc"><h2>3. Ulcerative Colitis: Case, Work-Up and Diagnosis</h2>
+<div class="callout"><b class="lbl">Case 2</b>24-year-old man, 3 months of generalized mild-moderate abdominal pain, diarrhea, <b>tenesmus</b>, <b>blood and mucus in the stool</b>, 10-lb weight loss, aching hips, knees and shoulders. <b>Father has Crohn disease</b>; nonsmoker. Temp 99, mildly distended abdomen with hyperactive bowel sounds, <b>bright red blood on rectal exam</b>, mild swelling and erythema of both knees (<b>arthropathy</b>).</div>
+<ul>
+<li><b>Presentation:</b> bloody diarrhea, <b>frequent small-volume stools</b>, colicky pain, urgency, tenesmus, sometimes incontinence; <b>gradual onset, progressing over weeks</b>.</li>
+<li><b>Differential:</b> diarrhea (infection including parasites, Crohn, radiation, medications such as NSAIDs); bleeding (the above plus ischemia, cancer); pain (the above plus diverticulitis).</li>
+</ul>
+<h3>Labs</h3>
+<div class="tw"><table><thead><tr><th>Test</th><th>Ulcerative colitis</th></tr></thead><tbody>
+<tr><td>CBC</td><td>H/H 12.2/37 (low); WBC 12,200 with left shift (5% bands)</td></tr>
+<tr><td>ESR, CRP</td><td>Elevated (also elevated in Crohn)</td></tr>
+<tr><td><b>ASCA</b></td><td><b>Normal/negative</b> (positive in Crohn)</td></tr>
+<tr><td>IgA, IgG</td><td>Normal</td></tr>
+<tr><td><b>p-ANCA</b></td><td><b>Elevated</b> (not elevated in the Crohn case)</td></tr>
+<tr><td>Other</td><td>Albumin and electrolytes (dehydration); fecal calprotectin/lactoferrin (not specific, but distinguish IBD from IBS); stool studies and parasite exam to exclude infection</td></tr>
+</tbody></table></div>
+<p><b>p-ANCA positive + ASCA negative supports UC.</b></p>
+<h3>Endoscopy</h3>
+<ul>
+<li><b>Proctosigmoidoscopy:</b> edematous, <b>friable</b> mucosa in the rectum extending <b>continuously</b> into the sigmoid.</li>
+<li><b>Colonoscopy:</b> friable mucosa that bleeds on touch, scattered <b>pseudopolyps</b>, extending past the splenic flexure to the distal transverse colon, then a <b>sharp cutoff</b> to normal colon. Random biopsies establish diagnosis and <b>chronicity</b> and exclude other colitis. First examine the rectum and sigmoid carefully to avoid missing <b>fulminant colitis</b>.</li>
+<li>Appearance: extensive ulceration, irregular erythematous surface, <b>loss of normal vascular markings</b>; continuous, circumferential, no skip lesions.</li>
+</ul>
+</section>
+<section class="card" id="sec-uctx"><h2>4. Ulcerative Colitis: Severity, Treatment, Surgery and Complications</h2>
+<div class="tw"><table><thead><tr><th>Severity</th><th>Features</th></tr></thead><tbody>
+<tr><td><b>Mild</b></td><td>&lt;4 stools/day &plusmn; blood; no fever or toxicity; <b>normal ESR</b></td></tr>
+<tr><td><b>Moderate</b></td><td>&gt;4 loose bloody stools/day; mild anemia not needing transfusion; pain not severe</td></tr>
+<tr><td><b>Severe</b></td><td><b>&ge;6 bloody stools/day</b>, severe cramps, systemic toxicity: <b>temp &ge;37.5 &deg;C, heart rate &ge;90, hemoglobin &lt;10.5, ESR &ge;30</b>; risk of perforation or toxic megacolon</td></tr>
+</tbody></table></div>
+<h3>Treatment</h3>
+<ul>
+<li><b>Mild:</b> 5-aminosalicylates (mesalamine), <b>budesonide</b>, topical steroids for proctitis, antibiotics.</li>
+<li><b>Moderate:</b> add TNF antagonists, oral corticosteroids, methotrexate, azathioprine or 6-mercaptopurine.</li>
+<li><b>Severe/refractory:</b> IV corticosteroids, TNF antagonists, <b>cyclosporine</b>; surgery.</li>
+<li><b>Proctocolectomy</b> if refractory, <b>dysplasia or cancer</b>.</li>
+</ul>
+<div class="callout"><b class="lbl">Take-home</b>Mild-to-moderate <b>ulcerative proctitis</b> &rarr; <b>rectal mesalamine (5-ASA) or topical prednisone</b>. <b>Acute severe UC</b> &rarr; admit for IV fluids and IV steroids to reach hemodynamic stability, and not discharged until endoscopic mucosal healing is shown.</div>
+<h3>Surgery</h3>
+<ul>
+<li><b>Emergent:</b> fulminant colitis or toxic megacolon unresponsive to medical therapy; perforation; life-threatening hemorrhage.</li>
+<li><b>Elective:</b> dysplasia/cancer, persistent symptoms, long-standing disease (&gt;10 years) with increased adenocarcinoma risk.</li>
+<li><b>Proctocolectomy</b> removes the entire large bowel. Options: permanent <b>ileostomy</b> with bag, or <b>ileal pouch-anal anastomosis (IPAA)</b> preserving the anal sphincter (small bowel pull-through) with near-normal bowel movements.</li>
+</ul>
+<h3>Long-term complications</h3>
+<ul>
+<li><b>Cancer risk</b> depends on <b>extent</b> (higher with <b>pancolitis</b>) and <b>duration</b> (&gt;8-10 years); 10-15% higher than the general population per the slide.</li>
+<li>Perforation; <b>fulminant colitis &rarr; toxic megacolon</b>.</li>
+</ul>
+<h3>Toxic megacolon</h3>
+<ul>
+<li>Extreme colonic dilation (transverse colon &gt;12 cm, no haustra) with loss of tone and contractility; <b>bowel sounds, peristalsis and bowel movements cease</b> (silent abdomen).</li>
+<li>Progressive distension, discomfort, fever, leukocytosis. <b>UC causes 75%.</b></li>
+<li>Plain film: dilated colon, absent haustra, pseudopolyps from edematous ulcerated mucosa. <b>Barium enema is absolutely contraindicated</b> (perforation risk).</li>
+</ul>
+</section>
+<section class="card" id="sec-comp"><h2>5. Crohn Disease vs Ulcerative Colitis</h2>
+<div class="tw"><table><thead><tr><th></th><th>Crohn disease</th><th>Ulcerative colitis</th></tr></thead><tbody>
+<tr><td>Age of onset</td><td>Bimodal: 15-30 and 7th decade</td><td>Bimodal: 20-40, smaller peak at 70+</td></tr>
+<tr><td>Location</td><td><b>Anywhere in GI tract</b>; ileum and/or colon</td><td><b>Colon only; always involves the rectum</b> (not always the sphincter)</td></tr>
+<tr><td>Inflammation</td><td><b>Transmural, skip areas</b></td><td><b>Continuous</b>, sharp cutoff; not transmural</td></tr>
+<tr><td>Fistulas, strictures, perianal disease</td><td><b>Yes</b></td><td>No</td></tr>
+<tr><td>Serology</td><td><b>ASCA</b>, IgA/IgG elevated</td><td><b>p-ANCA</b></td></tr>
+<tr><td>Smoking</td><td>Risk factor</td><td>Case 2 nonsmoker</td></tr>
+</tbody></table></div>
+<h3>Extraintestinal complications</h3>
+<div class="tw"><table><thead><tr><th>Complication</th><th>Crohn</th><th>UC</th></tr></thead><tbody>
+<tr><td>Ocular (uveitis, episcleritis)</td><td>+</td><td>+</td></tr>
+<tr><td>Arthropathy</td><td>+</td><td>+</td></tr>
+<tr><td><b>Oral ulcers</b></td><td>+</td><td><b>&minus;</b></td></tr>
+<tr><td>Skin (pyoderma gangrenosum, erythema nodosum)</td><td>+</td><td>+</td></tr>
+<tr><td>Nephrolithiasis</td><td>+</td><td>+</td></tr>
+<tr><td>Primary sclerosing cholangitis</td><td>+</td><td>+</td></tr>
+<tr><td><b>Bone disorders (osteoporosis, osteomalacia)</b></td><td>+</td><td><b>&minus;</b></td></tr>
+<tr><td>Thromboembolic disease</td><td>+</td><td>+</td></tr>
+<tr><td><b>Vitamin B<sub>12</sub> deficiency</b></td><td>+</td><td><b>&minus;</b></td></tr>
+</tbody></table></div>
+<p>Oral ulcers, bone disease and B<sub>12</sub> deficiency are Crohn-only because Crohn involves the <b>small intestine</b> (absorption), whereas UC involves the large bowel, which absorbs little.</p>
+</section>
+<section class="card" id="sec-ibs"><h2>6. Irritable Bowel Syndrome (IBS) vs IBD</h2>
+<div class="callout"><b class="lbl">Case 3</b>25-year-old woman, 3 months of worsening abdominal pain, <b>alternating diarrhea and constipation</b>, <b>mucus in stools</b>, urgency and some incontinence; similar past episodes; great-aunt with Crohn; worried about IBD. <b>No rashes, fevers or edema.</b> CBC normal; ESR, CRP, IgA, IgG, ASCA, p-ANCA negative. <b>Diagnosis: IBS.</b></div>
+<div class="tw"><table><thead><tr><th></th><th>IBS</th><th>IBD</th></tr></thead><tbody>
+<tr><td>Inflammation</td><td><b>No</b></td><td><b>Yes</b></td></tr>
+<tr><td>Other systems</td><td>No</td><td>Skin, musculoskeletal, eye; fatigue, bloody stools, weight loss</td></tr>
+<tr><td>Shared symptoms</td><td colspan="2">Abdominal pain, bloating, gas, constipation or diarrhea, urgency</td></tr>
+<tr><td>Pattern</td><td>Diarrhea, constipation, or both; frequent changes in bowel habits; worse with <b>stress</b>; mucus in stool</td><td>Bleeding, inflammatory markers</td></tr>
+</tbody></table></div>
+<h3>Treatment</h3>
+<ul>
+<li><b>Symptom relief:</b> antidiarrheals (loperamide, cholestyramine, colestipol); anticholinergic (dicyclomine); anticonvulsants (pregabalin, gabapentin); <b>tricyclic antidepressants</b> (imipramine, desipramine) and <b>SSRIs</b> (fluoxetine, paroxetine) for depression and stress.</li>
+<li><b>Self-care:</b> manage stress, exercise, sleep; <b>high-fiber diet</b>, fluids; avoid trigger foods (carbonated and alcoholic beverages, gluten, fructose, fructans, lactose, other <b>fermentable mono- and disaccharides</b>).</li>
+<li>Digestive enzymes (lactase, pancrelipase, protease, amylase): some benefit, <b>no scientific proof</b>. Probiotics: some research for less pain, distention, bloating, flatulence; not all equal; not FDA monitored.</li>
+</ul>
+</section>
+<section class="card" id="sec-div"><h2>7. Diverticular Disease</h2>
+<div class="callout"><b class="lbl">Case 4</b>61-year-old man, 2 days of anorexia, <b>left lower quadrant (LLQ) pain</b> (constant, 6/10, worse with movement), low-grade fever, diarrhea. Temp 101, HR 96, ill-appearing, marked LLQ tenderness with <b>guarding, no rebound</b>, fullness on left rectal exam, trace guaiac-positive stool. WBC 16,200 with bands. <b>CT:</b> induration of pericolic (sigmoid) fat, sigmoid wall thickening, multiple diverticula. <b>Diagnosis: diverticulitis.</b></div>
+<ul>
+<li><b>Differential:</b> perforated colon, colon cancer, ischemia, IBD, ureteral stone.</li>
+<li><b>Diverticulosis:</b> penetrating <b>nutrient arteries (vasa recta)</b> pierce the muscularis, letting sigmoid mucosa pouch out along them. <b>Diverticulitis</b> = inflammation of a diverticulum, usually from obstruction and infection.</li>
+</ul>
+<h3>Treatment</h3>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Management</th></tr></thead><tbody>
+<tr><td><b>Uncomplicated</b> (outpatient or inpatient, same outcomes)</td><td>Oral analgesics, liquid diet, reassess every <b>2-3 days</b>. Emerging trend: <b>no antibiotics</b> (controversial; outcomes similar). <b>Colonoscopy about 6 weeks</b> after resolution to exclude colon cancer (unless done within the past year).</td></tr>
+<tr><td><b>Complicated</b> (SIRS, severe pain, comorbidities)</td><td>IV antibiotics, IV fluids, analgesia; NPO (bowel rest) or clear liquids</td></tr>
+<tr><td><b>Complications</b></td><td><b>Perforation, abscess, obstruction, fistula.</b> Surgery for perforation, failed percutaneous drainage, obstruction, fistula, or any deterioration (more pain, rising WBC, diffuse peritonitis).</td></tr>
+<tr><td><b>Abscess</b></td><td>Nonoperative (antibiotics &plusmn; percutaneous drainage) succeeds in <b>~80%</b>; remaining 20% need surgery</td></tr>
+</tbody></table></div>
+<p><b>Natural history:</b> 78-80% of people with diverticulosis stay asymptomatic; a few develop diverticulitis, of which about 85% is simple and 15% complicated.</p>
+</section>
+<section class="card" id="sec-ano"><h2>8. Anorectal Diseases: Fissure, Hemorrhoids, Abscess, Fistula</h2>
+<div class="tw"><table><thead><tr><th>Condition</th><th>Presentation</th><th>Treatment</th></tr></thead><tbody>
+<tr><td><b>Anal fissure</b></td><td><b>Severe pain during defecation</b>, lasting hours afterward. <b>Linear tear of the anoderm</b> after constipation or hard stool. Acute: paper cut; <b>chronic: fibrotic edges, internal sphincter fibers visible</b></td><td>Stool softeners, fiber, water; <b>topical nitroglycerin or calcium channel blocker ointment</b> (relax internal sphincter, increase blood flow); chronic: <b>lateral internal sphincterotomy</b> (~95% healing)</td></tr>
+<tr><td><b>Hemorrhoids</b></td><td>Dilated vascular channels between anal mucosa and internal sphincter, along the dentate line. <b>Thrombosed external: pain.</b> <b>Internal: painless bright red bleeding</b> (skin tags)</td><td>Diagnosis by exam and <b>anoscopy</b>. Softeners, fiber; <b>rubber band ligation</b>, surgery; <b>prolapsed, strangulated (necrotic) hemorrhoid: urgent surgery</b></td></tr>
+<tr><td><b>Perianal abscess</b></td><td>Infection from an <b>anal gland in the intersphincteric plane</b>; pain (not necessarily with defecation), swelling, erythema; may spontaneously drain</td><td><b>Incision and drainage (I&amp;D)</b> + antibiotics; deep or multiloculated abscesses packed and healed by secondary intention</td></tr>
+<tr><td><b>Perianal fistula</b></td><td>Tunnel from an <b>anal crypt</b> to an external opening on perianal skin; develops in ~half of patients after I&amp;D; external opening, pain, intermittent mucus/stool drainage</td><td><b>Fistulotomy</b> (open, clean, heal by secondary intention) except in Crohn</td></tr>
+</tbody></table></div>
+<h3>Perianal fistula in Crohn disease</h3>
+<ul>
+<li>Common complication. <b>Simple fistula</b> (submucosal, no sphincter involvement): antibiotics + Crohn therapy such as <b>anti-TNF-&alpha; (~50% complete closure)</b>.</li>
+<li><b>Complex fistula</b> (through sphincter layers, multiple openings or abscesses): medical therapy plus surgery (drain abscess, <b>temporary diversion of the fecal stream</b>); abscesses may be multiloculated.</li>
+</ul>
+</section>
+<section class="card" id="sec-fis"><h2>9. Rectovaginal and Colovesical Fistulas; Anal Tumors</h2>
+<div class="tw"><table><thead><tr><th></th><th>Rectovaginal fistula</th><th>Colovesical fistula</th></tr></thead><tbody>
+<tr><td>Definition</td><td>Abnormal connection between rectum and vagina</td><td>Abnormal connection between colon and bladder</td></tr>
+<tr><td>Presentation</td><td>Stool or gas from vagina, foul discharge, dyspareunia, recurrent UTI/vaginitis, perineal irritation, bleeding, apparent urinary incontinence</td><td><b>Pneumaturia</b> (air bubbles in urine), recurrent UTIs, <b>feculent urine</b></td></tr>
+<tr><td>Causes</td><td>Prolonged labor, vaginal tears/episiotomy, <b>pelvic surgery (hysterectomy common)</b>, pelvic cancer, IBD, diverticulitis, radiation, trauma</td><td>Diverticulitis, Crohn, cancer</td></tr>
+<tr><td>Treatment</td><td>Antibiotics/IBD therapy and/or surgery: tissue graft or mesh, fistula plug, sphincter repair; up to 9 in 10 recover</td><td>Remove the fistula, suture the bladder wall, <b>colon resection</b> (1- or 2-stage); untreated &rarr; <b>urosepsis and death</b></td></tr>
+</tbody></table></div>
+<p>Both are an introduction only. Complications of rectovaginal fistula: recurrent infections, stenosis of vagina/anus/rectum, recurrent fistulas.</p>
+<h3>Anal malignant tumors</h3>
+<ul>
+<li><b>Upper third of the anal canal:</b> adenocarcinoma. <b>Lower third:</b> <b>squamous cell carcinoma</b> related to <b>high-risk HPV</b>. Melanoma can occur anywhere.</li>
+<li><b>Men who have sex with men</b> and <b>HIV-infected</b> patients have a marked increase in HPV-related anal squamous cell carcinoma.</li>
+</ul>
+</section>
+<section class="card" id="sec-sum"><h2>10. High-Yield Summary Table</h2>
+<div class="tw"><table><thead><tr><th>If you see&hellip;</th><th>Think&hellip;</th><th>Key action / pearl</th></tr></thead><tbody>
+<tr><td>RLQ pain, oral ulcers, erythema nodosum, smoker, ASCA+</td><td>Crohn disease</td><td>Colonoscopy + MR enterography; skip lesions, cobblestone, granulomas</td></tr>
+<tr><td>Bloody diarrhea, tenesmus, p-ANCA+, continuous from rectum</td><td>Ulcerative colitis</td><td>Colonoscopy with biopsies; sharp cutoff</td></tr>
+<tr><td>Perianal fistula, stricture, B<sub>12</sub> deficiency, osteoporosis</td><td>Crohn</td><td>Anti-TNF for fistulas</td></tr>
+<tr><td>Mild-moderate proctitis</td><td>UC</td><td>Rectal mesalamine or topical prednisone</td></tr>
+<tr><td>Acute severe UC</td><td>Admit</td><td>IV fluids + IV steroids; cyclosporine/anti-TNF if refractory</td></tr>
+<tr><td>Silent, dilated colon (&gt;12 cm), fever</td><td>Toxic megacolon (UC 75%)</td><td><b>No barium enema</b>; surgery if refractory</td></tr>
+<tr><td>UC &gt;8-10 years or pancolitis</td><td>Cancer risk</td><td>Surveillance; colectomy for dysplasia</td></tr>
+<tr><td>Crohn surgery</td><td>Only for complications</td><td>Recurrence; short bowel syndrome</td></tr>
+<tr><td>Alternating bowel habits, mucus, normal labs</td><td>IBS</td><td>Symptom therapy, diet, stress</td></tr>
+<tr><td>LLQ pain, fever, leukocytosis, CT with pericolic stranding</td><td>Diverticulitis</td><td>Uncomplicated: liquid diet &plusmn; antibiotics; colonoscopy at 6 weeks</td></tr>
+<tr><td>Diverticular abscess</td><td>Complicated diverticulitis</td><td>Antibiotics &plusmn; drainage (80%); surgery (20%)</td></tr>
+<tr><td>Pain on defecation, paper-cut tear</td><td>Anal fissure</td><td>Fiber, topical nitroglycerin/CCB; sphincterotomy</td></tr>
+<tr><td>Painless bright red blood</td><td>Internal hemorrhoid</td><td>Banding</td></tr>
+<tr><td>Perianal swelling and erythema</td><td>Perianal abscess</td><td>I&amp;D + antibiotics</td></tr>
+<tr><td>Pneumaturia or feculent urine</td><td>Colovesical fistula</td><td>Surgery</td></tr>
+<tr><td>Stool from the vagina</td><td>Rectovaginal fistula</td><td>Repair</td></tr>
+<tr><td>Lower anal canal tumor</td><td>Squamous cell carcinoma (HPV)</td><td>Risk: HIV, MSM</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="fc-foot"><button class="fc-badge" id="fcOpen">&#127183; Flashcards <span id="fcN"></span></button></div>
+<div class="fc-ov" id="fcOv"><div class="fc-box" role="dialog" aria-label="Flashcards">
+<div class="fc-top"><b>Flashcards &middot; lecture wording</b><button class="fc-x" id="fcX" aria-label="Close">&times;</button></div>
+<div class="fc-chips" id="fcChips"></div>
+<div class="fc-card" id="fcCard"></div>
+<div class="fc-row"><button id="fcPrev">&larr; Prev</button><button id="fcFlip">Flip</button><button id="fcNext">Next &rarr;</button><span class="sp"></span><span class="fc-prog" id="fcProg"></span></div>
+<div class="fc-row"><button class="fc-no" id="fcMiss">Missed</button><button class="fc-ok" id="fcGot">Got it</button><span class="sp"></span><button id="fcShuf">Shuffle</button><button id="fcRev">Review missed</button><button id="fcRst">Reset</button></div>
+</div></div>
+</div>
+<script>
+const QS=[{"s": "sec-cd", "q": "A 29-year-old smoker has RLQ pain, diarrhea, oral ulcers and tender pretibial nodules. Which lab pattern is most likely?", "c": ["ASCA positive with p-ANCA negative", "p-ANCA positive with ASCA negative", "Both ASCA and p-ANCA negative with normal IgA", "Anti-tTG positive", "Anti-mitochondrial positive"], "a": 0, "e": "ASCA supports Crohn; p-ANCA supports ulcerative colitis. The panel is specific but not very sensitive."}, {"s": "sec-cd", "q": "Which imaging study is preferred for evaluating the small bowel in a stable patient with suspected Crohn disease?", "c": ["Barium enema", "MR enterography", "Plain abdominal film", "Ultrasound of the liver", "Upright chest film"], "a": 1, "e": "MR (or CT) enterography with contrast images small-bowel mucosa."}, {"s": "sec-cd", "q": "Which histologic feature is characteristic of Crohn disease?", "c": ["Mucosal-only inflammation with crypt abscesses", "Subepithelial collagen band", "Transmural inflammation with granulomas", "Villous blunting", "Lymphoid follicles in diverted colon"], "a": 2, "e": "Granulomas can be submucosal and subserosal."}, {"s": "sec-cd", "q": "Stool calprotectin and lactoferrin are useful because they distinguish what?", "c": ["Crohn from UC", "Infection from cancer", "Diverticulitis from IBD", "IBD from irritable bowel syndrome", "Fissure from hemorrhoid"], "a": 3, "e": "They indicate intestinal inflammation but are not disease specific."}, {"s": "sec-cdtx", "q": "Which factor predicts a progressive course in Crohn disease?", "c": ["Age over 60 at onset", "Nonsmoking", "Isolated colonic disease only", "Normal ESR", "Perianal involvement and glucocorticoid-requiring disease"], "a": 4, "e": "Also age under 40 and tobacco use."}, {"s": "sec-cdtx", "q": "When is surgery indicated in Crohn disease?", "c": ["When complications such as perforation, stricture or abscess occur", "At diagnosis to prevent complications", "For any flare", "To cure the disease", "When ASCA is elevated"], "a": 0, "e": "Recurrence is common and repeated resections cause short bowel syndrome."}, {"s": "sec-cdtx", "q": "A patient with Crohn disease has a perianal fistula. Which therapy has about 50% closure rate?", "c": ["Mesalamine", "Anti-TNF-alpha therapy", "Loperamide", "Rubber band ligation", "Barium enema"], "a": 1, "e": "Simple fistulas respond to antibiotics plus Crohn therapy; complex ones need surgery."}, {"s": "sec-cdtx", "q": "Which disease pattern describes Crohn disease distribution?", "c": ["100% colon", "Rectum always involved", "40% ileum only, 30% ileum and colon, 30% colon only", "Esophagus most common", "Stomach most common"], "a": 2, "e": "Upper GI involvement is rare."}, {"s": "sec-uc", "q": "Which finding on colonoscopy favors ulcerative colitis over Crohn?", "c": ["Skip lesions", "Cobblestoning of ileum", "Perianal fistula", "Continuous friable mucosa with sharp cutoff", "Granulomas"], "a": 3, "e": "UC begins at the rectum and extends continuously."}, {"s": "sec-uc", "q": "Which lab pattern fits ulcerative colitis?", "c": ["Elevated ASCA and normal p-ANCA", "Elevated IgA and IgG with ASCA", "Elevated anti-tTG", "All normal", "Elevated p-ANCA with normal ASCA"], "a": 4, "e": "Crohn case: ASCA, IgA, IgG elevated."}, {"s": "sec-uc", "q": "Why are multiple biopsies taken during colonoscopy for suspected UC?", "c": ["To establish diagnosis and chronicity and exclude other causes of colitis", "To treat polyps", "To measure ESR", "To stage cancer", "To drain abscess"], "a": 0, "e": "Biopsies show chronic inflammation."}, {"s": "sec-uctx", "q": "A patient has 7 bloody stools per day, HR 100, hemoglobin 9.8 and ESR 40. How is this classified?", "c": ["Mild", "Severe ulcerative colitis", "Moderate", "Quiescent", "Proctitis only"], "a": 1, "e": "Severe: &ge;6 stools, temp &ge;37.5, HR &ge;90, Hgb &lt;10.5, ESR &ge;30."}, {"s": "sec-uctx", "q": "Which is first-line for mild-to-moderate ulcerative proctitis?", "c": ["IV cyclosporine", "Colectomy", "Rectal mesalamine or topical prednisone", "Infliximab", "Oral antibiotics"], "a": 2, "e": "Acute severe UC requires admission and IV steroids."}, {"s": "sec-uctx", "q": "Which statement about toxic megacolon is correct?", "c": ["Barium enema is diagnostic", "Crohn causes most cases", "Bowel sounds are hyperactive", "Barium enema is contraindicated and ulcerative colitis causes about 75%", "Colon size is under 6 cm"], "a": 3, "e": "Silent abdomen, dilation over 12 cm, absent haustra."}, {"s": "sec-uctx", "q": "Which surgery for UC preserves the anal sphincter?", "c": ["Permanent ileostomy", "Hartmann procedure", "Hemicolectomy", "Appendectomy", "Proctocolectomy with ileal pouch-anal anastomosis"], "a": 4, "e": "Ileostomy with bag is the alternative."}, {"s": "sec-comp", "q": "Which finding occurs in Crohn disease but not ulcerative colitis?", "c": ["Vitamin B12 deficiency and oral ulcers", "Uveitis", "Erythema nodosum", "Primary sclerosing cholangitis", "Arthropathy"], "a": 0, "e": "Crohn involves the small bowel; bone disease also occurs only in Crohn."}, {"s": "sec-comp", "q": "Which feature is true of UC and not Crohn?", "c": ["Skip lesions", "Always involves the rectum and is confined to the colon", "Fistulas", "Strictures", "Occurs anywhere in the GI tract"], "a": 1, "e": "UC is continuous and not transmural."}, {"s": "sec-ibs", "q": "A 25-year-old woman has alternating diarrhea and constipation with mucus, and normal CBC, ESR, CRP, ASCA and p-ANCA. What is the diagnosis?", "c": ["Crohn disease", "Ulcerative colitis", "Irritable bowel syndrome", "Celiac disease", "Diverticulitis"], "a": 2, "e": "No inflammation."}, {"s": "sec-ibs", "q": "Which drug class treats depression and stress in IBS?", "c": ["Anticholinergics", "Bile acid binders", "Antibiotics", "Tricyclic antidepressants and SSRIs", "Corticosteroids"], "a": 3, "e": "Dicyclomine is the anticholinergic; loperamide and cholestyramine for diarrhea."}, {"s": "sec-ibs", "q": "Which dietary trigger group is avoided in IBS?", "c": ["Fiber", "Water", "Protein", "Fat-soluble vitamins", "Fermentable mono- and disaccharides, lactose, fructans, gluten"], "a": 4, "e": "High fiber and fluids are advised."}, {"s": "sec-div", "q": "A 61-year-old man has LLQ pain, fever and CT showing pericolic fat stranding. How should uncomplicated disease be managed?", "c": ["Oral analgesics and liquid diet, with colonoscopy about 6 weeks after resolution", "Immediate colectomy", "Barium enema", "Total parenteral nutrition", "Colonoscopy during the acute episode"], "a": 0, "e": "Antibiotics are optional and controversial."}, {"s": "sec-div", "q": "Which complication of diverticulitis is treated with antibiotics and percutaneous drainage in about 80% of patients?", "c": ["Free perforation with peritonitis", "Pericolic abscess", "Obstruction", "Hemorrhage", "Colon cancer"], "a": 1, "e": "The remaining 20% need surgery."}, {"s": "sec-div", "q": "Which is the anatomic basis of diverticulosis?", "c": ["Mucosal polyps", "Circumferential strictures", "Mucosa herniating through the muscularis where nutrient arteries penetrate", "Mucosal granulomas", "Submucosal edema"], "a": 2, "e": "Diverticulitis is inflammation of the diverticulum."}, {"s": "sec-ano", "q": "A patient has severe pain with defecation and a linear tear with visible internal sphincter fibers. What is the best surgical option if medical therapy fails?", "c": ["Rubber band ligation", "Fistulotomy", "Hartmann procedure", "Lateral internal sphincterotomy", "Incision and drainage"], "a": 3, "e": "Medical therapy: fiber, topical nitroglycerin or calcium channel blocker."}, {"s": "sec-ano", "q": "Painless bright red blood per rectum with bleeding that is not visible externally suggests which condition?", "c": ["Anal fissure", "Perianal abscess", "Colon cancer only", "Perianal fistula", "Internal hemorrhoid"], "a": 4, "e": "Thrombosed external hemorrhoids cause pain."}, {"s": "sec-ano", "q": "What is the usual treatment for a perianal abscess?", "c": ["Incision and drainage with antibiotics", "Fistulotomy", "Rubber band ligation", "Topical nitroglycerin", "Barium enema"], "a": 0, "e": "Deep abscesses are packed and heal by secondary intention."}, {"s": "sec-fis", "q": "A patient reports bubbles in urine and recurrent UTIs. Which diagnosis?", "c": ["Rectovaginal fistula", "Colovesical fistula", "Anal fissure", "Hemorrhoids", "Perianal abscess"], "a": 1, "e": "Pneumaturia and feculent urine; untreated leads to urosepsis."}, {"s": "sec-fis", "q": "Which tumor is most common in the lower third of the anal canal?", "c": ["Adenocarcinoma", "Melanoma", "Squamous cell carcinoma related to HPV", "Lymphoma", "Carcinoid"], "a": 2, "e": "The upper third is usually adenocarcinoma."}];
+const CARDS=[{"l": "Crohn", "f": "Crohn presentation and risk factor?", "b": "RLQ pain, diarrhea, fatigue, weight loss; <b>smoking</b>; oral ulcers, erythema nodosum."}, {"l": "Crohn", "f": "Crohn serology?", "b": "<b>ASCA</b> +, IgA/IgG elevated, p-ANCA negative."}, {"l": "Crohn", "f": "Crohn confirmation and imaging?", "b": "Colonoscopy + <b>MR enterography</b> (or CT enterography)."}, {"l": "Crohn", "f": "Crohn gross pathology?", "b": "Cobblestone from serpiginous anastomosing ulcers; skip areas; creeping fat; fibrosing ileal strictures."}, {"l": "Crohn", "f": "Crohn histology?", "b": "Transmural inflammation, submucosal/subserosal granulomas, crypt distortion."}, {"l": "Crohn", "f": "Crohn bowel distribution?", "b": "40% ileum only, 30% ileum + colon, 30% colon only."}, {"l": "Crohn", "f": "Prognosis facts?", "b": "~20% long remission; ~50% complications by 20 years; ileal disease faster."}, {"l": "Crohn", "f": "Progressive risk factors?", "b": "Age &lt;40, tobacco, perianal/rectal disease, steroid-requiring disease."}, {"l": "Crohn", "f": "Crohn severity?", "b": "Mild: no fever/obstruction, &lt;10% weight loss. Severe: weight loss, failure of steroids + anti-TNF, obstruction/abscess."}, {"l": "Crohn", "f": "Crohn treatment by site?", "b": "Ileitis/ileocolitis/colitis: steroids (budesonide); perianal/fistula: <b>anti-TNF</b>; moderate-severe add anti-TNF + bowel rest/TPN."}, {"l": "Crohn", "f": "Crohn surgery rule?", "b": "Only for perforation, obstruction, abscess; recurrence and <b>short bowel syndrome</b>."}, {"l": "UC", "f": "UC presentation?", "b": "Bloody diarrhea, small frequent stools, tenesmus, urgency; gradual onset."}, {"l": "UC", "f": "UC serology?", "b": "<b>p-ANCA</b> +, ASCA negative."}, {"l": "UC", "f": "UC endoscopy?", "b": "Friable continuous mucosa from rectum, sharp cutoff, pseudopolyps, loss of vascular markings."}, {"l": "UC", "f": "UC severity thresholds?", "b": "Mild &lt;4 stools; moderate &gt;4; severe &ge;6 plus temp &ge;37.5, HR &ge;90, Hgb &lt;10.5, ESR &ge;30."}, {"l": "UC", "f": "UC treatment ladder?", "b": "Mild: 5-ASA/budesonide/topical; moderate: + TNF, oral steroids, MTX, azathioprine/6-MP; severe: IV steroids, TNF, cyclosporine, surgery."}, {"l": "UC", "f": "Proctitis treatment?", "b": "Rectal mesalamine or topical prednisone."}, {"l": "UC", "f": "Acute severe UC management?", "b": "Admit, IV fluids, IV steroids; discharge after endoscopic mucosal healing."}, {"l": "UC", "f": "UC surgery indications?", "b": "Emergent: fulminant/toxic megacolon, perforation, hemorrhage. Elective: dysplasia/cancer, persistent symptoms, &gt;10 years."}, {"l": "UC", "f": "Surgical options?", "b": "Proctocolectomy with ileostomy or <b>ileal pouch-anal anastomosis</b>."}, {"l": "UC", "f": "UC cancer risk?", "b": "Pancolitis and duration &gt;8-10 years."}, {"l": "UC", "f": "Toxic megacolon?", "b": "Dilated colon (&gt;12 cm), absent haustra, silent bowel sounds; UC 75%; <b>no barium enema</b>."}, {"l": "Compare", "f": "Oral ulcers, bone disease, B12 deficiency?", "b": "<b>Crohn only</b> (small bowel)."}, {"l": "Compare", "f": "Shared extraintestinal findings?", "b": "Eye, arthropathy, skin, nephrolithiasis, PSC, thromboembolism."}, {"l": "Compare", "f": "Crohn vs UC extent?", "b": "Crohn: anywhere, transmural, skip. UC: colon only, rectum always, continuous."}, {"l": "IBS", "f": "IBS vs IBD?", "b": "IBS: no inflammation, normal labs, stress worsens, mucus. IBD: inflammation, other systems."}, {"l": "IBS", "f": "IBS treatment?", "b": "Loperamide, dicyclomine, TCAs/SSRIs, fiber, avoid fermentable sugars; limited enzyme/probiotic evidence."}, {"l": "Diverticular", "f": "Diverticulosis vs diverticulitis?", "b": "Mucosal outpouching at nutrient-artery penetration vs inflammation of a diverticulum."}, {"l": "Diverticular", "f": "Diverticulitis presentation?", "b": "LLQ pain, fever, leukocytosis, guarding; CT pericolic stranding."}, {"l": "Diverticular", "f": "Uncomplicated diverticulitis treatment?", "b": "Analgesics, liquid diet, reassess 2-3 days; antibiotics optional; colonoscopy ~6 weeks."}, {"l": "Diverticular", "f": "Complicated diverticulitis?", "b": "IV antibiotics, fluids, NPO; complications: perforation, abscess, obstruction, fistula; abscess nonoperative 80%."}, {"l": "Anorectal", "f": "Anal fissure?", "b": "Pain on defecation; linear tear; fiber, nitroglycerin/CCB ointment; lateral internal sphincterotomy."}, {"l": "Anorectal", "f": "Hemorrhoids?", "b": "Internal: painless bleeding; thrombosed external: pain; banding; urgent surgery if necrotic."}, {"l": "Anorectal", "f": "Perianal abscess?", "b": "Intersphincteric anal gland infection; I&amp;D + antibiotics."}, {"l": "Anorectal", "f": "Perianal fistula?", "b": "Crypt to skin tunnel; fistulotomy; Crohn: anti-TNF (50% closure)."}, {"l": "Fistulas", "f": "Rectovaginal fistula?", "b": "Stool/gas from vagina; childbirth, hysterectomy, Crohn; repair, plug, mesh."}, {"l": "Fistulas", "f": "Colovesical fistula?", "b": "Pneumaturia, fecaluria, recurrent UTI; surgery; urosepsis risk."}, {"l": "Fistulas", "f": "Anal cancer by location?", "b": "Upper third adenocarcinoma; lower third SCC (HPV); HIV/MSM risk."}];
+
+(function(){
+ const hosts={};
+ QS.forEach((o)=>{
+  const sec=document.getElementById(o.s); if(!sec)return;
+  let host=hosts[o.s];
+  if(!host){host=document.createElement('details');host.className='pq';host.dataset.done=0;host.dataset.ok=0;host.dataset.n=0;
+   host.innerHTML='<summary>Check yourself (<span class="cnt"></span> questions) &mdash; click to open</summary><p class="score">Click an answer to see the explanation.</p>';sec.appendChild(host);hosts[o.s]=host;}
+  host.dataset.n=+host.dataset.n+1;host.querySelector('.cnt').textContent=host.dataset.n;const num=host.dataset.n;
+  const d=document.createElement('div');d.className='quiz-q';
+  d.innerHTML='<div class="quiz-mini-header">Practice '+num+'</div><p>'+o.q+'</p>';
+  const ex=document.createElement('div');ex.className='quiz-explain';ex.innerHTML=o.e;
+  o.c.forEach((t,j)=>{const b=document.createElement('button');b.className='quiz-choice';b.innerHTML=t;
+   b.onclick=()=>{[...d.querySelectorAll('.quiz-choice')].forEach((x,k)=>{x.disabled=true;if(k===o.a)x.classList.add('correct');});
+    if(j!==o.a)b.classList.add('incorrect');host.dataset.done=+host.dataset.done+1;if(j===o.a)host.dataset.ok=+host.dataset.ok+1;ex.style.display='block';
+    host.querySelector('.score').textContent='Score: '+host.dataset.ok+' / '+host.dataset.done+' of '+host.dataset.n;};
+   d.appendChild(b);});
+  d.appendChild(ex);host.appendChild(d);});
+})();
+const tg=document.getElementById('sidenavToggle'),pn=document.getElementById('sidenavPanel');
+tg.onclick=()=>pn.classList.toggle('open');
+pn.querySelectorAll('a').forEach(a=>a.onclick=()=>pn.classList.remove('open'));
+const secs=[...document.querySelectorAll('section.card')],links=[...pn.querySelectorAll('a')];
+function spy(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((l,i)=>l.classList.toggle('active',i===cur));}
+addEventListener('scroll',spy);spy();
+document.querySelectorAll('.figure img').forEach(im=>{im.title='Click to open full size';im.onclick=()=>{try{const [h,b]=im.src.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);window.open(URL.createObjectURL(new Blob([u],{type:m})),'_blank');}catch(e){}};});
+
+(function(){
+const ov=document.getElementById('fcOv'),card=document.getElementById('fcCard'),chips=document.getElementById('fcChips');
+const LECS=['All'].concat(Array.from(new Set(CARDS.map(c=>c.l))));
+document.getElementById('fcN').textContent=CARDS.length;
+let lec='All',deck=[],i=0,back=false,got={},miss={},onlyMiss=false;
+CARDS.forEach((c,k)=>c.id=k);
+function build(){deck=CARDS.filter(c=>(lec==='All'||c.l===lec)&&(!onlyMiss||miss[c.id]));i=0;back=false;draw();}
+function draw(){
+ chips.innerHTML=LECS.map(l=>'<button class="fc-chip'+(l===lec?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('');
+ chips.querySelectorAll('.fc-chip').forEach(b=>b.onclick=()=>{lec=b.dataset.l;onlyMiss=false;build();});
+ if(!deck.length){card.className='fc-card';card.innerHTML='<div class="fc-lab">Nothing here</div>No cards in this view.';document.getElementById('fcProg').textContent='';return;}
+ const c=deck[i];card.className='fc-card'+(back?' back':'');
+ card.innerHTML='<div class="fc-lab">'+c.l+' &middot; '+(back?'answer':'prompt')+'</div><div class="fc-body">'+(back?c.b:c.f)+'</div>';
+ const g=Object.keys(got).length,m=Object.keys(miss).length;
+ document.getElementById('fcProg').textContent=(i+1)+' / '+deck.length+'  ·  got '+g+' · missed '+m;
+}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw();}
+function mark(ok){if(!deck.length)return;const c=deck[i];if(ok){got[c.id]=1;delete miss[c.id];}else{miss[c.id]=1;delete got[c.id];}go(1);}
+document.getElementById('fcOpen').onclick=()=>{ov.classList.add('on');build();};
+document.getElementById('fcX').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+card.onclick=()=>{back=!back;draw();};
+document.getElementById('fcFlip').onclick=()=>{back=!back;draw();};
+document.getElementById('fcPrev').onclick=()=>go(-1);
+document.getElementById('fcNext').onclick=()=>go(1);
+document.getElementById('fcGot').onclick=()=>mark(true);
+document.getElementById('fcMiss').onclick=()=>mark(false);
+document.getElementById('fcShuf').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;back=false;draw();};
+document.getElementById('fcRev').onclick=()=>{onlyMiss=true;build();};
+document.getElementById('fcRst').onclick=()=>{got={};miss={};onlyMiss=false;lec='All';build();};
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key==='Escape')ov.classList.remove('on');
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();back=!back;draw();}
+ else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+})();
+</script></body></html>
