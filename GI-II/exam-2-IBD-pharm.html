@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacology of IBD and IBS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ee;--cream-card:#fffdf8;--forest-dark:#1f3d2c;--forest:#2f5540;--sage:#7c9885;--sage-light:#e8efe6;--border:#d9d0bd;--accent:#b5602f;--text-main:#2b2620;--text-soft:#6b6357;--correct:#2f7a4a;--incorrect:#b23a2e;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Lora',serif;background:var(--cream);color:var(--text-main);line-height:1.55;}
+  .back-btn{position:fixed;top:18px;left:18px;z-index:70;background:var(--cream-card);border:1px solid var(--border);color:var(--forest-dark);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;padding:8px 14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .back-btn:hover{background:var(--sage-light);}
+  .header{background:var(--forest-dark);color:var(--cream);padding:56px 24px 30px;text-align:center;}
+  .header h1{font-size:1.8rem;margin:0 0 8px;font-weight:700;}
+  .header p{margin:0;color:var(--sage-light);font-family:'IBM Plex Mono',monospace;font-size:.82rem;}
+  .top-contents{max-width:820px;margin:26px auto 0;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:18px 26px;}
+  .top-contents b{font-family:'IBM Plex Mono',monospace;font-size:.8rem;text-transform:uppercase;color:var(--forest);}
+  .top-contents ul{columns:2;margin:10px 0 0;padding-left:20px;}
+  .top-contents li{margin-bottom:6px;font-size:.92rem;}
+  .top-contents a{color:var(--text-main);text-decoration:none;}
+  .top-contents a:hover{color:var(--accent);text-decoration:underline;}
+  .sidenav-toggle{position:fixed;right:0;top:140px;z-index:70;background:var(--forest);color:var(--cream);border:none;font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:10px;writing-mode:vertical-rl;cursor:pointer;border-radius:8px 0 0 8px;}
+  .sidenav-panel{position:fixed;right:-250px;top:0;height:100vh;width:230px;background:var(--cream-card);border-left:1px solid var(--border);box-shadow:-2px 0 8px rgba(0,0,0,.08);z-index:69;padding:80px 18px 18px;transition:right .25s ease;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+  .sidenav-panel.open{right:0;}
+  .sidenav-panel a{color:var(--forest-dark);text-decoration:none;font-size:.85rem;padding:6px 8px;border-radius:6px;}
+  .sidenav-panel a:hover,.sidenav-panel a.active{background:var(--sage-light);font-weight:600;}
+  .container{max-width:900px;margin:0 auto;padding:20px 20px 80px;}
+  section.card{background:var(--cream-card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  section.card h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--forest-dark);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:0;}
+  section.card h3{font-family:'IBM Plex Mono',monospace;font-size:.86rem;text-transform:uppercase;color:var(--accent);margin:22px 0 8px;letter-spacing:.02em;}
+  section.card p,section.card li{font-size:.94rem;}
+  section.card ul{padding-left:22px;margin:6px 0;}
+  .hi{background:#fdf0d5;padding:1px 4px;border-radius:3px;}
+  .callout{background:var(--sage-light);border:1px solid var(--sage);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:.9rem;}
+  .callout.warn{background:#fbeee4;border-color:#d9a781;}
+  .callout b.lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--forest);margin-bottom:4px;}
+  .callout.warn b.lbl{color:var(--accent);}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;background:#f1e3c4;color:#8a5a14;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:4px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.85rem;background:var(--cream-card);}
+  table th{background:var(--forest);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.66rem;text-transform:uppercase;padding:8px 10px;text-align:left;border:1px solid var(--forest-dark);}
+  table td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;}
+  table tr:nth-child(even) td{background:#f5f0e5;}
+  .tw{overflow-x:auto;}
+  .figure{text-align:center;margin:14px 0;}
+  .figure img{cursor:zoom-in;max-width:100%;height:auto;max-height:430px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px;}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text-soft);margin-top:6px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#f5f0e5;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;}
+  .quiz-mini-header{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;color:var(--forest);margin:0 0 6px;}
+  .quiz-q{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fffefb;}
+  .quiz-q p{margin:0 0 8px;font-weight:600;}
+  .quiz-choice{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;color:var(--text-main);}
+  .quiz-choice:hover{background:var(--sage-light);}
+  .quiz-choice.correct{background:#dff0e4;border-color:var(--correct);}
+  .quiz-choice.incorrect{background:#f8e1de;border-color:var(--incorrect);}
+  .quiz-choice:disabled{cursor:default;}
+  .quiz-explain{display:none;margin-top:8px;font-size:.88rem;background:var(--sage-light);border-left:3px solid var(--forest);padding:8px 12px;border-radius:4px;}
+  details.ans{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:#fffefb;}
+  details.ans summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--forest);}
+  .practice{border-top:2px dashed var(--sage);margin-top:24px;padding-top:4px}
+  .score{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--forest-dark);}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}.top-contents ul{columns:1;}section.card{padding:20px 16px;}.header{padding-top:64px;}.header h1{font-size:1.45rem;}}
+</style>
+<!--FC1--><style>
+.fc-foot{margin:36px 0 10px;text-align:center}
+.fc-badge{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(31,61,44,.3)}
+.fc-badge:hover{background:var(--forest-dark)}
+.fc-badge span{background:var(--cream);color:var(--forest-dark);border-radius:999px;padding:1px 9px;font-weight:600}
+.fc-ov{position:fixed;inset:0;background:rgba(31,61,44,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.fc-ov.on{display:flex}
+.fc-box{background:var(--cream);border:1px solid var(--border);border-radius:14px;width:min(680px,100%);max-height:96vh;overflow:auto;padding:16px 18px;font-family:'Lora',serif;color:var(--text-main)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fc-top b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;color:var(--forest)}
+.fc-x{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1rem;color:var(--text-soft)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{border:1px solid var(--border);background:var(--cream-card);border-radius:999px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;cursor:pointer;color:var(--text-main)}
+.fc-chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fc-card{min-height:230px;border:1px solid var(--border);border-radius:12px;background:var(--cream-card);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:1.05rem;line-height:1.5;text-align:center;user-select:none}
+.fc-card.back{background:var(--sage-light);border-color:var(--sage);font-size:.98rem;text-align:left}
+.fc-lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;text-align:center}
+.fc-card.back .fc-lab{text-align:left}
+.fc-card b{color:var(--forest-dark)}
+.fc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fc-row button{font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid var(--border);background:var(--cream-card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--text-main)}
+.fc-row .fc-ok{background:var(--correct);color:#fff;border-color:var(--correct)}
+.fc-row .fc-no{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.fc-row .sp{flex:1}
+.fc-prog{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--text-soft)}
+</style><!--/FC1-->
+<style>.rd{color:#b3261e}details.pq{margin-top:22px;border:1px dashed var(--sage);border-radius:10px;padding:6px 14px;background:#fffefb}details.pq>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--forest);padding:6px 0}.score{margin:6px 0}</style>
+</head><body>
+<a href="../index.html" class="back-btn">&larr; Back to Study Guides</a>
+<div class="header"><h1>Pharmacology of IBD and IBS</h1><p>Built from Dr. Waller's pharmacology video lecture, slides and notes packet &middot; GI II &middot; Exam 2</p></div>
+<div class="top-contents"><b>Contents</b><ul><li><a href="#sec-ibd">1. IBD Overview, Pathogenesis and Where Drugs Act</a></li><li><a href="#sec-asa">2. Aminosalicylates (5-ASA)</a></li><li><a href="#sec-gc">3. Glucocorticoids</a></li><li><a href="#sec-imm">4. Immunosuppressants: Purine Analogs, Methotrexate, Cyclosporine</a></li><li><a href="#sec-bio">5. Anti-TNF and Anti-Integrin Biologics</a></li><li><a href="#sec-adv">6. Advanced Therapies, Antibiotics, Probiotics, Fecal Transplant</a></li><li><a href="#sec-ibs">7. Irritable Bowel Syndrome (IBS) Pharmacology</a></li><li><a href="#sec-sum">8. High-Yield Summary Table</a></li></ul></div>
+<button class="sidenav-toggle" id="sidenavToggle">&#9776; Sections</button>
+<div class="sidenav-panel" id="sidenavPanel"><a href="#sec-ibd">IBD Overview</a><a href="#sec-asa">5-ASA</a><a href="#sec-gc">Glucocorticoids</a><a href="#sec-imm">Immunomodulators</a><a href="#sec-bio">Biologics</a><a href="#sec-adv">Advanced & Other</a><a href="#sec-ibs">IBS Drugs</a><a href="#sec-sum">High-Yield Summary</a></div>
+<div class="container">
+<div class="callout" style="margin-top:0"><b class="lbl">How this guide is built</b>Built from the lecture slides, narration and notes packet; <b class="rd">red</b> marks drugs in red font on the slides. Practice questions sit in a collapsed tab at the end of each section; the last section is a high-yield summary table.</div>
+<section class="card" id="sec-ibd"><h2>1. IBD Overview, Pathogenesis and Where Drugs Act</h2>
+<p>Inflammatory bowel disease (IBD) = <b>chronic, relapsing-remitting</b> intestinal inflammation causing diarrhea, abdominal pain, bleeding, anemia, and weight loss. <span class="rd">Red</span> in this guide marks drugs Dr. Waller put in red font on her slides.</p>
+<div class="tw"><table><thead><tr><th></th><th>Ulcerative colitis (UC)</th><th>Crohn disease (CD)</th></tr></thead><tbody>
+<tr><td>Distribution</td><td>Continuous from the <b>anal verge</b> proximally; rectum/colon</td><td><b>Discontinuous skip lesions</b>, mouth to anus, most common near the <b>ileocecal valve</b></td></tr>
+<tr><td>Depth</td><td><b>Mucosa/submucosa</b></td><td><b>Transmural</b> &rarr; fibrosis, strictures, fistulas (20-40% lifetime fistula risk)</td></tr>
+<tr><td>Immune pathway</td><td><b>TH2-like</b>: IL-4, IL-13</td><td><b>TH1-mediated</b>: IL-12, IL-23, IFN-&gamma;, TNF-&alpha;; TH17 (IL-17, IL-21, IL-22, IL-26) prominent</td></tr>
+<tr><td>Histology</td><td>Superficial lymphocytic/neutrophilic infiltrate</td><td>Lymphocytes, macrophages, <b>granulomas</b>, fibrosis</td></tr>
+<tr><td>Surgery</td><td>Colectomy is curative</td><td>Not curative</td></tr>
+</tbody></table></div>
+<ul>
+<li>Extraintestinal: joints, skin, eyes; <b>primary sclerosing cholangitis (esp. UC)</b>; anxiety and depression; chronic severe disease raises <b>colorectal cancer</b> risk.</li>
+<li><b>Etiology:</b> aberrant immune response to gut microbiota in genetically susceptible people; microbiome dysbiosis.</li>
+<li><b>Mechanism map:</b> impaired epithelial barrier &rarr; antigens reach dendritic cells &rarr; IL-12/IL-23 drive TH1 (CD); IL-4 drives TH2 (UC); TH17 adds IL-17/21/22 &rarr; IFN-&gamma; and TNF-&alpha; activate macrophages &rarr; leukocyte recruitment via <b>integrins</b>. Drug targets: <b>TNF-&alpha;, IL-12/IL-23, integrins, JAK</b>, plus broad immunosuppressants and microbiome modifiers.</li>
+<li><b>Therapeutic goal:</b> control flares, maintain remission, treat extraintestinal disease; now aim for <b>mucosal healing</b> (better long-term outcomes), not only symptom relief.</li>
+</ul>
+<div class="callout"><b class="lbl">Drug classes</b>5-ASA (mesalamine, sulfasalazine, olsalazine, balsalazide) &bull; glucocorticoids (prednisone, <b class="rd">budesonide</b>, hydrocortisone) &bull; immunosuppressants (<b class="rd">azathioprine</b>, 6-MP, methotrexate, cyclosporine) &bull; anti-TNF (<b class="rd">infliximab</b>, adalimumab, certolizumab, golimumab) &bull; anti-integrin (natalizumab, <b class="rd">vedolizumab</b>) &bull; anti-IL-23 &bull; JAK inhibitors &bull; S1P modulator &bull; antibiotics.</div>
+</section>
+<section class="card" id="sec-asa"><h2>2. Aminosalicylates (5-ASA)</h2>
+<p>Agents: <b class="rd">sulfasalazine</b>, <b class="rd">olsalazine</b>, <b class="rd">balsalazide</b>, and mesalamine forms (Apriso, Asacol, Lialda, Pentasa; rectal Rowasa, Canasa).</p>
+<h3>Mechanism</h3>
+<ul>
+<li>Uncertain; modulates <b>cyclooxygenase (prostaglandin) and lipoxygenase (leukotriene)</b> mediators; works <b>topically</b> on diseased mucosa, not systemically.</li>
+<li>Other proposed actions: inhibits <b>NF-&kappa;B</b>, reduces IL-1/TNF-&alpha;, inhibits NK cells, mucosal lymphocytes and macrophages, <b>scavenges reactive oxygen species</b>, activates PPAR-&gamma;.</li>
+<li>Although it is a salicylate, 5-ASA does not act by COX inhibition itself. <b>Traditional NSAIDs are contraindicated</b> (can exacerbate IBD).</li>
+</ul>
+<h3>Formulations: protecting the upper GI tract</h3>
+<p>5-ASA alone is too toxic to the upper GI tract (absorbed early), so it is delivered by design:</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Agents</th><th>How it works</th></tr></thead><tbody>
+<tr><td><b>Azo prodrugs</b></td><td><b class="rd">Sulfasalazine</b> (5-ASA + <b>sulfapyridine</b>), <b class="rd">olsalazine</b> (two 5-ASA), <b class="rd">balsalazide</b> (5-ASA + inert carrier)</td><td>Azo (N=N) bond blocks small-intestine absorption; <b>colonic bacteria cleave it</b>, releasing 5-ASA in terminal ileum/colon</td></tr>
+<tr><td><b>Coated mesalamine</b></td><td>Delayed/extended release (Apriso, Asacol, Lialda, Pentasa)</td><td>Resin, pH-sensitive film or ethylcellulose coats release drug throughout the GI tract, or only in terminal ileum/colon. Removes sulfapyridine.</td></tr>
+<tr><td><b>Rectal</b></td><td>Rowasa (enema), Canasa (suppository)</td><td>Direct delivery to rectum/distal colon</td></tr>
+</tbody></table></div>
+<h3>Use</h3>
+<ul>
+<li><b>First line for mild-to-moderate UC.</b> Limited/unproven role in Crohn (not for maintenance, since effect is mucosal and does not reach transmural inflammation).</li>
+<li>Efficacy depends on the drug <b>reaching the site of disease</b>: rectum/distal colon &rarr; suppository or enema; proximal colon &rarr; azo or mesalamine; <b>small-bowel Crohn &rarr; mesalamine that releases in the small intestine</b> (theoretical advantage over azo).</li>
+</ul>
+<h3>Adverse effects</h3>
+<div class="tw"><table><thead><tr><th>Drug</th><th>ADRs</th></tr></thead><tbody>
+<tr><td><b class="rd">Sulfasalazine</b> (from sulfapyridine; high incidence, lecture quotes up to ~45%)</td><td>Dose-related headache, nausea, fatigue (take with meals or lower the dose); allergic rash, fever, <b>Stevens-Johnson syndrome</b>; hepatitis, pneumonitis, <b>hemolytic anemia</b>, bone marrow suppression; <b>reversible &darr; sperm count/motility</b> (not female fertility); <b>inhibits folate absorption &rarr; give folate</b></td></tr>
+<tr><td>Mesalamine</td><td>Well tolerated: headache, dyspepsia, rash. Rare <b>interstitial nephritis</b> (monitor renal function); pancreatitis, pericarditis, pleuritis</td></tr>
+<tr><td><b class="rd">Olsalazine</b></td><td><b>Diarrhea in 10-20%</b></td></tr>
+</tbody></table></div>
+<p>Sulfasalazine and mesalamine cross the placenta but appear safe in pregnancy (some mesalamine coatings raise concern).</p>
+</section>
+<section class="card" id="sec-gc"><h2>3. Glucocorticoids</h2>
+<ul>
+<li><b>Agents:</b> prednisone (most common oral), prednisolone, methylprednisolone, <b class="rd">budesonide</b>, hydrocortisone, triamcinolone. <b>IV methylprednisolone or hydrocortisone</b> for severe flares.</li>
+<li><b>Mechanism:</b> &darr; adhesion molecule expression; &darr; TNF-&alpha;, IL-1 and chemokines (IL-8); inhibit transcription of nitric oxide synthase, <b>phospholipase A<sub>2</sub>, COX-2, and NF-&kappa;B</b>.</li>
+<li><b>Use:</b> moderate-to-severe IBD and <b>acute flares</b>; higher dose until response, then slow taper. <b>Not useful for maintaining remission.</b> Hydrocortisone enemas, foam, suppositories for rectum/sigmoid disease.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Response group</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><b>Responsive</b></td><td>Improves in 1-2 weeks; stays in remission after taper</td></tr>
+<tr><td><b>Dependent</b></td><td>Responds, relapses when dose is reduced or stopped</td></tr>
+<tr><td><b>Unresponsive</b></td><td>No improvement despite prolonged high dose</td></tr>
+</tbody></table></div>
+<h3>Budesonide</h3>
+<ul>
+<li>Synthetic prednisolone analog with <b>much higher glucocorticoid receptor affinity</b>; <b>controlled-release</b> to the distal ileum and colon.</li>
+<li><b>Extensive first-pass metabolism</b> (partly CYP3A4) and low oral bioavailability &rarr; less systemic exposure. Same adverse-effect profile as conventional steroids but <b>lower incidence</b>. Used for Crohn ileitis.</li>
+</ul>
+<p><b>ADRs (conventional):</b> skin thinning, Cushingoid features, weight redistribution, hypertension, hyperglycemia, infection, osteoporosis, myopathy, cataracts, psychiatric/cognitive effects; insomnia and peptic ulcers within days. <b>HPA axis suppression: taper to avoid adrenal insufficiency.</b> Little serious toxicity if under 2 weeks.</p>
+</section>
+<section class="card" id="sec-imm"><h2>4. Immunosuppressants: Purine Analogs, Methotrexate, Cyclosporine</h2>
+<h3>Azathioprine and 6-mercaptopurine (6-MP)</h3>
+<ul>
+<li><b class="rd">Azathioprine</b> &rarr; 6-MP &rarr; active <b>6-thioguanine nucleotides</b>: impair purine synthesis, suppress B and T cell function, immunoglobulin production, IL-2 secretion.</li>
+<li><b>Use:</b> induction and maintenance of remission in UC and CD; <b>steroid-sparing</b> (steroid-dependent or resistant patients). <b>Delayed onset: median 17 weeks</b> (6-thioguanine accumulates, half-life of days), so not for acute flares.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Pathway</th><th>Enzyme</th><th>Result</th></tr></thead><tbody>
+<tr><td>Inactivation</td><td><b>Xanthine oxidase</b> (XO)</td><td>6-thiouric acid (inactive)</td></tr>
+<tr><td>Methylation</td><td><b>TPMT</b></td><td>6-MMP (hepatotoxic)</td></tr>
+<tr><td>Activation</td><td><b>HGPRT</b></td><td>6-thioguanine nucleotides (active)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Low TPMT activity &rarr; high risk of bone marrow suppression.</b> Rapid metabolizers &rarr; hepatotoxicity and less effect. Genotype/enzyme testing guides dosing.</li>
+<li><b>Allopurinol</b> inhibits xanthine oxidase &rarr; more active/toxic drug: <b>reduce dose to 25%</b>.</li>
+<li><b>ADRs:</b> idiosyncratic pancreatitis (~5%), fever, rash, arthralgia; dose-related <b>bone marrow suppression</b> (monitor CBC), &uarr; LFTs; long-term <b>lymphoma</b>; nausea/vomiting.</li>
+</ul>
+<h3>Methotrexate (MTX)</h3>
+<ul>
+<li>Folic acid analog; inhibits <b>dihydrofolate reductase</b>; &darr; T-cell activation and cytokines (may release adenosine, induce T-cell apoptosis).</li>
+<li><b>15-25 mg weekly SC</b>; t&frac12; 3-10 h; ~90% renal excretion; <b>give folic acid</b>.</li>
+<li><b>Use:</b> steroid-dependent/resistant <b>Crohn disease</b>, maintenance, adjunct to biologics. UC efficacy uncertain.</li>
+<li><b>ADRs:</b> nausea, stomatitis (mouth ulcers), fatigue, alopecia, macrocytosis; &uarr; toxicity with <b>NSAIDs, PPIs, penicillins</b>; renal insufficiency increases toxicity.</li>
+</ul>
+<h3>Cyclosporine</h3>
+<ul>
+<li><b>Calcineurin inhibitor</b> &rarr; &darr; IL-2 from T-helper cells &rarr; &darr; T-cell activation.</li>
+<li>Erratic oral absorption; 90-98% protein bound; t&frac12; 9-18 h.</li>
+<li><b>Use:</b> <b>severe steroid-resistant UC</b>, IV 2-4 mg/kg/day for rapid response; short-term <b>bridge</b> (may avoid colectomy).</li>
+<li><b>ADRs:</b> infection, <b>nephrotoxicity, hypertension</b>, seizures, neuropathy; major drug interactions.</li>
+</ul>
+</section>
+<section class="card" id="sec-bio"><h2>5. Anti-TNF and Anti-Integrin Biologics</h2>
+<h3>Anti-TNF-&alpha; antibodies</h3>
+<div class="tw"><table><thead><tr><th>Agent</th><th>Structure</th></tr></thead><tbody>
+<tr><td><b class="rd">Infliximab</b> (Remicade)</td><td><b>Chimeric</b> mouse-human IgG1 (IV)</td></tr>
+<tr><td>Adalimumab (Humira)</td><td>Fully humanized IgG1</td></tr>
+<tr><td>Golimumab (Simponi)</td><td>Fully humanized IgG1</td></tr>
+<tr><td>Certolizumab pegol (Cimzia)</td><td>Humanized <b>PEGylated Fab fragment</b> (longer half-life)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>MOA:</b> bind <b>soluble and membrane-bound TNF-&alpha;</b> with high affinity, preventing receptor binding (a ligand "sink"); membrane TNF binding causes <b>reverse signaling</b> that suppresses cytokines; likely lyses TNF-producing macrophages and T cells (complement, ADCC).</li>
+<li><b>Use:</b> acute and chronic <b>moderate-to-severe Crohn</b> after inadequate response to conventional therapy (including steroid-dependent and 6-MP/MTX failures). <b>~60% improve, ~30% remission; median response 2 weeks.</b> UC role less clear (colectomy is curative).</li>
+<li><b>ADRs:</b> serious infections (sepsis, <b>TB reactivation</b>, invasive fungal, hepatitis B); <b>screen for latent TB before starting</b>; antibodies to the antibody (ATA) reduce effect and cause infusion reactions; delayed serum-sickness-like reaction (1%, 1-2 weeks); rare hepatic failure, <b>lupus-like syndrome</b>, <b>demyelinating disorders</b>, <b>new or worse heart failure</b>, psoriasiform rash, lymphoma. Risk of infection rises with concomitant steroids.</li>
+</ul>
+<h3>Anti-integrin therapy</h3>
+<p>Integrins on leukocytes bind adhesion molecules on vascular endothelium so cells can migrate into inflamed tissue; these drugs block that.</p>
+<div class="tw"><table><thead><tr><th></th><th>Natalizumab (Tysabri)</th><th><b class="rd">Vedolizumab</b> (Entyvio)</th></tr></thead><tbody>
+<tr><td>Target</td><td><b>&alpha;4 integrin</b> (humanized IgG4)</td><td><b>&alpha;4&beta;7 integrin</b>; blocks binding to <b>MAdCAM-1</b></td></tr>
+<tr><td>Site</td><td>Gut <b>and CNS</b></td><td><b>Gut-specific</b></td></tr>
+<tr><td>Key risk</td><td><b>Progressive multifocal leukoencephalopathy (PML)</b> (JC virus); restricted <b>TOUCH</b> program; withdrawn 2005, returned 2008 for CD</td><td>Low PML risk; infusion reactions, small opportunistic infection risk</td></tr>
+<tr><td>Status</td><td>Almost never used since vedolizumab</td><td>Preferred anti-integrin</td></tr>
+</tbody></table></div>
+<p><b>Use:</b> moderate-to-severe UC or CD in patients who <b>cannot take or fail anti-TNF agents</b>.</p>
+</section>
+<section class="card" id="sec-adv"><h2>6. Advanced Therapies, Antibiotics, Probiotics, Fecal Transplant</h2>
+<div class="tw"><table><thead><tr><th>Class / agent</th><th>MOA</th><th>Use</th><th>Key ADRs</th></tr></thead><tbody>
+<tr><td><b>Ustekinumab</b> (anti-IL-12/23)</td><td>IgG1 mAb blocks IL-12 and IL-23 &rarr; &darr; TH1 and TH17; IV then 90 mg SC q8 weeks</td><td>Moderate-severe CD (also UC)</td><td>Hypersensitivity, infections, TB/herpes reactivation; &lt;3% neutralizing antibodies</td></tr>
+<tr><td><b>Risankizumab</b> (anti-IL-23)</td><td>Humanized mAb against IL-23; IV induction then 360 mg SC q8 weeks</td><td>Moderate-severe CD</td><td><b>Drug-induced liver injury</b>: monitor LFTs</td></tr>
+<tr><td><b>Tofacitinib</b> (JAK)</td><td>Nonselective: JAK1 and JAK3; oral; CYP3A4</td><td>Moderate-severe UC</td><td>Infections, <b>herpes zoster</b>, &uarr; cholesterol (HDL and LDL); <b>boxed warning</b>: CV events, thrombosis, cancer, death</td></tr>
+<tr><td><b>Upadacitinib</b> (JAK)</td><td><b>Selective JAK1</b>; oral</td><td>Moderate-severe UC</td><td>Same boxed warning</td></tr>
+<tr><td><b>Ozanimod</b> (S1P modulator)</td><td>S1P receptor agonist: <b>sequesters lymphocytes in lymph nodes</b></td><td>Moderate-severe UC</td><td>Bradyarrhythmia, liver injury, macular edema, infections; screen CBC, LFTs, EKG; contraindicated with MI, unstable angina, stroke/TIA, HF, severe untreated sleep apnea, MAO inhibitors</td></tr>
+</tbody></table></div>
+<h3>Antibiotics (not FDA approved for IBD)</h3>
+<ul>
+<li>Rationale: dysbiosis. <b>Metronidazole, ciprofloxacin</b>, amoxicillin-clavulanate, piperacillin-tazobactam, TMP-SMX.</li>
+<li>Uses: adjunct in severe disease with sepsis risk; <b>perforating/fistulizing Crohn</b> (abscess, perianal disease, fistulas); <b>postoperative prophylaxis</b> in CD; small-bowel bacterial overgrowth; secondary <i>C. difficile</i>.</li>
+</ul>
+<h3>Probiotics and fecal microbiota transplant (FMT)</h3>
+<ul>
+<li><b>Probiotics</b> (<i>Lactobacillus</i>, <i>Bifidobacterium</i>): some benefit in <b>UC and pouchitis</b>; primary-therapy role unclear.</li>
+<li><b>FMT:</b> donor stool; <b>proven for antibiotic-resistant <i>C. difficile</i></b>; mixed results in UC and CD.</li>
+</ul>
+<h3>Therapeutic pyramid</h3>
+<ul>
+<li><b>Mild:</b> 5-ASA (UC, Crohn colitis), topical steroids (UC), antibiotics (Crohn colitis/perianal), budesonide (Crohn ileitis).</li>
+<li><b>Moderate / failed mild:</b> oral steroids, immunomodulators (azathioprine, 6-MP, MTX), anti-TNF.</li>
+<li><b>Severe:</b> IV steroids, anti-TNF, surgery; <b>natalizumab</b> for severe CD that failed immunomodulators and anti-TNF; <b>cyclosporine</b> for severe UC after failed IV steroids.</li>
+<li>Lower in the pyramid = less effective but safer.</li>
+</ul>
+</section>
+<section class="card" id="sec-ibs"><h2>7. Irritable Bowel Syndrome (IBS) Pharmacology</h2>
+<ul>
+<li>IBS: recurrent abdominal pain with altered bowel habits; <b>10-15% of the U.S. population</b> (2-3&times; more in women); <b>IBS-D, IBS-C, or mixed</b>; enhanced visceral sensitivity; often with anxiety or depression.</li>
+<li><b>Serotonin:</b> distention releases 5-HT from enterochromaffin cells &rarr; <b>5-HT<sub>1P</sub></b> on intrinsic afferents (peristaltic/secretory reflexes) and <b>5-HT<sub>3</sub></b> on extrinsic afferents (pain); <b>5-HT<sub>4</sub></b> increases ACh and cGMP release (motility).</li>
+<li><b>Goals:</b> relieve pain and improve bowel function. <b>First step: counseling and diet</b> (low-FODMAP, lactose/gluten avoidance, fiber).</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Symptom pattern</th><th>Drug choice</th></tr></thead><tbody>
+<tr><td><b>Diarrhea-predominant</b></td><td><b class="rd">Loperamide</b> (episodic, urgent situations); <b class="rd">diphenoxylate</b>; severe women: <b class="rd">alosetron</b></td></tr>
+<tr><td><b>Constipation-predominant</b></td><td>Fiber / <b class="rd">psyllium</b> bulk-forming (may worsen gas and pain), <b>osmotic laxatives</b> (milk of magnesia, PEG); women: <b class="rd">lubiprostone</b></td></tr>
+<tr><td><b>Chronic pain</b></td><td>Low-dose <b>amitriptyline</b> (tricyclic): no mood effect at these doses; alters central processing of visceral pain; anticholinergic slowing of motility and fewer stools</td></tr>
+<tr><td>Cramping</td><td><b class="rd">Dicyclomine, hyoscyamine</b> (antispasmodics)</td></tr>
+</tbody></table></div>
+<h3>Drug details</h3>
+<div class="tw"><table><thead><tr><th>Drug</th><th>MOA</th><th>Use</th><th>ADRs</th></tr></thead><tbody>
+<tr><td><b class="rd">Dicyclomine, hyoscyamine</b></td><td>Anticholinergic: block <b>muscarinic</b> receptors in enteric plexus and smooth muscle</td><td>Short-term pain relief; long-term benefit unproven</td><td>Minimal at low dose; high dose: dry mouth, blurred vision, urinary retention, constipation</td></tr>
+<tr><td><b class="rd">Alosetron</b></td><td>Highly selective <b>5-HT<sub>3</sub> antagonist</b>: &darr; visceral pain, &darr; colonic motility</td><td><b>Severe IBS-D in women</b> who failed other therapy; &darr; pain, urgency, stool frequency</td><td><b>Constipation (30%; stop in 10%)</b>, <b>ischemic colitis (3 per 1000)</b>; withdrawn 2000, returned 2002 under <b>restricted program</b></td></tr>
+<tr><td><b class="rd">Lubiprostone</b></td><td>Activates <b>type 2 chloride channels (ClC-2)</b> in small intestine; &uarr; Cl<sup>&minus;</sup>-rich fluid secretion, &darr; transit; (EP4/cAMP pathway); <b>delays gastric emptying</b></td><td><b>IBS-C in women</b>; men unproven; ~8% over placebo</td><td><b>Nausea</b> (delayed gastric emptying), anorexia</td></tr>
+<tr><td>Tegaserod</td><td><b>5-HT<sub>4</sub> partial agonist</b>: &uarr; motility, &darr; visceral sensation</td><td>Women with severe IBS-C</td><td>Diarrhea; withdrawn 2007 for ischemic CV events (restricted access)</td></tr>
+<tr><td><b class="rd">Psyllium</b>, bran</td><td>Bulk-forming laxatives</td><td>IBS-C</td><td>Gas, bloating</td></tr>
+</tbody></table></div>
+<p>Other 5-HT<sub>3</sub> antagonists (ondansetron, granisetron) treat nausea/vomiting; IBS efficacy not determined.</p>
+</section>
+<section class="card" id="sec-sum"><h2>8. High-Yield Summary Table</h2>
+<div class="tw"><table><thead><tr><th>Drug / class</th><th>Mechanism</th><th>Key use</th><th>Must-know ADR / pearl</th></tr></thead><tbody>
+<tr><td><b class="rd">Sulfasalazine</b></td><td>5-ASA + sulfapyridine via azo bond; colonic bacteria release 5-ASA</td><td>First-line mild-moderate UC</td><td>Sulfa toxicity, &darr; sperm, <b>folate</b> deficiency; <b>NSAIDs contraindicated</b> in IBD</td></tr>
+<tr><td><b class="rd">Olsalazine / balsalazide</b></td><td>Azo prodrugs (2 &times; 5-ASA / 5-ASA + carrier)</td><td>UC (colon)</td><td>Olsalazine: <b>diarrhea 10-20%</b></td></tr>
+<tr><td>Mesalamine</td><td>Coated/delayed release; rectal forms</td><td>UC; small-bowel CD</td><td><b>Interstitial nephritis</b></td></tr>
+<tr><td><b class="rd">Budesonide</b></td><td>High-affinity steroid, first-pass metabolism</td><td>Crohn ileitis/right colon</td><td>Fewer systemic effects</td></tr>
+<tr><td>Prednisone / IV steroids</td><td>&darr; cytokines, NF-&kappa;B, COX-2, PLA<sub>2</sub></td><td>Acute flares</td><td>Not for maintenance; <b>adrenal suppression: taper</b></td></tr>
+<tr><td><b class="rd">Azathioprine</b> / 6-MP</td><td>Purine analog &rarr; 6-thioguanine nucleotides</td><td>Maintenance, steroid-sparing</td><td><b>17-week onset; TPMT; allopurinol &rarr; 25% dose</b>; lymphoma</td></tr>
+<tr><td>Methotrexate</td><td>DHFR inhibitor</td><td>Steroid-dependent <b>Crohn</b></td><td>Folate; stomatitis, macrocytosis; &uarr; with NSAIDs/PPIs/penicillins</td></tr>
+<tr><td>Cyclosporine</td><td>Calcineurin inhibitor, &darr; IL-2</td><td><b>Severe steroid-refractory UC</b> (bridge)</td><td>Nephrotoxicity, hypertension, seizures</td></tr>
+<tr><td><b class="rd">Infliximab</b> + adalimumab, golimumab, certolizumab</td><td>Block soluble and membrane TNF-&alpha;</td><td>Moderate-severe CD</td><td><b>TB screen</b>, infections, lupus-like, demyelination, HF, lymphoma</td></tr>
+<tr><td><b class="rd">Vedolizumab</b></td><td>&alpha;4&beta;7 integrin (gut-specific, MAdCAM-1)</td><td>UC/CD failing anti-TNF</td><td>Low PML risk</td></tr>
+<tr><td>Natalizumab</td><td>&alpha;4 integrin (gut + CNS)</td><td>Severe CD (rare)</td><td><b>PML</b>; TOUCH program</td></tr>
+<tr><td>Ustekinumab / risankizumab</td><td>Anti-IL-12/23 / anti-IL-23</td><td>Moderate-severe CD (ustekinumab also UC)</td><td>Risankizumab: <b>liver injury</b></td></tr>
+<tr><td>Tofacitinib / upadacitinib</td><td>JAK1/3 / selective JAK1</td><td>Moderate-severe UC</td><td><b>Boxed warning</b>; zoster, &uarr; lipids</td></tr>
+<tr><td>Ozanimod</td><td>S1P modulator, lymphocyte sequestration</td><td>Moderate-severe UC</td><td>Bradyarrhythmia, macular edema, liver; EKG screen</td></tr>
+<tr><td>Metronidazole, ciprofloxacin</td><td>Antibiotics</td><td>Perianal/fistulizing CD, abscess</td><td>Not FDA approved for IBD</td></tr>
+<tr><td><b class="rd">Loperamide / diphenoxylate</b></td><td>Opioid antidiarrheals</td><td>IBS-D (episodic)</td><td>Constipation</td></tr>
+<tr><td><b class="rd">Alosetron</b></td><td>5-HT<sub>3</sub> antagonist</td><td>Severe IBS-D, women</td><td><b>Ischemic colitis, constipation</b>; restricted</td></tr>
+<tr><td><b class="rd">Lubiprostone</b></td><td>ClC-2 activator</td><td>IBS-C, women</td><td>Nausea</td></tr>
+<tr><td><b class="rd">Dicyclomine / hyoscyamine</b></td><td>Muscarinic antagonists</td><td>Short-term IBS pain</td><td>Anticholinergic effects</td></tr>
+<tr><td>Amitriptyline (low dose)</td><td>Alters visceral pain processing</td><td>IBS chronic pain</td><td>Anticholinergic</td></tr>
+</tbody></table></div>
+<h3>If you see&hellip; think&hellip;</h3>
+<div class="tw"><table><thead><tr><th>If you see&hellip;</th><th>Think&hellip;</th></tr></thead><tbody>
+<tr><td>Mild-moderate UC</td><td>5-ASA (sulfasalazine, mesalamine); enema if distal</td></tr>
+<tr><td>Small-bowel Crohn with 5-ASA</td><td>Mesalamine releasing in small intestine</td></tr>
+<tr><td>Patient on azathioprine starts allopurinol</td><td>Reduce azathioprine to 25%</td></tr>
+<tr><td>Pancytopenia on azathioprine</td><td>Low TPMT</td></tr>
+<tr><td>Before infliximab</td><td>TB screening</td></tr>
+<tr><td>Severe UC unresponsive to IV steroids</td><td>Cyclosporine</td></tr>
+<tr><td>Anti-integrin with brain infection (JC virus)</td><td>Natalizumab, PML</td></tr>
+<tr><td>Woman with severe IBS-D, then bloody diarrhea</td><td>Alosetron: ischemic colitis</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="fc-foot"><button class="fc-badge" id="fcOpen">&#127183; Flashcards <span id="fcN"></span></button></div>
+<div class="fc-ov" id="fcOv"><div class="fc-box" role="dialog" aria-label="Flashcards">
+<div class="fc-top"><b>Flashcards &middot; lecture wording</b><button class="fc-x" id="fcX" aria-label="Close">&times;</button></div>
+<div class="fc-chips" id="fcChips"></div>
+<div class="fc-card" id="fcCard"></div>
+<div class="fc-row"><button id="fcPrev">&larr; Prev</button><button id="fcFlip">Flip</button><button id="fcNext">Next &rarr;</button><span class="sp"></span><span class="fc-prog" id="fcProg"></span></div>
+<div class="fc-row"><button class="fc-no" id="fcMiss">Missed</button><button class="fc-ok" id="fcGot">Got it</button><span class="sp"></span><button id="fcShuf">Shuffle</button><button id="fcRev">Review missed</button><button id="fcRst">Reset</button></div>
+</div></div>
+</div>
+<script>
+const QS=[{"s": "sec-ibd", "q": "Which cytokine pattern characterizes Crohn disease?", "c": ["TH1-mediated with IL-12, IL-23, IFN-gamma and TNF-alpha", "TH2-like with IL-4 and IL-13", "Isolated IL-5 and eosinophils", "IL-10 predominance", "Complement activation only"], "a": 0, "e": "Crohn is TH1-mediated (with TH17); UC is TH2-like (IL-4, IL-13)."}, {"s": "sec-ibd", "q": "Which feature distinguishes Crohn from ulcerative colitis?", "c": ["Continuous inflammation from the anal verge", "Transmural inflammation with skip lesions", "Mucosal/submucosal limitation", "Cured by colectomy", "Rare fistulas"], "a": 1, "e": "Crohn is discontinuous and transmural, leading to fibrosis, strictures and fistulas."}, {"s": "sec-ibd", "q": "Current treatment goals in IBD emphasize which outcome?", "c": ["Symptom relief only", "Long-term steroid use", "Mucosal healing", "Avoiding all biologics", "Surgery early"], "a": 2, "e": "Mucosal healing is associated with better long-term outcomes."}, {"s": "sec-asa", "q": "Why is sulfasalazine delivered as an azo prodrug?", "c": ["It activates COX-2 in the stomach", "It requires gastric acid for cleavage", "It is absorbed by the ileum only", "The azo bond blocks upper-tract absorption until colonic bacteria cleave it", "It binds sulfapyridine to stop absorption of folate"], "a": 3, "e": "Colonic bacteria cleave the azo bond to release 5-ASA in the terminal ileum and colon."}, {"s": "sec-asa", "q": "A man started on sulfasalazine develops a megaloblastic anemia. Which supplement prevents this?", "c": ["Vitamin B6", "Vitamin K", "Iron", "Vitamin C", "Folate"], "a": 4, "e": "Sulfasalazine inhibits folate absorption."}, {"s": "sec-asa", "q": "Which statement about 5-ASA therapy is correct?", "c": ["It is first-line for mild-to-moderate UC but not effective for maintaining Crohn remission", "It is first-line for severe Crohn", "It acts systemically", "NSAIDs are good adjuncts", "It works by blocking TNF"], "a": 0, "e": "Effects are mucosal and do not reach transmural inflammation; NSAIDs can exacerbate IBD."}, {"s": "sec-asa", "q": "Which 5-ASA agent causes diarrhea in 10-20% of patients?", "c": ["Balsalazide", "Olsalazine", "Mesalamine enema", "Sulfasalazine", "Budesonide"], "a": 1, "e": "Olsalazine is noted for diarrhea; mesalamine rarely causes interstitial nephritis."}, {"s": "sec-gc", "q": "Why does budesonide cause fewer systemic effects than prednisone?", "c": ["It does not bind glucocorticoid receptors", "It is not absorbed at all", "Extensive first-pass hepatic metabolism after delayed ileocolonic release", "It is a prodrug activated in the colon by bacteria", "It is renally cleared unchanged"], "a": 2, "e": "Budesonide has high receptor affinity but rapid first-pass metabolism (CYP3A4)."}, {"s": "sec-gc", "q": "A patient improves on prednisone but relapses each time it is tapered. How is this response classified?", "c": ["Steroid responsive", "Steroid unresponsive", "Steroid resistant at baseline", "Steroid dependent", "Steroid intolerant"], "a": 3, "e": "Dependent patients respond but relapse when the dose is reduced or stopped."}, {"s": "sec-gc", "q": "What is the main risk of abruptly stopping long-term glucocorticoids?", "c": ["Cushing syndrome", "Hyperkalemia", "Hypertension crisis", "Osteopetrosis", "Adrenal insufficiency from HPA axis suppression"], "a": 4, "e": "Tapering avoids adrenal insufficiency."}, {"s": "sec-imm", "q": "A patient on azathioprine is started on allopurinol for gout. What adjustment is needed?", "c": ["Reduce azathioprine to 25% of the usual dose", "Double the azathioprine", "Stop allopurinol only", "No change", "Add folate"], "a": 0, "e": "Allopurinol inhibits xanthine oxidase, increasing active metabolites and toxicity."}, {"s": "sec-imm", "q": "Which patient is at highest risk of bone marrow suppression with azathioprine?", "c": ["One with high TPMT activity", "One with low TPMT activity", "One with high HGPRT only", "One with low xanthine oxidase inhibition", "One taking folate"], "a": 1, "e": "Low TPMT shunts drug to active thioguanine nucleotides."}, {"s": "sec-imm", "q": "Which drug is used as a short-term bridge in severe steroid-resistant UC?", "c": ["Methotrexate", "Azathioprine", "Cyclosporine", "Budesonide", "Mesalamine"], "a": 2, "e": "Cyclosporine is a calcineurin inhibitor used IV for rapid response; watch nephrotoxicity and hypertension."}, {"s": "sec-imm", "q": "Methotrexate is mainly reserved for which IBD scenario?", "c": ["Mild UC", "Acute UC flare", "Pouchitis", "Steroid-dependent or resistant Crohn disease", "Perianal abscess"], "a": 3, "e": "It is a DHFR inhibitor given weekly with folic acid."}, {"s": "sec-bio", "q": "What must be done before starting infliximab?", "c": ["Check TPMT", "Measure serum uric acid", "Obtain EKG", "Check IgG4", "Screen for latent tuberculosis"], "a": 4, "e": "Anti-TNF therapy reactivates TB and other infections."}, {"s": "sec-bio", "q": "Which agent is a PEGylated Fab fragment?", "c": ["Certolizumab pegol", "Infliximab", "Adalimumab", "Golimumab", "Vedolizumab"], "a": 0, "e": "Infliximab is chimeric; adalimumab and golimumab are fully humanized IgG1."}, {"s": "sec-bio", "q": "Why is vedolizumab considered safer than natalizumab regarding PML?", "c": ["It blocks IL-23", "It targets alpha4-beta7 integrin and is gut-specific", "It depletes B cells", "It targets TNF", "It is given orally"], "a": 1, "e": "Natalizumab blocks alpha4 and affects CNS trafficking."}, {"s": "sec-bio", "q": "Which adverse effect is associated with anti-TNF therapy?", "c": ["Pancreatitis", "Hyperkalemia", "New or worsening heart failure", "Gingival hyperplasia", "Angioedema"], "a": 2, "e": "Anti-TNF drugs are linked to lupus-like syndrome, demyelination and CHF."}, {"s": "sec-adv", "q": "Which drug has a boxed warning for cardiovascular events, thrombosis and cancer?", "c": ["Ustekinumab", "Ozanimod", "Vedolizumab", "Tofacitinib", "Budesonide"], "a": 3, "e": "JAK inhibitors carry this boxed warning."}, {"s": "sec-adv", "q": "Which drug sequesters lymphocytes in lymph nodes?", "c": ["Risankizumab", "Cyclosporine", "Tofacitinib", "Mesalamine", "Ozanimod"], "a": 4, "e": "S1P receptor modulation; screen EKG, CBC and LFTs because of bradyarrhythmia and macular edema."}, {"s": "sec-adv", "q": "Risankizumab requires monitoring of which labs?", "c": ["Liver function tests", "Renal function", "CBC for TPMT", "Lipase", "Calcium"], "a": 0, "e": "It carries a risk of drug-induced liver injury."}, {"s": "sec-adv", "q": "Fecal microbiota transplant is proven effective for which condition?", "c": ["Crohn disease", "Antibiotic-resistant Clostridioides difficile infection", "Ulcerative colitis", "IBS", "Pouchitis"], "a": 1, "e": "Results in UC and CD are mixed."}, {"s": "sec-ibs", "q": "A woman with severe IBS-D unresponsive to other therapy is given a restricted-use drug. Which is the major toxicity?", "c": ["QT prolongation", "Hepatotoxicity", "Ischemic colitis and constipation", "Urinary retention", "Nausea only"], "a": 2, "e": "Alosetron is a 5-HT3 antagonist restricted because of ischemic colitis."}, {"s": "sec-ibs", "q": "Which drug treats IBS-C in women by activating type 2 chloride channels?", "c": ["Alosetron", "Loperamide", "Dicyclomine", "Lubiprostone", "Psyllium"], "a": 3, "e": "Lubiprostone increases fluid secretion and delays gastric emptying (nausea)."}, {"s": "sec-ibs", "q": "Which drug is used for episodic control of urgent diarrhea in IBS?", "c": ["Dicyclomine", "Lubiprostone", "Amitriptyline", "Psyllium", "Loperamide"], "a": 4, "e": "Loperamide is the preferred antidiarrheal."}, {"s": "sec-ibs", "q": "Low-dose amitriptyline helps IBS by which mechanism?", "c": ["Altering central processing of visceral pain with anticholinergic slowing of motility", "Antidepressant mood effect", "Chloride secretion", "5-HT4 agonism", "Bulk-forming action"], "a": 0, "e": "No mood effect at low dose."}];
+const CARDS=[{"l": "IBD", "f": "UC vs CD pathway?", "b": "UC: TH2-like (IL-4, IL-13), mucosal, continuous. CD: TH1 (IL-12, IL-23, IFN-g, TNF), TH17, transmural, skip lesions."}, {"l": "IBD", "f": "Treatment goal now?", "b": "<b>Mucosal healing</b>, not just symptom relief."}, {"l": "5-ASA", "f": "5-ASA mechanism?", "b": "Modulates COX/lipoxygenase mediators; inhibits NF-kB; scavenges ROS; <b>topical</b> action. NSAIDs contraindicated."}, {"l": "5-ASA", "f": "Azo prodrug logic?", "b": "Azo bond prevents upper GI absorption; <b>colonic bacteria cleave</b> it to release 5-ASA."}, {"l": "5-ASA", "f": "Azo agents?", "b": "<b>Sulfasalazine, olsalazine, balsalazide</b>."}, {"l": "5-ASA", "f": "First-line for what?", "b": "<b>Mild-to-moderate UC</b>; limited role in Crohn."}, {"l": "5-ASA", "f": "Delivery by disease site?", "b": "Rectal: suppository/enema; proximal colon: azo or mesalamine; small-bowel CD: mesalamine releasing in small intestine."}, {"l": "5-ASA", "f": "Sulfasalazine ADRs?", "b": "Sulfapyridine-related: headache, rash, SJS, hepatitis, hemolytic anemia, marrow suppression, <b>reversible low sperm count</b>, <b>folate</b> deficiency."}, {"l": "5-ASA", "f": "Mesalamine / olsalazine ADRs?", "b": "Mesalamine: interstitial nephritis (monitor renal function). Olsalazine: <b>diarrhea 10-20%</b>."}, {"l": "Steroids", "f": "Steroid MOA in IBD?", "b": "Reduce adhesion molecules, TNF/IL-1/IL-8; inhibit NOS, PLA2, COX-2, NF-kB."}, {"l": "Steroids", "f": "Steroid use and limits?", "b": "Moderate-severe disease and flares; <b>not for maintenance</b>; taper to avoid adrenal insufficiency."}, {"l": "Steroids", "f": "Response categories?", "b": "Responsive (1-2 weeks), dependent (relapse on taper), unresponsive."}, {"l": "Steroids", "f": "Budesonide advantage?", "b": "High receptor affinity, ileocolonic release, <b>extensive first-pass</b>: fewer systemic effects."}, {"l": "Immuno", "f": "Azathioprine/6-MP pathway?", "b": "Azathioprine &rarr; 6-MP &rarr; (HGPRT) 6-TGN active; XO inactivates; TPMT methylates."}, {"l": "Immuno", "f": "Azathioprine onset?", "b": "<b>Median 17 weeks</b>; steroid-sparing maintenance."}, {"l": "Immuno", "f": "TPMT and allopurinol?", "b": "Low TPMT: marrow suppression. Allopurinol: reduce dose to <b>25%</b>."}, {"l": "Immuno", "f": "Azathioprine ADRs?", "b": "Pancreatitis, fever, rash, marrow suppression, LFTs, lymphoma."}, {"l": "Immuno", "f": "Methotrexate?", "b": "DHFR inhibitor; weekly SC; folic acid; for <b>Crohn</b>; mouth ulcers, macrocytosis; NSAIDs/PPIs/penicillins raise toxicity."}, {"l": "Immuno", "f": "Cyclosporine?", "b": "Calcineurin inhibitor; IV for <b>severe steroid-refractory UC</b>; nephrotoxic, hypertension, seizures."}, {"l": "Biologics", "f": "Anti-TNF agents?", "b": "Infliximab (chimeric), adalimumab, golimumab, certolizumab (PEG-Fab)."}, {"l": "Biologics", "f": "Anti-TNF MOA?", "b": "Bind soluble and membrane TNF; reverse signaling; ligand sink."}, {"l": "Biologics", "f": "Anti-TNF use and response?", "b": "Moderate-severe <b>Crohn</b>; ~60% improve, 30% remission; 2 weeks to respond."}, {"l": "Biologics", "f": "Anti-TNF ADRs?", "b": "TB reactivation (<b>screen</b>), infections, ATA, serum sickness, lupus-like, demyelination, CHF, lymphoma."}, {"l": "Biologics", "f": "Natalizumab vs vedolizumab?", "b": "Natalizumab: alpha4, gut + CNS, <b>PML</b>, TOUCH. Vedolizumab: <b>alpha4beta7</b>, gut-specific, low PML."}, {"l": "Biologics", "f": "Integrin drugs used when?", "b": "Moderate-severe UC/CD in patients who cannot take or fail anti-TNF."}, {"l": "Advanced", "f": "Ustekinumab?", "b": "Blocks IL-12 and IL-23; CD (and UC); infections, TB."}, {"l": "Advanced", "f": "Risankizumab?", "b": "Anti-IL-23; CD; <b>liver injury</b>."}, {"l": "Advanced", "f": "JAK inhibitors?", "b": "Tofacitinib (JAK1/3), upadacitinib (JAK1); UC; zoster; <b>boxed warning</b>."}, {"l": "Advanced", "f": "Ozanimod?", "b": "S1P modulator; lymphocyte sequestration; UC; bradyarrhythmia, macular edema."}, {"l": "Advanced", "f": "Antibiotics in IBD?", "b": "Metronidazole, ciprofloxacin; fistulizing/perianal CD, abscess, post-op; not FDA approved."}, {"l": "Advanced", "f": "Probiotics and FMT?", "b": "Probiotics: UC and pouchitis. FMT: <b>C. difficile</b>; mixed in IBD."}, {"l": "IBS", "f": "Serotonin receptors in IBS?", "b": "5-HT3: pain afferents; 5-HT4: motility (ACh, cGMP); 5-HT1P: reflexes."}, {"l": "IBS", "f": "IBS first steps?", "b": "Counseling, diet (low-FODMAP), fiber."}, {"l": "IBS", "f": "Dicyclomine/hyoscyamine?", "b": "Muscarinic antagonists; short-term pain relief; anticholinergic ADRs."}, {"l": "IBS", "f": "Alosetron?", "b": "5-HT3 antagonist; severe IBS-D in women; <b>ischemic colitis, constipation</b>; restricted."}, {"l": "IBS", "f": "Lubiprostone?", "b": "ClC-2 activator; IBS-C in women; nausea (delayed gastric emptying)."}, {"l": "IBS", "f": "Loperamide / diphenoxylate / psyllium?", "b": "Antidiarrheals for IBS-D; psyllium bulk-forming for IBS-C."}, {"l": "IBS", "f": "Low-dose amitriptyline?", "b": "Alters central visceral pain processing; anticholinergic; no mood effect."}];
+
+(function(){
+ const hosts={};
+ QS.forEach((o)=>{
+  const sec=document.getElementById(o.s); if(!sec)return;
+  let host=hosts[o.s];
+  if(!host){host=document.createElement('details');host.className='pq';host.dataset.done=0;host.dataset.ok=0;host.dataset.n=0;
+   host.innerHTML='<summary>Check yourself (<span class="cnt"></span> questions) &mdash; click to open</summary><p class="score">Click an answer to see the explanation.</p>';sec.appendChild(host);hosts[o.s]=host;}
+  host.dataset.n=+host.dataset.n+1;host.querySelector('.cnt').textContent=host.dataset.n;const num=host.dataset.n;
+  const d=document.createElement('div');d.className='quiz-q';
+  d.innerHTML='<div class="quiz-mini-header">Practice '+num+'</div><p>'+o.q+'</p>';
+  const ex=document.createElement('div');ex.className='quiz-explain';ex.innerHTML=o.e;
+  o.c.forEach((t,j)=>{const b=document.createElement('button');b.className='quiz-choice';b.innerHTML=t;
+   b.onclick=()=>{[...d.querySelectorAll('.quiz-choice')].forEach((x,k)=>{x.disabled=true;if(k===o.a)x.classList.add('correct');});
+    if(j!==o.a)b.classList.add('incorrect');host.dataset.done=+host.dataset.done+1;if(j===o.a)host.dataset.ok=+host.dataset.ok+1;ex.style.display='block';
+    host.querySelector('.score').textContent='Score: '+host.dataset.ok+' / '+host.dataset.done+' of '+host.dataset.n;};
+   d.appendChild(b);});
+  d.appendChild(ex);host.appendChild(d);});
+})();
+const tg=document.getElementById('sidenavToggle'),pn=document.getElementById('sidenavPanel');
+tg.onclick=()=>pn.classList.toggle('open');
+pn.querySelectorAll('a').forEach(a=>a.onclick=()=>pn.classList.remove('open'));
+const secs=[...document.querySelectorAll('section.card')],links=[...pn.querySelectorAll('a')];
+function spy(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((l,i)=>l.classList.toggle('active',i===cur));}
+addEventListener('scroll',spy);spy();
+document.querySelectorAll('.figure img').forEach(im=>{im.title='Click to open full size';im.onclick=()=>{try{const [h,b]=im.src.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);window.open(URL.createObjectURL(new Blob([u],{type:m})),'_blank');}catch(e){}};});
+
+(function(){
+const ov=document.getElementById('fcOv'),card=document.getElementById('fcCard'),chips=document.getElementById('fcChips');
+const LECS=['All'].concat(Array.from(new Set(CARDS.map(c=>c.l))));
+document.getElementById('fcN').textContent=CARDS.length;
+let lec='All',deck=[],i=0,back=false,got={},miss={},onlyMiss=false;
+CARDS.forEach((c,k)=>c.id=k);
+function build(){deck=CARDS.filter(c=>(lec==='All'||c.l===lec)&&(!onlyMiss||miss[c.id]));i=0;back=false;draw();}
+function draw(){
+ chips.innerHTML=LECS.map(l=>'<button class="fc-chip'+(l===lec?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('');
+ chips.querySelectorAll('.fc-chip').forEach(b=>b.onclick=()=>{lec=b.dataset.l;onlyMiss=false;build();});
+ if(!deck.length){card.className='fc-card';card.innerHTML='<div class="fc-lab">Nothing here</div>No cards in this view.';document.getElementById('fcProg').textContent='';return;}
+ const c=deck[i];card.className='fc-card'+(back?' back':'');
+ card.innerHTML='<div class="fc-lab">'+c.l+' &middot; '+(back?'answer':'prompt')+'</div><div class="fc-body">'+(back?c.b:c.f)+'</div>';
+ const g=Object.keys(got).length,m=Object.keys(miss).length;
+ document.getElementById('fcProg').textContent=(i+1)+' / '+deck.length+'  ·  got '+g+' · missed '+m;
+}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw();}
+function mark(ok){if(!deck.length)return;const c=deck[i];if(ok){got[c.id]=1;delete miss[c.id];}else{miss[c.id]=1;delete got[c.id];}go(1);}
+document.getElementById('fcOpen').onclick=()=>{ov.classList.add('on');build();};
+document.getElementById('fcX').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+card.onclick=()=>{back=!back;draw();};
+document.getElementById('fcFlip').onclick=()=>{back=!back;draw();};
+document.getElementById('fcPrev').onclick=()=>go(-1);
+document.getElementById('fcNext').onclick=()=>go(1);
+document.getElementById('fcGot').onclick=()=>mark(true);
+document.getElementById('fcMiss').onclick=()=>mark(false);
+document.getElementById('fcShuf').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;back=false;draw();};
+document.getElementById('fcRev').onclick=()=>{onlyMiss=true;build();};
+document.getElementById('fcRst').onclick=()=>{got={};miss={};onlyMiss=false;lec='All';build();};
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key==='Escape')ov.classList.remove('on');
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();back=!back;draw();}
+ else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+})();
+</script></body></html>
