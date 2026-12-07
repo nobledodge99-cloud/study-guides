@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibiotic Therapy for Diarrhea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ee;--cream-card:#fffdf8;--forest-dark:#1f3d2c;--forest:#2f5540;--sage:#7c9885;--sage-light:#e8efe6;--border:#d9d0bd;--accent:#b5602f;--text-main:#2b2620;--text-soft:#6b6357;--correct:#2f7a4a;--incorrect:#b23a2e;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Lora',serif;background:var(--cream);color:var(--text-main);line-height:1.55;}
+  .back-btn{position:fixed;top:18px;left:18px;z-index:70;background:var(--cream-card);border:1px solid var(--border);color:var(--forest-dark);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;padding:8px 14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .back-btn:hover{background:var(--sage-light);}
+  .header{background:var(--forest-dark);color:var(--cream);padding:56px 24px 30px;text-align:center;}
+  .header h1{font-size:1.8rem;margin:0 0 8px;font-weight:700;}
+  .header p{margin:0;color:var(--sage-light);font-family:'IBM Plex Mono',monospace;font-size:.82rem;}
+  .top-contents{max-width:820px;margin:26px auto 0;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:18px 26px;}
+  .top-contents b{font-family:'IBM Plex Mono',monospace;font-size:.8rem;text-transform:uppercase;color:var(--forest);}
+  .top-contents ul{columns:2;margin:10px 0 0;padding-left:20px;}
+  .top-contents li{margin-bottom:6px;font-size:.92rem;}
+  .top-contents a{color:var(--text-main);text-decoration:none;}
+  .top-contents a:hover{color:var(--accent);text-decoration:underline;}
+  .sidenav-toggle{position:fixed;right:0;top:140px;z-index:70;background:var(--forest);color:var(--cream);border:none;font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:10px;writing-mode:vertical-rl;cursor:pointer;border-radius:8px 0 0 8px;}
+  .sidenav-panel{position:fixed;right:-250px;top:0;height:100vh;width:230px;background:var(--cream-card);border-left:1px solid var(--border);box-shadow:-2px 0 8px rgba(0,0,0,.08);z-index:69;padding:80px 18px 18px;transition:right .25s ease;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+  .sidenav-panel.open{right:0;}
+  .sidenav-panel a{color:var(--forest-dark);text-decoration:none;font-size:.85rem;padding:6px 8px;border-radius:6px;}
+  .sidenav-panel a:hover,.sidenav-panel a.active{background:var(--sage-light);font-weight:600;}
+  .container{max-width:900px;margin:0 auto;padding:20px 20px 80px;}
+  section.card{background:var(--cream-card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  section.card h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--forest-dark);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:0;}
+  section.card h3{font-family:'IBM Plex Mono',monospace;font-size:.86rem;text-transform:uppercase;color:var(--accent);margin:22px 0 8px;letter-spacing:.02em;}
+  section.card p,section.card li{font-size:.94rem;}
+  section.card ul{padding-left:22px;margin:6px 0;}
+  .hi{background:#fdf0d5;padding:1px 4px;border-radius:3px;}
+  .callout{background:var(--sage-light);border:1px solid var(--sage);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:.9rem;}
+  .callout.warn{background:#fbeee4;border-color:#d9a781;}
+  .callout b.lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--forest);margin-bottom:4px;}
+  .callout.warn b.lbl{color:var(--accent);}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;background:#f1e3c4;color:#8a5a14;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:4px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.85rem;background:var(--cream-card);}
+  table th{background:var(--forest);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.66rem;text-transform:uppercase;padding:8px 10px;text-align:left;border:1px solid var(--forest-dark);}
+  table td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;}
+  table tr:nth-child(even) td{background:#f5f0e5;}
+  .tw{overflow-x:auto;}
+  .figure{text-align:center;margin:14px 0;}
+  .figure img{cursor:zoom-in;max-width:100%;height:auto;max-height:430px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px;}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text-soft);margin-top:6px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#f5f0e5;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;}
+  .quiz-mini-header{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;color:var(--forest);margin:0 0 6px;}
+  .quiz-q{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fffefb;}
+  .quiz-q p{margin:0 0 8px;font-weight:600;}
+  .quiz-choice{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;color:var(--text-main);}
+  .quiz-choice:hover{background:var(--sage-light);}
+  .quiz-choice.correct{background:#dff0e4;border-color:var(--correct);}
+  .quiz-choice.incorrect{background:#f8e1de;border-color:var(--incorrect);}
+  .quiz-choice:disabled{cursor:default;}
+  .quiz-explain{display:none;margin-top:8px;font-size:.88rem;background:var(--sage-light);border-left:3px solid var(--forest);padding:8px 12px;border-radius:4px;}
+  details.ans{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:#fffefb;}
+  details.ans summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--forest);}
+  .practice{border-top:2px dashed var(--sage);margin-top:24px;padding-top:4px}
+  .score{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--forest-dark);}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}.top-contents ul{columns:1;}section.card{padding:20px 16px;}.header{padding-top:64px;}.header h1{font-size:1.45rem;}}
+</style>
+<!--FC1--><style>
+.fc-foot{margin:36px 0 10px;text-align:center}
+.fc-badge{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(31,61,44,.3)}
+.fc-badge:hover{background:var(--forest-dark)}
+.fc-badge span{background:var(--cream);color:var(--forest-dark);border-radius:999px;padding:1px 9px;font-weight:600}
+.fc-ov{position:fixed;inset:0;background:rgba(31,61,44,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.fc-ov.on{display:flex}
+.fc-box{background:var(--cream);border:1px solid var(--border);border-radius:14px;width:min(680px,100%);max-height:96vh;overflow:auto;padding:16px 18px;font-family:'Lora',serif;color:var(--text-main)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fc-top b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;color:var(--forest)}
+.fc-x{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1rem;color:var(--text-soft)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{border:1px solid var(--border);background:var(--cream-card);border-radius:999px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;cursor:pointer;color:var(--text-main)}
+.fc-chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fc-card{min-height:230px;border:1px solid var(--border);border-radius:12px;background:var(--cream-card);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:1.05rem;line-height:1.5;text-align:center;user-select:none}
+.fc-card.back{background:var(--sage-light);border-color:var(--sage);font-size:.98rem;text-align:left}
+.fc-lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;text-align:center}
+.fc-card.back .fc-lab{text-align:left}
+.fc-card b{color:var(--forest-dark)}
+.fc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fc-row button{font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid var(--border);background:var(--cream-card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--text-main)}
+.fc-row .fc-ok{background:var(--correct);color:#fff;border-color:var(--correct)}
+.fc-row .fc-no{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.fc-row .sp{flex:1}
+.fc-prog{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--text-soft)}
+</style><!--/FC1-->
+<style>.rd{color:#b3261e}details.pq{margin-top:22px;border:1px dashed var(--sage);border-radius:10px;padding:6px 14px;background:#fffefb}details.pq>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--forest);padding:6px 0}.score{margin:6px 0}</style>
+</head><body>
+<a href="../index.html" class="back-btn">&larr; Back to Study Guides</a>
+<div class="header"><h1>Antibiotic Therapy for Diarrhea</h1><p>Built from Dr. Waller's pharmacology video lecture, slides and notes packet &middot; GI II &middot; Exam 2</p></div>
+<div class="top-contents"><b>Contents</b><ul><li><a href="#sec-gen">1. Infectious Diarrhea and General Approach</a></li><li><a href="#sec-ors">2. Oral Rehydration Therapy</a></li><li><a href="#sec-when">3. When to Treat and When Not To</a></li><li><a href="#sec-path">4. Treatment by Pathogen</a></li><li><a href="#sec-cdi">5. Clostridioides difficile Infection</a></li><li><a href="#sec-fq">6. Red-Font Drugs: Ciprofloxacin and Azithromycin</a></li><li><a href="#sec-nitro">7. Metronidazole and Tinidazole (and Other Antiprotozoals)</a></li><li><a href="#sec-van">8. Fidaxomicin, Vancomycin and Rifaximin</a></li><li><a href="#sec-sum">9. High-Yield Summary Table</a></li></ul></div>
+<button class="sidenav-toggle" id="sidenavToggle">&#9776; Sections</button>
+<div class="sidenav-panel" id="sidenavPanel"><a href="#sec-gen">Approach</a><a href="#sec-ors">Rehydration</a><a href="#sec-when">When to Use Antibiotics</a><a href="#sec-path">By Pathogen</a><a href="#sec-cdi">C. difficile</a><a href="#sec-fq">Fluoroquinolones & Macrolides</a><a href="#sec-nitro">Nitroimidazoles</a><a href="#sec-van">Fidaxomicin & Vancomycin</a><a href="#sec-sum">High-Yield Summary</a></div>
+<div class="container">
+<div class="callout" style="margin-top:0"><b class="lbl">How this guide is built</b>Built from the lecture slides, narration and notes packet; red-font core drugs are marked. Practice questions sit in a collapsed tab at the end of each section; the last section is a high-yield summary table.</div>
+<section class="card" id="sec-gen"><h2>1. Infectious Diarrhea and General Approach</h2>
+<ul>
+<li><b>Diarrhea:</b> loose or watery stools at least 3 times in 24 hours (increased water content from impaired absorption or active secretion). <b>Acute</b> &le;14 days; <b>persistent</b> 15&ndash;29 days; <b>chronic</b> &ge;30 days. <b>Dysentery (invasive diarrhea)</b> = visible blood or mucus, often fever and abdominal pain.</li>
+<li>Most acute diarrhea is <b>viral and self-limited</b> (norovirus, rotavirus); <b>severe</b> cases are mostly bacterial; protozoa are less common in acute illness but dominate <b>persistent</b> diarrhea.</li>
+<li><b>Watery (secretory):</b> rotavirus, norovirus, ETEC, cholera. <b>Dysentery/bloody:</b> <i>Shigella</i>, <i>Salmonella</i>, <i>Campylobacter</i>, EHEC, <i>Yersinia</i>, <i>C. difficile</i>.</li>
+<li>Testing is usually unnecessary unless diarrhea is persistent, or the patient is dehydrated, febrile, or has blood or pus. Bloody diarrhea without fever or HUS &rarr; <b>Shiga toxin / O157:H7</b>; bloody diarrhea after tropical travel &rarr; <i>Entamoeba histolytica</i>; shellfish &rarr; <i>Vibrio</i>; hospital/antibiotics &rarr; <i>C. difficile</i>.</li>
+</ul>
+<h3>Treatment ladder</h3>
+<ol>
+<li>Prevent dehydration (fluids and electrolytes).</li>
+<li>Mild: oral fluids, easily digestible food.</li>
+<li>Severe dehydrating watery or dysenteric diarrhea: IV rehydration, antibiotics and/or antimotility agents as needed.</li>
+</ol>
+</section>
+<section class="card" id="sec-ors"><h2>2. Oral Rehydration Therapy</h2>
+<ul>
+<li>For mild-to-moderate dehydration, <b>ORT is superior to IV fluids</b> (94&ndash;97% efficacy); inexpensive, noninvasive, no hospitalization; <b>thirst drives intake, so little risk of overhydration</b>; lowers childhood mortality and shortens stays.</li>
+<li><b>Mechanism:</b> <b>glucose-coupled sodium transport</b> in the small bowel (SGLT1) pulls sodium and then water across the gut wall.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>WHO reduced-osmolarity ORS</th><th>Target</th></tr></thead><tbody>
+<tr><td>Osmolarity</td><td><b>200&ndash;310 mOsm/L</b></td></tr>
+<tr><td>Glucose and sodium</td><td><b>Equimolar</b>; glucose <b>&lt;20 g/L</b></td></tr>
+<tr><td>Sodium</td><td>60&ndash;90 mEq/L</td></tr>
+<tr><td>Potassium</td><td>15&ndash;25 mEq/L</td></tr>
+<tr><td>Citrate</td><td>8&ndash;12 mmol/L</td></tr>
+<tr><td>Chloride</td><td>50&ndash;80 mEq/L</td></tr>
+</tbody></table></div>
+<div class="callout"><b class="lbl">Not appropriate as ORS</b>Fruit juices, sodas and Gatorade have <b>glucose well above sodium</b>; the unabsorbed glucose raises osmolality and <b>increases diarrheal losses</b>. Lower-osmolarity solutions reduce stool volume and duration.</div>
+</section>
+<section class="card" id="sec-when"><h2>3. When to Treat and When Not To</h2>
+<p>Indiscriminate antibiotic use causes <b>resistance, prolonged shedding (<i>Salmonella</i>, <i>C. difficile</i>), adverse effects and superinfection</b>.</p>
+<div class="tw"><table><thead><tr><th>Withhold antibiotics</th><th>Treat (empiric)</th></tr></thead><tbody>
+<tr><td><b>Acute non-bloody, non-travel diarrhea</b> (toxicity, resistance, CDI risk)<br><b>Suspected STEC/EHEC</b> (bloody diarrhea, abdominal pain, little or no fever, rare hamburger, sprouts): no benefit; some antibiotics <b>increase toxin release and HUS risk</b><br><b>Non-typhoidal <i>Salmonella</i></b> in healthy hosts: more shedding, carriage, relapse, no shorter diarrhea (<b>exception: immunocompromised, to prevent bacteremia</b>)</td>
+<td><b>Severe illness:</b> fever &ge;38.5&deg;C, hypovolemia, &ge;6 unformed stools/24 h, severe abdominal pain<br><b>Inflammatory diarrhea:</b> bloody, small-volume mucous stools, fever<br><b>High-risk hosts:</b> age &ge;70, cardiac disease, immunocompromise, IBD, pregnancy<br><b>Agents:</b> <b>azithromycin</b> or fluoroquinolone (depends on local resistance and travel); modify when the pathogen is known</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-path"><h2>4. Treatment by Pathogen</h2>
+<div class="tw"><table><thead><tr><th>Condition</th><th>Key management</th></tr></thead><tbody>
+<tr><td><b>Shigellosis</b></td><td>Hydration usually sufficient; <b>avoid antimotility agents</b> with fever, blood or mucus. Antibiotics shorten illness (~2.4 days), reduce fever, tenesmus and <b>shedding</b>; treat the immunocompromised, severe disease, food handlers, childcare providers, nursing home residents. <b>Does not increase HUS</b> (unlike STEC). Empiric: <b>fluoroquinolone</b> (if no resistance risk), <b>carbapenem</b> for severe or immunocompromised; directed: fluoroquinolone, <b>azithromycin</b>, <b>3rd-generation cephalosporin</b> (cefixime, ceftriaxone), <b>TMP-SMX</b>, or ampicillin per susceptibility; ~3&ndash;5 days (up to 14). No antibiotics once asymptomatic unless public health concern.</td></tr>
+<tr><td><b>Traveler's diarrhea</b></td><td>40&ndash;60% of travelers; most are <b>ETEC/EAEC</b>; most resolve in 3&ndash;5 days with fluids. Mild: <b>loperamide</b> and/or bismuth; <b>antimotility only if no blood/fever</b>. Severe, fever, blood, mucus: <b>azithromycin</b> (3 days) or <b>rifaximin/rifamycin</b> (noninvasive strains, &ge;12 y). <b>Fluoroquinolones</b> limited by resistance (and not for children or pregnancy); <b>quinolone-resistant <i>Campylobacter</i> in southern Asia &rarr; azithromycin</b>. Bismuth subsalicylate fallen out of favor (large doses, salicylate toxicity). <b>No prophylactic antibiotics</b>: "peel it, boil it, cook it, or forget it." Antibiotics shorten illness only 1&ndash;2 days; self-treatment can cause multidrug-resistant colonization.</td></tr>
+<tr><td><b>Campylobacteriosis</b></td><td><b>Azithromycin</b> (erythromycin shortens illness if started within 4 days); fluoroquinolone alternative.</td></tr>
+<tr><td><b>Persistent diarrhea</b> (&gt;7&ndash;10 days)</td><td>Suspect protozoa; <b><i>Giardia</i></b> most common. <b>Tinidazole</b> preferred (&gt;90% efficacy, better tolerated, single dose), nitazoxanide or metronidazole alternatives (more ADRs). <i>Cryptosporidium</i> is difficult; in AIDS the best strategy is antiretroviral immune reconstitution; nitazoxanide.</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-cdi"><h2>5. Clostridioides difficile Infection</h2>
+<ul>
+<li>Gram-positive, <b>spore-forming anaerobic</b> bacillus; <b>toxins A and B</b> cause necrosis and a white exudative <b>pseudomembrane</b>. Hospital-acquired, increasingly in the community and older adults.</li>
+<li><b>Antibiotics associated:</b> <b>clindamycin, ampicillin/amoxicillin, cephalosporins, fluoroquinolones</b>, broad-spectrum agents; also <b>PPIs</b>. Nearly every antibiotic. Epidemic <b>NAP1</b> strain is more toxic.</li>
+<li><b>Infection control:</b> contact precautions; wash hands with <b>soap and water</b> (spores resist alcohol sanitizer).</li>
+<li><b>Management:</b> stop the inciting antibiotic (continuing prolongs diarrhea and raises failure/recurrence); if antibiotics are essential, pick less CDI-prone ones; replace fluids/electrolytes; avoid antimotility agents unless necessary.</li>
+<li><b>Treat</b> acute diarrhea (&ge;3 loose stools/24 h) plus a positive test; empiric treatment reasonable for severe/fulminant suspicion; <b>do not treat asymptomatic positive tests</b>; no test of cure.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Severity</th><th>Definition</th></tr></thead><tbody>
+<tr><td>Non-severe</td><td>WBC &le;15,000 and creatinine &lt;1.5</td></tr>
+<tr><td>Severe</td><td>WBC &gt;15,000 and/or creatinine &ge;1.5 (age &ge;65 raises risk)</td></tr>
+<tr><td>Fulminant</td><td>Hypotension, shock, ileus or megacolon</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>Episode</th><th>Preferred therapy</th></tr></thead><tbody>
+<tr><td>Initial, non-severe</td><td><b>Fidaxomicin</b> (lower recurrence) or <b>oral vancomycin</b>; <b>metronidazole</b> only if neither is available, avoided in older/frail patients and IBD; ~10 days</td></tr>
+<tr><td>Severe</td><td>Fidaxomicin preferred; vancomycin alternative; both over metronidazole</td></tr>
+<tr><td>First recurrence</td><td>Fidaxomicin (standard or extended-pulsed) preferred over vancomycin; bezlotoxumab adjunct for CDI in the prior 6 months</td></tr>
+</tbody></table></div>
+<p>Fecal microbiota products (encapsulated spores, rectal suspensions) are approved but not widely available.</p>
+</section>
+<section class="card" id="sec-fq"><h2>6. Red-Font Drugs: Ciprofloxacin and Azithromycin</h2>
+<div class="tw"><table><thead><tr><th></th><th><b class="rd">Ciprofloxacin</b> (fluoroquinolone)</th><th><b class="rd">Azithromycin</b> (macrolide)</th></tr></thead><tbody>
+<tr><td>MOA</td><td><b>Concentration-dependent bactericidal</b>: inhibits <b>DNA gyrase and topoisomerase IV</b>, preventing relaxation of positive supercoils</td><td><b>Bacteriostatic</b>: binds <b>50S</b> ribosomal subunit, <b>inhibits translocation</b></td></tr>
+<tr><td>Resistance</td><td>Gyrase/topo IV gene mutation; efflux</td><td>Efflux, ribosomal protection proteins (methylase), hydrolysis, ribosomal mutations</td></tr>
+<tr><td>Spectrum</td><td>Broad <b>gram-negative</b> (<i>E. coli</i>, <i>Salmonella</i>, <i>Shigella</i>, <i>Campylobacter</i>, <i>Pseudomonas</i>); <i>S. aureus</i> (not MRSA); limited strep (levo/moxi cover)</td><td>Gram-positive cocci, atypicals (<i>Mycoplasma</i>, <i>Chlamydophila</i>, <i>Legionella</i>), enteric pathogens</td></tr>
+<tr><td>Diarrhea use</td><td>Shigellosis, traveler's diarrhea (resistance limiting), empiric</td><td><b>Preferred</b> for fever/dysentery traveler's diarrhea, Southeast Asia, Campylobacter; children, pregnancy</td></tr>
+<tr><td>ADRs</td><td>GI distress (3&ndash;17%); CNS (headache, dizziness, delirium, rare hallucinations); <b>Achilles tendon rupture</b> (elderly, renal impairment); photosensitivity; <b>contraindicated in children</b> and pregnancy</td><td>Epigastric distress; hepatotoxicity; <b>QT prolongation/arrhythmia</b> (consider total patient risk); CYP3A4 inhibition (digoxin, warfarin)</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-nitro"><h2>7. Metronidazole and Tinidazole (and Other Antiprotozoals)</h2>
+<div class="tw"><table><thead><tr><th></th><th><b class="rd">Metronidazole</b></th><th><b class="rd">Tinidazole</b></th></tr></thead><tbody>
+<tr><td>MOA</td><td><b>Nitro group reduced</b> in anaerobes/sensitive protozoa; <b>nitro radical anions damage DNA</b></td><td>Nitroimidazole relative; same mechanism</td></tr>
+<tr><td>PK</td><td>&mdash;</td><td>Well absorbed, penetrates all tissues, half-life 12&ndash;14 h</td></tr>
+<tr><td>Uses</td><td><b>Anaerobes</b> (<i>Clostridium</i>, <i>Fusobacterium</i>, <i>Peptostreptococcus</i>), <b><i>H. pylori</i></b>, <b><i>C. difficile</i></b> (alternative), trichomoniasis, amebiasis, giardiasis</td><td><b>Drug of choice for giardiasis</b>; <i>E. histolytica</i> tissue infection (with a luminal amebicide); trichomoniasis</td></tr>
+<tr><td>ADRs</td><td>Headache, nausea, dry mouth, <b>metallic taste</b>; <b>disulfiram-like reaction with alcohol</b> (acetaldehyde dehydrogenase inhibition: headache, nausea, vomiting; no alcohol during and 3 days after)</td><td>Same; fewer ADRs than metronidazole</td></tr>
+</tbody></table></div>
+<h3>Other antiprotozoals (not red)</h3>
+<ul>
+<li><b>Nitazoxanide:</b> inhibits pyruvate-ferredoxin oxidoreductase; <i>Cryptosporidium</i>, alternative for <i>Giardia</i>, active against metronidazole-resistant protozoa.</li>
+<li><b>Paromomycin:</b> poorly absorbed aminoglycoside (30S); <b>luminal amebicide of choice</b> in the US; off-label Cryptosporidium with azithromycin.</li>
+<li><b>Iodoquinol:</b> luminal only; adjunct to metronidazole in amebiasis; contraindicated with iodine intolerance; caution with optic neuropathy, thyroid or renal disease.</li>
+<li><b>Albendazole:</b> inhibits microtubule synthesis; helminths (hydatid disease, cysticercosis, pinworm, hookworm, ascariasis, trichuriasis, strongyloidiasis); fatty meal for tissue parasites, empty stomach for luminal.</li>
+</ul>
+</section>
+<section class="card" id="sec-van"><h2>8. Fidaxomicin, Vancomycin and Rifaximin</h2>
+<div class="tw"><table><thead><tr><th></th><th><b class="rd">Fidaxomicin</b></th><th><b class="rd">Vancomycin</b></th></tr></thead><tbody>
+<tr><td>Class/MOA</td><td>Macrolide-class; <b>inhibits RNA polymerase</b>, blocking transcription/protein synthesis; <b>bactericidal</b></td><td><b>Glycopeptide</b>; binds <b>D-Ala-D-Ala</b> terminus of cell wall precursors, blocking <b>transglycosylation</b> (peptidoglycan polymerization); does <b>not</b> need an enzyme (contrast &beta;-lactams inhibit transpeptidase/PBP)</td></tr>
+<tr><td>Resistance</td><td>&mdash;</td><td>D-Ala-D-Ala altered to <b>D-Ala-D-lactate</b> or D-Ala-D-serine</td></tr>
+<tr><td>PK</td><td>Minimal systemic absorption; confined to the GI tract; hydrolyzed to a less active metabolite</td><td><b>Oral not absorbed</b>: oral route for <i>C. difficile</i> (stays in gut, few systemic ADRs); <b>IV needed for systemic infections</b></td></tr>
+<tr><td>Uses</td><td><b><i>C. difficile</i></b> (preferred: lower recurrence; more expensive)</td><td>Oral: <i>C. difficile</i>. IV: MRSA, osteomyelitis, endocarditis, bacteremia, CNS infection, enterococci</td></tr>
+<tr><td>ADRs</td><td>Nausea, abdominal pain, vomiting; hypersensitivity reactions</td><td>IV: rash, chills, fever; <b>infusion reaction</b> (histamine release: flushing, tachycardia, hypotension; "red man"); <b>ototoxicity, nephrotoxicity</b></td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Rifaximin:</b> rifampin derivative, not absorbed; binds <b>bacterial DNA-dependent RNA polymerase</b>; traveler's diarrhea (noninvasive <i>E. coli</i>, &ge;12 y), hepatic encephalopathy prevention; off-label IBS, refractory CDI. Not for dysentery or fever.</li>
+<li><b>TMP-SMX:</b> sulfonamide inhibits dihydropteroate synthase, trimethoprim inhibits dihydrofolate reductase (sequential folate blockade); rash/Stevens-Johnson, GI, CNS, photosensitivity.</li>
+<li><b>Symptomatic:</b> loperamide (opioid agonist, antimotility) never with fever/blood; bismuth subsalicylate (salicylate toxicity at high doses).</li>
+</ul>
+</section>
+<section class="card" id="sec-sum"><h2>9. High-Yield Summary Table</h2>
+<div class="tw"><table><thead><tr><th>Drug / situation</th><th>Mechanism / choice</th><th>Key points</th></tr></thead><tbody>
+<tr><td><b class="rd">Ciprofloxacin</b></td><td>DNA gyrase, topoisomerase IV; bactericidal</td><td>Achilles rupture; CNS effects; not children/pregnancy; resistance</td></tr>
+<tr><td><b class="rd">Azithromycin</b></td><td>50S, blocks translocation; bacteriostatic</td><td>QT prolongation, CYP3A4; first line for febrile/Asian traveler's diarrhea, Campylobacter</td></tr>
+<tr><td><b class="rd">Metronidazole</b></td><td>Nitro radicals damage DNA</td><td>Disulfiram-like reaction, metallic taste; CDI alternative only</td></tr>
+<tr><td><b class="rd">Tinidazole</b></td><td>Nitroimidazole, DNA damage</td><td>Drug of choice for Giardia; fewer ADRs</td></tr>
+<tr><td><b class="rd">Fidaxomicin</b></td><td>RNA polymerase inhibitor, bactericidal</td><td>Preferred for CDI; low recurrence; costly; stays in gut</td></tr>
+<tr><td><b class="rd">Vancomycin</b></td><td>D-Ala-D-Ala binding, blocks transglycosylation</td><td>Oral for CDI; IV infusion reaction, oto/nephrotoxicity</td></tr>
+<tr><td>Rifaximin</td><td>Bacterial RNA polymerase</td><td>Noninvasive traveler's diarrhea; hepatic encephalopathy</td></tr>
+<tr><td>Bloody diarrhea, no fever (STEC)</td><td>No antibiotics</td><td>HUS risk</td></tr>
+<tr><td>Salmonella (healthy host)</td><td>No antibiotics</td><td>Prolongs carriage; treat if immunocompromised</td></tr>
+<tr><td>Shigella</td><td>FQ, azithromycin, ceftriaxone, TMP-SMX</td><td>Reduces shedding; no HUS increase</td></tr>
+<tr><td>Persistent diarrhea</td><td>Think Giardia &rarr; tinidazole</td><td>&gt;7&ndash;10 days</td></tr>
+<tr><td>CDI</td><td>Stop antibiotic; fidaxomicin or vancomycin</td><td>Soap and water; no test of cure</td></tr>
+<tr><td>ORS</td><td>Glucose-sodium cotransport</td><td>Not juice, soda, Gatorade</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="fc-foot"><button class="fc-badge" id="fcOpen">&#127183; Flashcards <span id="fcN"></span></button></div>
+<div class="fc-ov" id="fcOv"><div class="fc-box" role="dialog" aria-label="Flashcards">
+<div class="fc-top"><b>Flashcards &middot; lecture wording</b><button class="fc-x" id="fcX" aria-label="Close">&times;</button></div>
+<div class="fc-chips" id="fcChips"></div>
+<div class="fc-card" id="fcCard"></div>
+<div class="fc-row"><button id="fcPrev">&larr; Prev</button><button id="fcFlip">Flip</button><button id="fcNext">Next &rarr;</button><span class="sp"></span><span class="fc-prog" id="fcProg"></span></div>
+<div class="fc-row"><button class="fc-no" id="fcMiss">Missed</button><button class="fc-ok" id="fcGot">Got it</button><span class="sp"></span><button id="fcShuf">Shuffle</button><button id="fcRev">Review missed</button><button id="fcRst">Reset</button></div>
+</div></div>
+</div>
+<script>
+const QS=[{"s": "sec-gen", "q": "Which finding defines dysentery?", "c": ["Visible blood or mucus in stool, often with fever and abdominal pain", "Three watery stools per day", "Diarrhea lasting over 30 days", "Nausea without stool changes", "Steatorrhea"], "a": 0, "e": "Invasive diarrhea."}, {"s": "sec-gen", "q": "Which cause of diarrhea is most likely in persistent illness beyond 10 days?", "c": ["Norovirus", "Protozoa", "Rotavirus", "Preformed toxin", "Adenovirus"], "a": 1, "e": "Giardia is most common."}, {"s": "sec-gen", "q": "A patient has bloody diarrhea without fever and abdominal tenderness. What should be tested?", "c": ["C. difficile only", "Ova and parasites only", "Shiga toxin or E. coli O157:H7", "Blood cultures only", "Nothing"], "a": 2, "e": "STEC suspicion."}, {"s": "sec-ors", "q": "Which mechanism makes oral rehydration solution effective?", "c": ["Chloride secretion", "Paracellular lactose absorption", "Cyclic AMP inhibition", "Glucose-coupled sodium transport in the small bowel", "Proton pump inhibition"], "a": 3, "e": "Water follows sodium."}, {"s": "sec-ors", "q": "Why are sports drinks and sodas poor rehydration solutions?", "c": ["They contain too much potassium", "They lack water", "They are acidic", "They contain antibiotics", "Glucose exceeds sodium, raising osmolality and stool losses"], "a": 4, "e": "WHO wants equimolar glucose and sodium, under 20 g/L glucose."}, {"s": "sec-ors", "q": "Which is an advantage of ORT over IV rehydration in mild-to-moderate dehydration?", "c": ["Thirst limits intake, preventing overhydration", "It is faster in shock", "It requires hospitalization", "It lowers sodium dangerously", "It requires central access"], "a": 0, "e": "94-97% efficacy."}, {"s": "sec-when", "q": "A healthy adult has bloody diarrhea after eating rare hamburger, with low-grade fever at most. Which approach is correct?", "c": ["Empiric ciprofloxacin", "Withhold antibiotics and test for Shiga toxin", "Empiric metronidazole", "Loperamide", "Empiric vancomycin"], "a": 1, "e": "Some antibiotics increase HUS risk."}, {"s": "sec-when", "q": "Which patient with non-typhoidal Salmonella gastroenteritis should receive antibiotics?", "c": ["A healthy college student", "A food handler with mild disease", "An immunocompromised patient", "A child with 1 day of diarrhea", "Any outpatient"], "a": 2, "e": "Prevents bacteremia."}, {"s": "sec-when", "q": "Which is a high-risk host feature that favors empiric therapy?", "c": ["Age 25", "Mild diarrhea for 1 day", "Afebrile with 2 stools per day", "Age 70 or older", "Recent hiking only"], "a": 3, "e": "Also IBD, pregnancy, immunocompromise."}, {"s": "sec-path", "q": "Which statement about antibiotics in Shigella is correct?", "c": ["They always prolong illness", "They increase HUS", "They are contraindicated", "They are only for children", "They reduce shedding and do not increase HUS"], "a": 4, "e": "Treat high-risk settings."}, {"s": "sec-path", "q": "Which drug is preferred for severe traveler's diarrhea from Southeast Asia?", "c": ["Azithromycin", "Ciprofloxacin", "Amoxicillin", "Doxycycline", "Loperamide"], "a": 0, "e": "Quinolone-resistant Campylobacter."}, {"s": "sec-path", "q": "Which pair is correct for a traveler with fever and bloody stool?", "c": ["Loperamide alone", "Avoid loperamide; give an antibiotic", "Bismuth only", "Observation only", "Loperamide plus alcohol"], "a": 1, "e": "Antimotility avoided in dysentery."}, {"s": "sec-path", "q": "Which agent is preferred for giardiasis?", "c": ["Ciprofloxacin", "Vancomycin", "Tinidazole", "Azithromycin", "Fidaxomicin"], "a": 2, "e": "More effective and better tolerated than metronidazole."}, {"s": "sec-cdi", "q": "Which drug is preferred for an initial non-severe C. difficile infection due to lower recurrence?", "c": ["Metronidazole", "Ciprofloxacin", "Azithromycin", "Fidaxomicin", "Tinidazole"], "a": 3, "e": "Vancomycin is an alternative."}, {"s": "sec-cdi", "q": "Why must clinicians use soap and water for C. difficile?", "c": ["Alcohol is toxic", "The bacteria are gram-negative", "It is a virus", "Soap kills toxins", "Spores resist alcohol-based sanitizers"], "a": 4, "e": "Use contact precautions."}, {"s": "sec-cdi", "q": "A patient has a positive C. difficile test but no diarrhea. What should be done?", "c": ["Do not treat", "Start oral vancomycin", "Start metronidazole", "Start fidaxomicin", "Order repeat test of cure"], "a": 0, "e": "Treat symptomatic patients only."}, {"s": "sec-cdi", "q": "Which lab pattern defines severe CDI?", "c": ["WBC below 10,000", "WBC above 15,000 or creatinine at least 1.5", "Normal creatinine", "Fever alone", "Low albumin only"], "a": 1, "e": "Hypotension, ileus or megacolon = fulminant."}, {"s": "sec-fq", "q": "Which adverse effect is characteristic of ciprofloxacin?", "c": ["Disulfiram-like reaction", "Red man syndrome", "Achilles tendon rupture", "Ototoxicity", "Gray baby syndrome"], "a": 2, "e": "Also CNS effects."}, {"s": "sec-fq", "q": "What is the mechanism of azithromycin?", "c": ["Binds 30S", "Inhibits DNA gyrase", "Inhibits RNA polymerase", "Binds the 50S ribosomal subunit and inhibits translocation", "Binds D-Ala-D-Ala"], "a": 3, "e": "Bacteriostatic."}, {"s": "sec-fq", "q": "Which adverse effect is most associated with azithromycin?", "c": ["Tendon rupture", "Metallic taste", "Infusion reaction", "Photosensitivity only", "QT prolongation"], "a": 4, "e": "Consider other QT drugs and comorbidities."}, {"s": "sec-nitro", "q": "Which adverse effect occurs when metronidazole is combined with alcohol?", "c": ["Disulfiram-like reaction", "Serotonin syndrome", "Hypoglycemia", "Tendon rupture", "Hyperkalemia"], "a": 0, "e": "Inhibits acetaldehyde dehydrogenase."}, {"s": "sec-nitro", "q": "Which mechanism describes tinidazole?", "c": ["Binds 50S ribosome", "Reduced nitro group creates reactive products that damage DNA", "Inhibits topoisomerase IV", "Blocks transpeptidase", "Inhibits folate synthesis"], "a": 1, "e": "Same as metronidazole."}, {"s": "sec-nitro", "q": "Which drug is the luminal amebicide of choice in the US?", "c": ["Metronidazole", "Albendazole", "Paromomycin", "Nitazoxanide", "Azithromycin"], "a": 2, "e": "Not absorbed."}, {"s": "sec-van", "q": "Why is vancomycin given orally for C. difficile?", "c": ["It is well absorbed orally", "IV vancomycin is inactive", "It only works orally", "It is not absorbed and acts locally in the gut", "It avoids resistance"], "a": 3, "e": "IV is needed for systemic infections."}, {"s": "sec-van", "q": "Which mechanism describes vancomycin?", "c": ["Inhibits transpeptidase", "Inhibits RNA polymerase", "Blocks 50S", "Inhibits dihydrofolate reductase", "Binds D-Ala-D-Ala, blocking transglycosylation"], "a": 4, "e": "&beta;-lactams inhibit transpeptidase."}, {"s": "sec-van", "q": "Which describes fidaxomicin?", "c": ["Bactericidal RNA polymerase inhibitor with minimal systemic absorption", "Cell wall inhibitor absorbed systemically", "Bacteriostatic ribosomal inhibitor", "DNA gyrase inhibitor", "Folate antagonist"], "a": 0, "e": "Used for C. difficile."}, {"s": "sec-van", "q": "Which is an adverse effect of IV vancomycin?", "c": ["Achilles rupture", "Infusion reaction from histamine release", "Disulfiram reaction", "QT prolongation", "Metallic taste"], "a": 1, "e": "Also oto- and nephrotoxicity."}];
+const CARDS=[{"l": "Approach", "f": "Diarrhea definition?", "b": "&ge;3 loose stools in 24 h; acute &le;14 d, persistent 15-29, chronic &ge;30."}, {"l": "Approach", "f": "Dysentery?", "b": "Blood or mucus, often fever and pain; invasive."}, {"l": "Approach", "f": "Persistent diarrhea cause?", "b": "Protozoa; Giardia most common."}, {"l": "ORS", "f": "ORS mechanism?", "b": "Glucose-coupled sodium transport pulls water."}, {"l": "ORS", "f": "WHO ORS targets?", "b": "200-310 mOsm/L; glucose &lt;20 g/L; Na 60-90; K 15-25; Cl 50-80."}, {"l": "ORS", "f": "Why not juice or Gatorade?", "b": "Glucose &gt; sodium raises osmolality and stool losses."}, {"l": "ORS", "f": "ORT advantage?", "b": "Thirst prevents overhydration; as effective as IV."}, {"l": "When", "f": "Withhold antibiotics when?", "b": "Acute non-bloody diarrhea; STEC; non-typhoidal Salmonella in healthy hosts."}, {"l": "When", "f": "Why avoid antibiotics in STEC?", "b": "HUS risk and toxin release."}, {"l": "When", "f": "Salmonella exception?", "b": "Immunocompromised patients need antibiotics."}, {"l": "When", "f": "Severe illness criteria?", "b": "Fever &ge;38.5, hypovolemia, &ge;6 stools, severe pain."}, {"l": "When", "f": "High-risk hosts?", "b": "Age &ge;70, cardiac disease, immunocompromised, IBD, pregnancy."}, {"l": "Pathogen", "f": "Shigella antibiotics?", "b": "Shortens illness, reduces shedding; no HUS increase."}, {"l": "Pathogen", "f": "Shigella agents?", "b": "FQ, azithromycin, ceftriaxone/cefixime, TMP-SMX, ampicillin; carbapenem if severe."}, {"l": "Pathogen", "f": "Traveler's diarrhea?", "b": "ETEC/EAEC; fluids, loperamide if no blood/fever; azithromycin or rifaximin for severe."}, {"l": "Pathogen", "f": "Why avoid FQ for travelers?", "b": "Resistance; Asian Campylobacter; not children/pregnancy."}, {"l": "Pathogen", "f": "Traveler's prophylaxis?", "b": "Not recommended; peel it, boil it, cook it, or forget it."}, {"l": "Pathogen", "f": "Campylobacter?", "b": "Azithromycin."}, {"l": "Pathogen", "f": "Giardia?", "b": "Tinidazole preferred; nitazoxanide, metronidazole alternatives."}, {"l": "CDI", "f": "C. difficile features?", "b": "Gram-positive spore-former; toxins A and B; pseudomembrane."}, {"l": "CDI", "f": "CDI risk antibiotics?", "b": "Clindamycin, ampicillin, cephalosporins, FQs; also PPIs."}, {"l": "CDI", "f": "CDI infection control?", "b": "Contact precautions; soap and water."}, {"l": "CDI", "f": "CDI severity?", "b": "Non-severe WBC &le;15k and Cr &lt;1.5; severe above; fulminant shock/ileus/megacolon."}, {"l": "CDI", "f": "CDI treatment?", "b": "Fidaxomicin (preferred) or oral vancomycin; metronidazole only alternative; ~10 days."}, {"l": "CDI", "f": "CDI testing rule?", "b": "Treat symptomatic positives only; no test of cure."}, {"l": "Cipro", "f": "Ciprofloxacin MOA?", "b": "DNA gyrase and topoisomerase IV; concentration-dependent bactericidal."}, {"l": "Cipro", "f": "Ciprofloxacin ADRs?", "b": "GI, CNS, Achilles rupture, photosensitivity; not for children."}, {"l": "Azithro", "f": "Azithromycin MOA?", "b": "50S; inhibits translocation; bacteriostatic."}, {"l": "Azithro", "f": "Azithromycin ADRs?", "b": "GI, hepatotoxicity, QT prolongation, CYP3A4."}, {"l": "Nitro", "f": "Metronidazole MOA and ADRs?", "b": "Nitro radicals damage DNA; metallic taste; disulfiram-like reaction."}, {"l": "Nitro", "f": "Metronidazole uses?", "b": "Anaerobes, H. pylori, C. diff (alternative), amebiasis, giardiasis, trichomonas."}, {"l": "Nitro", "f": "Tinidazole?", "b": "Giardia drug of choice; fewer ADRs; t&frac12; 12-14 h."}, {"l": "Nitro", "f": "Other antiprotozoals?", "b": "Nitazoxanide (Crypto), paromomycin (luminal amebicide), iodoquinol (adjunct)."}, {"l": "Fidax", "f": "Fidaxomicin?", "b": "RNA polymerase; bactericidal; minimal absorption; lower recurrence."}, {"l": "Vanc", "f": "Vancomycin MOA?", "b": "D-Ala-D-Ala binding; blocks transglycosylation."}, {"l": "Vanc", "f": "Vancomycin route?", "b": "Oral for CDI (not absorbed); IV for systemic."}, {"l": "Vanc", "f": "Vancomycin ADRs?", "b": "Infusion reaction, oto- and nephrotoxicity."}, {"l": "Other", "f": "Rifaximin?", "b": "Non-absorbed RNA polymerase inhibitor; traveler's diarrhea, hepatic encephalopathy."}];
+
+(function(){
+ const hosts={};
+ QS.forEach((o)=>{
+  const sec=document.getElementById(o.s); if(!sec)return;
+  let host=hosts[o.s];
+  if(!host){host=document.createElement('details');host.className='pq';host.dataset.done=0;host.dataset.ok=0;host.dataset.n=0;
+   host.innerHTML='<summary>Check yourself (<span class="cnt"></span> questions) &mdash; click to open</summary><p class="score">Click an answer to see the explanation.</p>';sec.appendChild(host);hosts[o.s]=host;}
+  host.dataset.n=+host.dataset.n+1;host.querySelector('.cnt').textContent=host.dataset.n;const num=host.dataset.n;
+  const d=document.createElement('div');d.className='quiz-q';
+  d.innerHTML='<div class="quiz-mini-header">Practice '+num+'</div><p>'+o.q+'</p>';
+  const ex=document.createElement('div');ex.className='quiz-explain';ex.innerHTML=o.e;
+  o.c.forEach((t,j)=>{const b=document.createElement('button');b.className='quiz-choice';b.innerHTML=t;
+   b.onclick=()=>{[...d.querySelectorAll('.quiz-choice')].forEach((x,k)=>{x.disabled=true;if(k===o.a)x.classList.add('correct');});
+    if(j!==o.a)b.classList.add('incorrect');host.dataset.done=+host.dataset.done+1;if(j===o.a)host.dataset.ok=+host.dataset.ok+1;ex.style.display='block';
+    host.querySelector('.score').textContent='Score: '+host.dataset.ok+' / '+host.dataset.done+' of '+host.dataset.n;};
+   d.appendChild(b);});
+  d.appendChild(ex);host.appendChild(d);});
+})();
+const tg=document.getElementById('sidenavToggle'),pn=document.getElementById('sidenavPanel');
+tg.onclick=()=>pn.classList.toggle('open');
+pn.querySelectorAll('a').forEach(a=>a.onclick=()=>pn.classList.remove('open'));
+const secs=[...document.querySelectorAll('section.card')],links=[...pn.querySelectorAll('a')];
+function spy(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((l,i)=>l.classList.toggle('active',i===cur));}
+addEventListener('scroll',spy);spy();
+document.querySelectorAll('.figure img').forEach(im=>{im.title='Click to open full size';im.onclick=()=>{try{const [h,b]=im.src.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);window.open(URL.createObjectURL(new Blob([u],{type:m})),'_blank');}catch(e){}};});
+
+(function(){
+const ov=document.getElementById('fcOv'),card=document.getElementById('fcCard'),chips=document.getElementById('fcChips');
+const LECS=['All'].concat(Array.from(new Set(CARDS.map(c=>c.l))));
+document.getElementById('fcN').textContent=CARDS.length;
+let lec='All',deck=[],i=0,back=false,got={},miss={},onlyMiss=false;
+CARDS.forEach((c,k)=>c.id=k);
+function build(){deck=CARDS.filter(c=>(lec==='All'||c.l===lec)&&(!onlyMiss||miss[c.id]));i=0;back=false;draw();}
+function draw(){
+ chips.innerHTML=LECS.map(l=>'<button class="fc-chip'+(l===lec?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('');
+ chips.querySelectorAll('.fc-chip').forEach(b=>b.onclick=()=>{lec=b.dataset.l;onlyMiss=false;build();});
+ if(!deck.length){card.className='fc-card';card.innerHTML='<div class="fc-lab">Nothing here</div>No cards in this view.';document.getElementById('fcProg').textContent='';return;}
+ const c=deck[i];card.className='fc-card'+(back?' back':'');
+ card.innerHTML='<div class="fc-lab">'+c.l+' &middot; '+(back?'answer':'prompt')+'</div><div class="fc-body">'+(back?c.b:c.f)+'</div>';
+ const g=Object.keys(got).length,m=Object.keys(miss).length;
+ document.getElementById('fcProg').textContent=(i+1)+' / '+deck.length+'  ·  got '+g+' · missed '+m;
+}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw();}
+function mark(ok){if(!deck.length)return;const c=deck[i];if(ok){got[c.id]=1;delete miss[c.id];}else{miss[c.id]=1;delete got[c.id];}go(1);}
+document.getElementById('fcOpen').onclick=()=>{ov.classList.add('on');build();};
+document.getElementById('fcX').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+card.onclick=()=>{back=!back;draw();};
+document.getElementById('fcFlip').onclick=()=>{back=!back;draw();};
+document.getElementById('fcPrev').onclick=()=>go(-1);
+document.getElementById('fcNext').onclick=()=>go(1);
+document.getElementById('fcGot').onclick=()=>mark(true);
+document.getElementById('fcMiss').onclick=()=>mark(false);
+document.getElementById('fcShuf').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;back=false;draw();};
+document.getElementById('fcRev').onclick=()=>{onlyMiss=true;build();};
+document.getElementById('fcRst').onclick=()=>{got={};miss={};onlyMiss=false;lec='All';build();};
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key==='Escape')ov.classList.remove('on');
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();back=!back;draw();}
+ else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+})();
+</script></body></html>
