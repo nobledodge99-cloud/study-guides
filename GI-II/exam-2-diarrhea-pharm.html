@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacotherapy of Nausea, Vomiting, Diarrhea and Constipation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ee;--cream-card:#fffdf8;--forest-dark:#1f3d2c;--forest:#2f5540;--sage:#7c9885;--sage-light:#e8efe6;--border:#d9d0bd;--accent:#b5602f;--text-main:#2b2620;--text-soft:#6b6357;--correct:#2f7a4a;--incorrect:#b23a2e;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Lora',serif;background:var(--cream);color:var(--text-main);line-height:1.55;}
+  .back-btn{position:fixed;top:18px;left:18px;z-index:70;background:var(--cream-card);border:1px solid var(--border);color:var(--forest-dark);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;padding:8px 14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .back-btn:hover{background:var(--sage-light);}
+  .header{background:var(--forest-dark);color:var(--cream);padding:56px 24px 30px;text-align:center;}
+  .header h1{font-size:1.8rem;margin:0 0 8px;font-weight:700;}
+  .header p{margin:0;color:var(--sage-light);font-family:'IBM Plex Mono',monospace;font-size:.82rem;}
+  .top-contents{max-width:820px;margin:26px auto 0;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:18px 26px;}
+  .top-contents b{font-family:'IBM Plex Mono',monospace;font-size:.8rem;text-transform:uppercase;color:var(--forest);}
+  .top-contents ul{columns:2;margin:10px 0 0;padding-left:20px;}
+  .top-contents li{margin-bottom:6px;font-size:.92rem;}
+  .top-contents a{color:var(--text-main);text-decoration:none;}
+  .top-contents a:hover{color:var(--accent);text-decoration:underline;}
+  .sidenav-toggle{position:fixed;right:0;top:140px;z-index:70;background:var(--forest);color:var(--cream);border:none;font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:10px;writing-mode:vertical-rl;cursor:pointer;border-radius:8px 0 0 8px;}
+  .sidenav-panel{position:fixed;right:-250px;top:0;height:100vh;width:230px;background:var(--cream-card);border-left:1px solid var(--border);box-shadow:-2px 0 8px rgba(0,0,0,.08);z-index:69;padding:80px 18px 18px;transition:right .25s ease;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+  .sidenav-panel.open{right:0;}
+  .sidenav-panel a{color:var(--forest-dark);text-decoration:none;font-size:.85rem;padding:6px 8px;border-radius:6px;}
+  .sidenav-panel a:hover,.sidenav-panel a.active{background:var(--sage-light);font-weight:600;}
+  .container{max-width:900px;margin:0 auto;padding:20px 20px 80px;}
+  section.card{background:var(--cream-card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  section.card h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--forest-dark);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:0;}
+  section.card h3{font-family:'IBM Plex Mono',monospace;font-size:.86rem;text-transform:uppercase;color:var(--accent);margin:22px 0 8px;letter-spacing:.02em;}
+  section.card p,section.card li{font-size:.94rem;}
+  section.card ul{padding-left:22px;margin:6px 0;}
+  .hi{background:#fdf0d5;padding:1px 4px;border-radius:3px;}
+  .callout{background:var(--sage-light);border:1px solid var(--sage);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:.9rem;}
+  .callout.warn{background:#fbeee4;border-color:#d9a781;}
+  .callout b.lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--forest);margin-bottom:4px;}
+  .callout.warn b.lbl{color:var(--accent);}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;background:#f1e3c4;color:#8a5a14;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:4px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.85rem;background:var(--cream-card);}
+  table th{background:var(--forest);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.66rem;text-transform:uppercase;padding:8px 10px;text-align:left;border:1px solid var(--forest-dark);}
+  table td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;}
+  table tr:nth-child(even) td{background:#f5f0e5;}
+  .tw{overflow-x:auto;}
+  .figure{text-align:center;margin:14px 0;}
+  .figure img{cursor:zoom-in;max-width:100%;height:auto;max-height:430px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px;}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text-soft);margin-top:6px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#f5f0e5;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;}
+  .quiz-mini-header{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;color:var(--forest);margin:0 0 6px;}
+  .quiz-q{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fffefb;}
+  .quiz-q p{margin:0 0 8px;font-weight:600;}
+  .quiz-choice{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;color:var(--text-main);}
+  .quiz-choice:hover{background:var(--sage-light);}
+  .quiz-choice.correct{background:#dff0e4;border-color:var(--correct);}
+  .quiz-choice.incorrect{background:#f8e1de;border-color:var(--incorrect);}
+  .quiz-choice:disabled{cursor:default;}
+  .quiz-explain{display:none;margin-top:8px;font-size:.88rem;background:var(--sage-light);border-left:3px solid var(--forest);padding:8px 12px;border-radius:4px;}
+  details.ans{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:#fffefb;}
+  details.ans summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--forest);}
+  .practice{border-top:2px dashed var(--sage);margin-top:24px;padding-top:4px}
+  .score{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--forest-dark);}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}.top-contents ul{columns:1;}section.card{padding:20px 16px;}.header{padding-top:64px;}.header h1{font-size:1.45rem;}}
+</style>
+<!--FC1--><style>
+.fc-foot{margin:36px 0 10px;text-align:center}
+.fc-badge{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(31,61,44,.3)}
+.fc-badge:hover{background:var(--forest-dark)}
+.fc-badge span{background:var(--cream);color:var(--forest-dark);border-radius:999px;padding:1px 9px;font-weight:600}
+.fc-ov{position:fixed;inset:0;background:rgba(31,61,44,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.fc-ov.on{display:flex}
+.fc-box{background:var(--cream);border:1px solid var(--border);border-radius:14px;width:min(680px,100%);max-height:96vh;overflow:auto;padding:16px 18px;font-family:'Lora',serif;color:var(--text-main)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fc-top b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;color:var(--forest)}
+.fc-x{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1rem;color:var(--text-soft)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{border:1px solid var(--border);background:var(--cream-card);border-radius:999px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;cursor:pointer;color:var(--text-main)}
+.fc-chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fc-card{min-height:230px;border:1px solid var(--border);border-radius:12px;background:var(--cream-card);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:1.05rem;line-height:1.5;text-align:center;user-select:none}
+.fc-card.back{background:var(--sage-light);border-color:var(--sage);font-size:.98rem;text-align:left}
+.fc-lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;text-align:center}
+.fc-card.back .fc-lab{text-align:left}
+.fc-card b{color:var(--forest-dark)}
+.fc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fc-row button{font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid var(--border);background:var(--cream-card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--text-main)}
+.fc-row .fc-ok{background:var(--correct);color:#fff;border-color:var(--correct)}
+.fc-row .fc-no{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.fc-row .sp{flex:1}
+.fc-prog{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--text-soft)}
+</style><!--/FC1-->
+<style>.rd{color:#b3261e}details.pq{margin-top:22px;border:1px dashed var(--sage);border-radius:10px;padding:6px 14px;background:#fffefb}details.pq>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--forest);padding:6px 0}.score{margin:6px 0}</style>
+</head><body>
+<a href="../index.html" class="back-btn">&larr; Back to Study Guides</a>
+<div class="header"><h1>Pharmacotherapy of Nausea, Vomiting, Diarrhea and Constipation</h1><p>Built from Dr. Waller's pharmacology video lecture, slides and notes packet &middot; GI II &middot; Exam 2</p></div>
+<div class="top-contents"><b>Contents</b><ul><li><a href="#sec-nvp">1. Nausea and Vomiting: Pathophysiology and Receptor Map</a></li><li><a href="#sec-ae">2. Antiemetic Drug Classes</a></li><li><a href="#sec-cinv">3. Treating Nausea and Vomiting by Indication</a></li><li><a href="#sec-pk">4. Prokinetic (Promotility) Agents</a></li><li><a href="#sec-dx">5. Diarrhea and Antidiarrheal Agents</a></li><li><a href="#sec-lax">6. Constipation and Laxatives</a></li><li><a href="#sec-sum">7. High-Yield Summary Table</a></li></ul></div>
+<button class="sidenav-toggle" id="sidenavToggle">&#9776; Sections</button>
+<div class="sidenav-panel" id="sidenavPanel"><a href="#sec-nvp">N/V Pathophysiology</a><a href="#sec-ae">Antiemetic Drugs</a><a href="#sec-cinv">Clinical N/V</a><a href="#sec-pk">Prokinetics</a><a href="#sec-dx">Diarrhea</a><a href="#sec-lax">Constipation</a><a href="#sec-sum">High-Yield Summary</a></div>
+<div class="container">
+<div class="callout" style="margin-top:0"><b class="lbl">How this guide is built</b>Built from the lecture slides, narration and notes packet; <b class="rd">red</b> marks drugs in red font on the slides. Practice questions sit in a collapsed tab at the end of each section; the last section is a high-yield summary table.</div>
+<section class="card" id="sec-nvp"><h2>1. Nausea and Vomiting: Pathophysiology and Receptor Map</h2>
+<p><b>Nausea</b> = unpleasant sensation of being about to vomit (sweating, faster heart and breathing rates); often more bothersome than vomiting. <b>Vomiting</b> = forceful expulsion of gastric contents. <span class="rd">Red</span> marks drugs Dr. Waller put in red font.</p>
+<p>The <b>vomiting center</b> is a loosely organized region of the <b>lateral medullary reticular formation</b> that coordinates vomiting through <b>cranial nerves VIII and X</b> and the nucleus tractus solitarius. It is rich in <b>muscarinic M1, histamine H1, neurokinin-1 (NK1) and serotonin 5-HT<sub>3</sub></b> receptors.</p>
+<div class="tw"><table><thead><tr><th>Input to vomiting center</th><th>Receptors</th><th>Triggers</th></tr></thead><tbody>
+<tr><td><b>Chemoreceptor trigger zone (CTZ)</b>, outside the blood-brain barrier</td><td><b>D<sub>2</sub></b>, opioid, possibly 5-HT<sub>3</sub> and NK1</td><td>Cytotoxic, blood-borne, infectious agents, drugs</td></tr>
+<tr><td><b>Vestibular system</b> (CN VIII)</td><td><b>M1 and H1</b></td><td>Motion sickness, vertigo</td></tr>
+<tr><td><b>Vagal and spinal afferents from GI tract</b></td><td><b>5-HT<sub>3</sub></b></td><td>Chemotherapy, radiation, distension, gastroenteritis</td></tr>
+<tr><td><b>Cortex / CNS</b></td><td>&mdash;</td><td>Psychiatric disorders, stress, anticipatory vomiting</td></tr>
+</tbody></table></div>
+<p>Because so many transmitters are involved, <b>combination antiemetic therapy</b> is often used to hit several targets. Causes include adverse drug reactions, infection, pregnancy, vestibular dysfunction, CNS infection or raised pressure, peritonitis, hepatobiliary disease, radiation or chemotherapy, GI obstruction, and dysmotility.</p>
+</section>
+<section class="card" id="sec-ae"><h2>2. Antiemetic Drug Classes</h2>
+<h3>5-HT<sub>3</sub> antagonists: <span class="rd">ondansetron</span>, dolasetron, granisetron, palonosetron</h3>
+<ul>
+<li><b>MOA:</b> block 5-HT<sub>3</sub> receptors on peripheral vagal/spinal afferents, in the vomiting center and the CTZ. No effect on dopamine or muscarinic receptors; do not affect esophageal or gastric motility (may slow colonic transit).</li>
+<li><b>PK:</b> t&frac12; 4-9 h; extensive hepatic metabolism (reduce ondansetron in hepatic insufficiency). <b>Palonosetron</b> (IV, second generation): higher receptor affinity, t&frac12; <b>~40 h</b>.</li>
+<li><b>Use:</b> vagally stimulated emesis (<b>postoperative</b>), <b>chemotherapy-induced (CINV)</b>, post-radiation. <b>Poor for motion sickness.</b> Primary agents to prevent <b>acute</b> CINV; little efficacy alone for delayed CINV. Give 30 min (IV) or 1 h (PO) before chemotherapy; better with dexamethasone + NK1 antagonist.</li>
+<li><b>ADRs:</b> well tolerated; headache, dizziness, <b>constipation</b>; small <b>QT prolongation</b> (esp. dolasetron; avoid with other QT-prolonging drugs; palonosetron does not); <b>serotonin syndrome</b> with SSRIs/SNRIs (blocking 5-HT<sub>3</sub> leaves more serotonin to stimulate other subtypes such as 5-HT<sub>2A</sub>). No significant DDIs.</li>
+</ul>
+<h3>Neurokinin-1 (NK1) antagonists: <span class="rd">aprepitant</span> (PO), fosaprepitant (IV prodrug)</h3>
+<ul>
+<li><b>MOA:</b> block <b>substance P</b> at NK1; cross the blood-brain barrier; no affinity for serotonin, dopamine or steroid receptors.</li>
+<li><b>Acute CINV:</b> serotonin + substance P. <b>Delayed CINV:</b> mainly substance P, so NK1 antagonists help both phases. Always combined with a 5-HT<sub>3</sub> antagonist + corticosteroid (more effective than NK1 alone).</li>
+<li>t&frac12; ~12 h; <b>CYP3A4</b> substrate and moderate inhibitor/inducer: raises levels of docetaxel, paclitaxel, etoposide, irinotecan, imatinib, vinblastine, vincristine, and dexamethasone; ketoconazole, clarithromycin, ritonavir, ciprofloxacin raise aprepitant. <b>Aprepitant lowers the INR in patients on warfarin</b> (CYP2C9 induction).</li>
+<li>ADRs: fatigue, dizziness, diarrhea.</li>
+</ul>
+<h3>D<sub>2</sub> antagonists</h3>
+<div class="tw"><table><thead><tr><th>Class / drug</th><th>Points</th></tr></thead><tbody>
+<tr><td><b>Substituted benzamide: <span class="rd">metoclopramide</span></b></td><td>D<sub>2</sub> block in CTZ; also 5-HT<sub>3</sub> antagonist (high dose), 5-HT<sub>4</sub> agonist, prokinetic. No longer first choice for CINV; <b>breakthrough/refractory rescue</b>. <b>First-line for diabetic gastroparesis.</b> Crosses the blood-brain barrier: restlessness, drowsiness, anxiety; <b>extrapyramidal symptoms</b> (dystonia, akathisia, parkinsonism) in ~25% acutely, <b>tardive dyskinesia</b>; hyperprolactinemia.</td></tr>
+<tr><td><b>Phenothiazines: <span class="rd">prochlorperazine</span></b>, chlorpromazine, thiethylperazine</td><td>Block dopamine and muscarinic receptors; antihistamine sedation. Most common "general purpose" antiemetics; helpful in motion sickness. Chronic use limited by <b>hypotension, sedation, hyperprolactinemia, extrapyramidal disorders</b>.</td></tr>
+<tr><td><b>Butyrophenone: droperidol</b></td><td>Previously common for PONV; now reserved for non-responders: sedation, extrapyramidal effects, hypotension, <b>QT prolongation</b>.</td></tr>
+</tbody></table></div>
+<h3>Antihistamines (H1): <span class="rd">diphenhydramine</span>, <span class="rd">promethazine</span>, dimenhydrinate, hydroxyzine, meclizine</h3>
+<ul>
+<li>H1 antagonism plus anticholinergic and some antidopaminergic effects. <b>Mainstay for preventing motion sickness</b>; treat PONV; promethazine popular for inpatient N/V; some (meclizine) suppress <b>vertigo</b>; meclizine once daily with minimal anticholinergic effects and less sedation.</li>
+<li>Only modest efficacy for CINV alone, but added to reduce extrapyramidal effects of D<sub>2</sub> blockers.</li>
+<li>ADRs: dizziness, sedation, confusion, dry mouth, urinary retention.</li>
+</ul>
+<h3>Antimuscarinic: <span class="rd">scopolamine</span></h3>
+<ul><li>One of the best agents to <b>prevent motion sickness</b>; <b>transdermal patch 1.5 mg every 3 days</b> (better tolerated than oral/parenteral); some PONV activity. ADRs: dry mouth, visual disturbances, drowsiness (high incidence).</li></ul>
+<h3>Cannabinoid: <span class="rd">dronabinol</span> (&Delta;<sup>9</sup>-THC)</h3>
+<ul>
+<li>Likely stimulates <b>CB1</b> receptors in the CTZ and brainstem; highly lipid soluble; onset ~1 h; extensive first-pass metabolism.</li>
+<li>Antiemetic for CINV when other drugs fail; <b>appetite stimulant</b> (AIDS, anorexia). Now uncommon.</li>
+<li>ADRs: euphoria, dysphoria, sedation, hallucinations, paranoia, dry mouth; tachycardia, palpitations, orthostatic hypotension, conjunctival injection; withdrawal irritability/insomnia; caution with substance-use history.</li>
+</ul>
+<h3>Corticosteroids and benzodiazepines</h3>
+<ul>
+<li><b>Dexamethasone, methylprednisolone:</b> mechanism unknown (possibly &darr; inflammation/prostaglandins); boost efficacy of 5-HT<sub>3</sub> antagonists for acute and delayed CINV (moderate/high risk) and PONV.</li>
+<li><b>Lorazepam, alprazolam, diazepam:</b> weak antiemetics; sedative, anxiolytic, amnestic effects reduce <b>anticipatory</b> emesis.</li>
+<li><b>Olanzapine</b> (second-generation antipsychotic; 5-HT<sub>2</sub> and D<sub>2</sub> antagonist) recently added to CINV recommendations for acute and delayed prevention.</li>
+</ul>
+</section>
+<section class="card" id="sec-cinv"><h2>3. Treating Nausea and Vomiting by Indication</h2>
+<h3>Chemotherapy-induced nausea and vomiting (CINV)</h3>
+<div class="tw"><table><thead><tr><th>Type</th><th>Timing / key points</th></tr></thead><tbody>
+<tr><td><b>Acute</b></td><td>Within 24 h; begins 1-2 h, peaks 4-6 h; serotonin + substance P</td></tr>
+<tr><td><b>Delayed</b></td><td>&gt;24 h, peaks 48-72 h (high-dose cisplatin; also carboplatin, cyclophosphamide, anthracyclines, oxaliplatin); mainly substance P; best managed by <b>preventing acute CINV</b></td></tr>
+<tr><td><b>Anticipatory</b></td><td>Conditioned response (25% by 4th cycle); risk: age &lt;50, prior emesis, motion-sickness susceptibility; best prevention = optimal antiemetics every cycle; <b>lorazepam or alprazolam night before and morning of</b> chemotherapy</td></tr>
+<tr><td><b>Breakthrough</b></td><td>Despite prophylaxis (10-40%); <b>rescue with a drug from a different class</b> (prochlorperazine, promethazine, lorazepam, olanzapine, metoclopramide, haloperidol, dexamethasone, cannabinoid)</td></tr>
+<tr><td><b>Refractory</b></td><td>Poor response to multiple regimens</td></tr>
+</tbody></table></div>
+<p>Emetic risk without prophylaxis: <b>minimal &lt;10%, low 10-30%, moderate 30-90%, high &gt;90%</b>. A combination takes the risk of the most emetogenic agent (cyclophosphamide + doxorubicin, each moderate, is highly emetogenic together). Conventional antiemetics prevent emesis better than nausea.</p>
+<div class="tw"><table><thead><tr><th>Risk</th><th>Regimen</th></tr></thead><tbody>
+<tr><td><b>High</b></td><td>Day 1: <b>5-HT<sub>3</sub> antagonist + NK1 antagonist + dexamethasone + olanzapine</b>. Days 2-4: dexamethasone + olanzapine (NK1 antagonist for delayed phase)</td></tr>
+<tr><td><b>Moderate</b></td><td>Day 1: 5-HT<sub>3</sub> antagonist + NK1 antagonist + glucocorticoid (NK1 may be dropped if not carboplatin-based); dexamethasone or 5-HT<sub>3</sub> antagonist days 2-3 if delayed CINV a concern</td></tr>
+<tr><td><b>Low</b></td><td>Single agent: glucocorticoid <b>or</b> 5-HT<sub>3</sub> antagonist <b>or</b> phenothiazine (prochlorperazine)</td></tr>
+<tr><td><b>Minimal</b></td><td>None required</td></tr>
+</tbody></table></div>
+<h3>Postoperative nausea and vomiting (PONV)</h3>
+<ul>
+<li>Routine prophylaxis in low-risk patients is discouraged (hypotension, movement disorders); give prophylaxis to <b>moderate-to-high risk</b>: <b>5-HT<sub>3</sub> antagonist + dexamethasone</b>.</li>
+<li>If PONV persists, <b>rescue from another class</b>. Options: dimenhydrinate (if sedation desired), prochlorperazine/perphenazine/thiethylperazine (less sedating than antihistamines), metoclopramide if others fail, haloperidol (less sedation/hypotension, more extrapyramidal effects). Dexamethasone works better after induction than at end of surgery.</li>
+</ul>
+<h3>Motion sickness and vertigo</h3>
+<ul>
+<li><b>Dimenhydrinate or promethazine</b> for mild-moderate cases when sedation is acceptable; <b>transdermal scopolamine</b> for rough seas and long trips (less sedating, more anticholinergic effects); <b>meclizine</b> once daily.</li>
+<li>Cognitive side effects, best to worst: <b>meclizine, scopolamine, promethazine, lorazepam</b>. 5-HT<sub>3</sub> antagonists do not work.</li>
+</ul>
+<h3>Nausea and vomiting of pregnancy</h3>
+<ul>
+<li>Up to 75% in first trimester; hyperemesis gravidarum 1-3%. First: diet, trigger avoidance, ginger, acupressure.</li>
+<li>Drug therapy (consider teratogenicity): <b>1st line pyridoxine (vitamin B<sub>6</sub>) or doxylamine-pyridoxine</b>; 2nd line (vomiting): dimenhydrinate, meclizine or diphenhydramine; dehydration: IV fluids + <b>thiamine</b>; ondansetron IV as needed; corticosteroids only for refractory disease or hyperemesis.</li>
+</ul>
+</section>
+<section class="card" id="sec-pk"><h2>4. Prokinetic (Promotility) Agents</h2>
+<p>Gastric hypomotility (e.g., <b>diabetic gastroparesis</b>) causes nausea, vomiting, heartburn, early satiety, and reflux. Phenothiazines and bethanechol do not speed gastric emptying and are rarely used. Few prokinetics are available.</p>
+<div class="tw"><table><thead><tr><th>Drug</th><th>MOA</th><th>Use</th><th>ADRs</th></tr></thead><tbody>
+<tr><td><b class="rd">Metoclopramide</b> (Reglan)</td><td>Central and peripheral <b>D<sub>2</sub> antagonist</b>; <b>5-HT<sub>4</sub> agonist</b>; 5-HT<sub>3</sub> antagonist (high dose); cholinesterase inhibitor. &uarr; gastric emptying, esophageal peristalsis and LES pressure; <b>no effect on small bowel or colon</b></td><td><b>First-line diabetic gastroparesis</b>, reflux, pregnancy N/V; taken before meals and at bedtime; CINV adjunct</td><td><b>Extrapyramidal symptoms, tardive dyskinesia</b> (more in children/young adults and high dose); restlessness, drowsiness, depression; hyperprolactinemia (galactorrhea, menstrual irregularity)</td></tr>
+<tr><td><b>Erythromycin</b> (macrolides)</td><td><b>Motilin receptor agonist</b>: &uarr; antral contractions; initiates gastric phase III</td><td>Short-term diabetic gastroparesis</td><td>Cramping, nausea, diarrhea, vomiting; <b>tachyphylaxis</b> (receptor downregulation); undigested particles dumped into small bowel &rarr; malabsorption/dumping; pseudomembranous colitis, resistance</td></tr>
+<tr><td>5-HT<sub>4</sub> agonists: cisapride, tegaserod, prucalopride</td><td>Increase ACh release at myenteric plexus; &uarr; motility</td><td>Restricted</td><td><b>Serious cardiac arrhythmias</b> (cisapride QTc)</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-dx"><h2>5. Diarrhea and Antidiarrheal Agents</h2>
+<ul>
+<li><b>Diarrhea</b> = increased stool frequency and decreased consistency versus the person's normal; may be a defense against pathogens, so the goal is not always to stop it. Usually begins abruptly and resolves in 1-2 days. Acute &lt;14 days, persistent &gt;14 days, chronic &gt;30 days (packet).</li>
+<li><b>Causes:</b> viruses (Norwalk, rotavirus), bacteria (<i>Shigella, Salmonella, Campylobacter, Staphylococcus, E. coli</i>), protozoa; drugs (reserpine, sulfonamides, tetracyclines, broad-spectrum antibiotics, cholinergic agonists, laxatives, prokinetics, prostaglandins, quinidine).</li>
+<li><b>Risk groups:</b> infants, young children, the elderly (dehydration, electrolyte and acid-base disorders, cardiovascular collapse).</li>
+<li><b>Treatment:</b> diet first; <b>oral rehydration therapy</b> uses nutrient-linked co-transport of Na<sup>+</sup> and water (lifesaving); severe: IV fluids, electrolytes, empiric antibiotics if infectious.</li>
+</ul>
+<h3>Opioid agonists: <span class="rd">loperamide</span> and <span class="rd">diphenoxylate</span> (difenoxin, paregoric)</h3>
+<div class="tw"><table><thead><tr><th></th><th>Loperamide (Imodium)</th><th>Diphenoxylate (Lomotil)</th></tr></thead><tbody>
+<tr><td>Status</td><td>Over the counter; fast acting; t&frac12; ~11 h</td><td>Prescription, schedule V; related to meperidine</td></tr>
+<tr><td>CNS</td><td><b>Does not cross the blood-brain barrier</b>; no analgesia, no addiction potential</td><td>CNS effects at high dose; dependence with prolonged use</td></tr>
+<tr><td>Atropine</td><td>No</td><td><b>Co-formulated with small amount of atropine</b> to discourage overdose/abuse (adds antidiarrheal anticholinergic effect)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>MOA:</b> peripheral &mu;-opioid receptors; inhibit presynaptic cholinergic nerves in submucosal and myenteric plexuses &rarr; &uarr; transit time, &uarr; fecal water absorption, &darr; mass movements.</li>
+<li><b>Use:</b> mainstay of nonspecific therapy; moderate-severe diarrhea; traveler's diarrhea (with antibiotic); adjunct in chronic diarrhea. Stop if no improvement in <b>48 h</b>.</li>
+<li><b>Contraindicated</b> in <b>ulcerative colitis/active IBD (toxic megacolon)</b>, bacillary or amoebic dysentery, <i>C. difficile</i>, <b>bloody diarrhea, high fever, systemic toxicity</b> (masks symptoms, delays clearance).</li>
+</ul>
+<h3>Octreotide (somatostatin analog)</h3>
+<ul>
+<li>Synthetic octapeptide; inhibits gastrin, CCK, glucagon, growth hormone, insulin, secretin, VIP, serotonin; <b>&darr; intestinal fluid and pancreatic secretion</b>, slows motility, inhibits gallbladder contraction, reduces splanchnic blood flow. Short IV t&frac12; (minutes); SC dosing 6-12 h; monthly depot IM.</li>
+<li><b>Use:</b> secretory diarrhea of <b>endocrine tumors</b> (carcinoid, VIPoma), vagotomy or <b>dumping syndrome</b>, short bowel syndrome, AIDS.</li>
+<li><b>ADRs:</b> steatorrhea (pancreatic inhibition), nausea, cramping; <b>gallbladder sludge/gallstones in &gt;50%</b>; hyper- or hypoglycemia, hypothyroidism, bradycardia.</li>
+</ul>
+<h3>Bismuth subsalicylate (Pepto-Bismol)</h3>
+<p>Mucosal protective; covered in the GERD/PUD handout (antisecretory, antimicrobial; may darken stool and tongue; salicylate absorbed).</p>
+</section>
+<section class="card" id="sec-lax"><h2>6. Constipation and Laxatives</h2>
+<ul>
+<li><b>Constipation:</b> difficult or infrequent stool passage, straining, incomplete evacuation; usually &lt;3 bowel movements/week; chronic if &ge;3 months. More common in women and the elderly.</li>
+<li><b>Drugs that cause it:</b> opioids, anticholinergics (antihistamines, antiparkinson drugs, tricyclics), verapamil, aluminum/calcium antacids, iron, NSAIDs.</li>
+<li><b>Approach:</b> treat cause (hypothyroidism); fluid, activity; <b>dietary fiber to 20-25 g/day</b> gradually (effect in 3-5 days); prevention with <b>bulk-forming laxatives and docusate</b> first; stimulants only at lowest dose for shortest time.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Class / drug</th><th>MOA</th><th>Points</th></tr></thead><tbody>
+<tr><td><b>Bulk-forming:</b> <b class="rd">psyllium</b> (Metamucil), methylcellulose, polycarbophil</td><td>Indigestible hydrophilic colloids absorb water &rarr; bulky gel distends colon, promotes peristalsis</td><td>Safe long term; bloating and flatus; <b>take with fluid</b> (obstruction risk); onset 1-3 days</td></tr>
+<tr><td><b>Surfactant:</b> <b class="rd">docusate</b>, glycerin suppository</td><td>Anionic surfactant; lets water and lipids penetrate stool</td><td><b>Prevents rather than treats</b>; avoid straining (post-MI, perianal disease, rectal surgery)</td></tr>
+<tr><td>Mineral oil</td><td>Lubricates, blocks water absorption</td><td>Fecal impaction; <b>lipid pneumonitis on aspiration</b>; impairs fat-soluble vitamin absorption</td></tr>
+<tr><td><b>Osmotic (nonabsorbable sugars/salts):</b> <b class="rd">lactulose</b>, sorbitol, <b class="rd">magnesium hydroxide</b></td><td>Soluble, non-absorbable &rarr; obligate fluid retention; lactulose is hydrolyzed by colonic bacteria to short-chain fatty acids</td><td>Lactulose: <b>hepatic encephalopathy</b> (traps ammonia as ammonium; goal 2-3 soft stools/day, stool pH 5-5.5), flatus, cramps. Mg: <b>hypermagnesemia in renal insufficiency</b>; may release CCK</td></tr>
+<tr><td><b>Saline high-dose:</b> magnesium citrate/sulfate, sodium phosphate</td><td>Rapid water movement into distal small bowel and colon</td><td>Evacuation in 1-3 h; sodium phosphate: hyperphosphatemia, hypocalcemia, hypernatremia, hypokalemia, acute renal failure (calcium-phosphate deposition); avoid in frail, elderly, renal/cardiac disease</td></tr>
+<tr><td><b class="rd">Polyethylene glycol (PEG) electrolyte</b></td><td>Inert, non-absorbable, osmotically active; isotonic with electrolytes (no net fluid/electrolyte shifts)</td><td><b>Colonoscopy prep</b>: 2-4 L over 2-4 h; PEG 3350 8.5-34 g/day for constipation (1-4 days); no cramps/flatus unlike sorbitol or lactulose</td></tr>
+<tr><td><b>Stimulants:</b> <b class="rd">senna</b> (anthraquinone; also aloe, cascara)</td><td>Stimulate enteric nervous system and colonic secretion</td><td>PO 6-12 h, rectal ~2 h; plant derived</td></tr>
+<tr><td><b class="rd">Bisacodyl</b> (diphenylmethane)</td><td>Same</td><td>PO 6-10 h, rectal 30-60 min; minimal absorption; used with PEG for colonoscopy prep</td></tr>
+<tr><td><b>Opioid receptor antagonists:</b> <b class="rd">methylnaltrexone</b>, alvimopan, naloxegol, naldemedine</td><td>Block peripheral &mu;-receptors; <b>do not cross the blood-brain barrier</b>, so analgesia is preserved</td><td>Methylnaltrexone: <b>opioid-induced constipation</b> (palliative care), SC every other day or oral; contraindicated in <b>GI obstruction</b>; abdominal pain, diarrhea, rare perforation. Alvimopan: short-term to shorten <b>postoperative ileus</b> after bowel resection; cardiovascular risk, hospital only</td></tr>
+<tr><td><b>Lubiprostone</b></td><td>Activates <b>ClC-2</b> chloride channels in small intestine</td><td>Chronic constipation, IBS-C; BM within 24 h in &gt;50%; <b>nausea 30%</b></td></tr>
+<tr><td><b>Linaclotide</b></td><td><b>Guanylate cyclase-C agonist</b> &rarr; &uarr; cGMP &rarr; Cl<sup>&minus;</sup>/HCO<sub>3</sub><sup>&minus;</sup> secretion</td><td>Chronic idiopathic constipation, IBS-C; <b>not in patients &lt;18</b> (dehydration deaths in young mice); diarrhea</td></tr>
+</tbody></table></div>
+<h3>Laxative time course</h3>
+<div class="tw"><table><thead><tr><th>Onset</th><th>Agents</th></tr></thead><tbody>
+<tr><td><b>1-3 days</b> (soft stool)</td><td>Bulk-forming, emollients, osmotic (lactulose, PEG 3350)</td></tr>
+<tr><td><b>6-12 hours</b></td><td>Bisacodyl, senna</td></tr>
+<tr><td><b>1-6 hours</b> (watery)</td><td>Magnesium citrate/hydroxide/sulfate, high-dose sodium phosphate, bisacodyl suppository, PEG bowel prep</td></tr>
+</tbody></table></div>
+<p>Stimulant fear of "cathartic colon" dependence is largely dispelled; still use intermittently. Long-term use may be needed for neurologically impaired and bed-bound patients. Bowel preps (colonoscopy, barium enema, colorectal surgery) use PEG-electrolyte, saline osmotics, and bisacodyl.</p>
+</section>
+<section class="card" id="sec-sum"><h2>7. High-Yield Summary Table</h2>
+<div class="tw"><table><thead><tr><th>Drug</th><th>Mechanism</th><th>Key use</th><th>Must-know ADR / pearl</th></tr></thead><tbody>
+<tr><td><b class="rd">Ondansetron</b> (+ granisetron, dolasetron, palonosetron)</td><td>5-HT<sub>3</sub> antagonist</td><td>Acute CINV, PONV; not motion sickness</td><td>QT prolongation, constipation, serotonin syndrome; palonosetron t&frac12; 40 h</td></tr>
+<tr><td><b class="rd">Aprepitant</b> / fosaprepitant</td><td>NK1 (substance P) antagonist</td><td>Acute + <b>delayed</b> CINV in high-risk regimens</td><td>CYP3A4 interactions; <b>&darr; INR with warfarin</b></td></tr>
+<tr><td><b class="rd">Metoclopramide</b></td><td>D<sub>2</sub> antagonist, 5-HT<sub>4</sub> agonist</td><td><b>Diabetic gastroparesis</b>; CINV rescue</td><td><b>Extrapyramidal, tardive dyskinesia</b>, hyperprolactinemia</td></tr>
+<tr><td><b class="rd">Prochlorperazine</b> (phenothiazine)</td><td>D<sub>2</sub> + muscarinic + H1 block</td><td>General antiemetic; low-risk CINV</td><td>Sedation, hypotension, extrapyramidal</td></tr>
+<tr><td><b class="rd">Diphenhydramine / promethazine</b></td><td>H1 (+ muscarinic) antagonists</td><td>Motion sickness, PONV, vertigo</td><td>Sedation, dry mouth, urinary retention</td></tr>
+<tr><td><b class="rd">Scopolamine</b></td><td>Muscarinic antagonist (patch, 1.5 mg/3 days)</td><td>Motion sickness</td><td>Dry mouth, blurred vision, drowsiness</td></tr>
+<tr><td><b class="rd">Dronabinol</b></td><td>CB1 agonist (THC)</td><td>CINV when others fail; appetite</td><td>Euphoria, hallucinations, tachycardia</td></tr>
+<tr><td>Dexamethasone</td><td>Unknown</td><td>Adjunct for CINV/PONV</td><td>Raises efficacy of 5-HT<sub>3</sub> antagonists</td></tr>
+<tr><td>Lorazepam / alprazolam</td><td>Benzodiazepine</td><td>Anticipatory CINV</td><td>Sedation, amnesia</td></tr>
+<tr><td>Doxylamine-pyridoxine</td><td>H1 antagonist + B<sub>6</sub></td><td>Pregnancy N/V first line</td><td>Sedation</td></tr>
+<tr><td>Erythromycin</td><td>Motilin agonist</td><td>Short-term gastroparesis</td><td>Tachyphylaxis, cramping</td></tr>
+<tr><td><b class="rd">Loperamide</b></td><td>Peripheral &mu;-agonist; no CNS entry</td><td>Nonspecific diarrhea, traveler's</td><td>Avoid in IBD, C. difficile, bloody diarrhea, fever</td></tr>
+<tr><td><b class="rd">Diphenoxylate</b> + atropine</td><td>&mu;-agonist; atropine deters abuse</td><td>Diarrhea</td><td>CNS effects/dependence at high dose; schedule V</td></tr>
+<tr><td>Octreotide</td><td>Somatostatin analog</td><td>Carcinoid/VIPoma, dumping, short bowel diarrhea</td><td>Gallstones/sludge, steatorrhea, glucose changes</td></tr>
+<tr><td><b class="rd">Psyllium</b></td><td>Bulk-forming</td><td>First-line prevention</td><td>Take with fluid; bloating</td></tr>
+<tr><td><b class="rd">Docusate</b></td><td>Surfactant softener</td><td>Prevent straining</td><td>Does not treat existing constipation</td></tr>
+<tr><td><b class="rd">Lactulose / Mg hydroxide</b></td><td>Osmotic</td><td>Constipation; lactulose for hepatic encephalopathy</td><td>Flatus; hypermagnesemia in renal failure</td></tr>
+<tr><td><b class="rd">PEG-electrolyte</b></td><td>Isotonic osmotic</td><td>Colonoscopy prep, constipation</td><td>No major electrolyte shifts</td></tr>
+<tr><td><b class="rd">Senna / bisacodyl</b></td><td>Stimulant</td><td>Short-term constipation, bowel prep</td><td>Cramping; intermittent use</td></tr>
+<tr><td><b class="rd">Methylnaltrexone</b></td><td>Peripheral &mu; antagonist</td><td>Opioid-induced constipation</td><td>Contraindicated in GI obstruction</td></tr>
+<tr><td>Lubiprostone / linaclotide</td><td>ClC-2 activator / GC-C agonist</td><td>Chronic constipation, IBS-C</td><td>Nausea (lubiprostone); not &lt;18 (linaclotide)</td></tr>
+</tbody></table></div>
+<h3>If you see&hellip; think&hellip;</h3>
+<div class="tw"><table><thead><tr><th>If you see&hellip;</th><th>Think&hellip;</th></tr></thead><tbody>
+<tr><td>High-emetic-risk chemotherapy regimen</td><td>5-HT<sub>3</sub> antagonist + NK1 antagonist + dexamethasone + olanzapine</td></tr>
+<tr><td>Delayed CINV</td><td>Substance P: NK1 antagonist; prevent the acute phase</td></tr>
+<tr><td>Anticipatory vomiting</td><td>Lorazepam/alprazolam the night before</td></tr>
+<tr><td>Motion sickness on a long voyage</td><td>Scopolamine patch</td></tr>
+<tr><td>First trimester nausea needing drugs</td><td>Pyridoxine &plusmn; doxylamine</td></tr>
+<tr><td>Diabetic gastroparesis</td><td>Metoclopramide (watch tardive dyskinesia)</td></tr>
+<tr><td>Hospitalized patient with diarrhea after antibiotics</td><td>Avoid loperamide (C. difficile)</td></tr>
+<tr><td>Carcinoid diarrhea</td><td>Octreotide</td></tr>
+<tr><td>Opioid constipation, no obstruction</td><td>Methylnaltrexone</td></tr>
+<tr><td>Cirrhosis with encephalopathy</td><td>Lactulose</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="fc-foot"><button class="fc-badge" id="fcOpen">&#127183; Flashcards <span id="fcN"></span></button></div>
+<div class="fc-ov" id="fcOv"><div class="fc-box" role="dialog" aria-label="Flashcards">
+<div class="fc-top"><b>Flashcards &middot; lecture wording</b><button class="fc-x" id="fcX" aria-label="Close">&times;</button></div>
+<div class="fc-chips" id="fcChips"></div>
+<div class="fc-card" id="fcCard"></div>
+<div class="fc-row"><button id="fcPrev">&larr; Prev</button><button id="fcFlip">Flip</button><button id="fcNext">Next &rarr;</button><span class="sp"></span><span class="fc-prog" id="fcProg"></span></div>
+<div class="fc-row"><button class="fc-no" id="fcMiss">Missed</button><button class="fc-ok" id="fcGot">Got it</button><span class="sp"></span><button id="fcShuf">Shuffle</button><button id="fcRev">Review missed</button><button id="fcRst">Reset</button></div>
+</div></div>
+</div>
+<script>
+const QS=[{"s": "sec-nvp", "q": "Which receptors are found on the chemoreceptor trigger zone?", "c": ["Dopamine D2 and opioid receptors", "Histamine H1 and M1 only", "NK1 only", "Beta-adrenergic receptors", "GABA receptors only"], "a": 0, "e": "The CTZ lies outside the blood-brain barrier and carries D2, opioid, and possibly 5-HT3 and NK1 receptors. The vestibular pathway uses M1 and H1."}, {"s": "sec-nvp", "q": "Motion sickness is mediated mainly through which pathway and receptors?", "c": ["Vagal afferents with 5-HT3 receptors", "Vestibular input via CN VIII with M1 and H1 receptors", "CTZ with D2 receptors", "Cortex with NK1 receptors", "Gastric stretch with H2 receptors"], "a": 1, "e": "This is why antihistamines and scopolamine work and ondansetron does not."}, {"s": "sec-nvp", "q": "Why is combination antiemetic therapy often used?", "c": ["Each drug is bioavailable only in combination", "To avoid hepatic metabolism", "Multiple neurotransmitters and receptors contribute to vomiting", "Because receptors in the CTZ are identical", "To prevent tolerance to opioids"], "a": 2, "e": "Different triggers act through different receptors."}, {"s": "sec-ae", "q": "A patient receiving cisplatin is treated with ondansetron, dexamethasone and a drug that blocks substance P. Which drug is added?", "c": ["Metoclopramide", "Dronabinol", "Scopolamine", "Aprepitant", "Droperidol"], "a": 3, "e": "Aprepitant is an NK1 antagonist that helps acute and delayed CINV."}, {"s": "sec-ae", "q": "A patient on warfarin is started on aprepitant. What happens to the INR?", "c": ["It increases", "It is unchanged", "It becomes unmeasurable", "It increases only with fosaprepitant", "It decreases"], "a": 4, "e": "Aprepitant is thought to induce CYP2C9, lowering the INR."}, {"s": "sec-ae", "q": "Ondansetron has been given with an SSRI. What adverse effect should be considered?", "c": ["Serotonin syndrome", "Neuroleptic malignant syndrome", "Malignant hyperthermia", "Adrenal crisis", "Cholinergic crisis"], "a": 0, "e": "Blocking 5-HT3 leaves more serotonin to stimulate other receptor subtypes such as 5-HT2A; QT prolongation is also a concern."}, {"s": "sec-ae", "q": "Which statement about palonosetron is correct?", "c": ["It is a first-generation agent with a 4-hour half-life", "It has a half-life of about 40 hours and does not prolong the QT interval", "It blocks NK1 receptors", "It acts as a D2 antagonist", "It is contraindicated with dexamethasone"], "a": 1, "e": "Palonosetron is a second-generation 5-HT3 antagonist with greater receptor affinity."}, {"s": "sec-ae", "q": "A young adult given metoclopramide develops sustained involuntary neck twisting. Which mechanism explains this?", "c": ["Peripheral H1 blockade", "Muscarinic activation", "Central D2 blockade causing extrapyramidal effects", "NK1 blockade", "5-HT3 blockade"], "a": 2, "e": "Metoclopramide crosses the blood-brain barrier; risk includes dystonia, akathisia, parkinsonism and tardive dyskinesia."}, {"s": "sec-ae", "q": "Which agent is a transdermal drug applied every 3 days for prevention of motion sickness?", "c": ["Promethazine", "Meclizine", "Dronabinol", "Scopolamine", "Diphenhydramine"], "a": 3, "e": "Scopolamine is a muscarinic antagonist (1.5 mg patch)."}, {"s": "sec-ae", "q": "Which drug is a CB1 receptor agonist used when other agents fail in CINV and also stimulates appetite?", "c": ["Aprepitant", "Olanzapine", "Lorazepam", "Prochlorperazine", "Dronabinol"], "a": 4, "e": "Dronabinol is THC; adverse effects include euphoria, hallucinations and tachycardia."}, {"s": "sec-cinv", "q": "A patient is anxious and vomits before each chemotherapy session. Which prophylaxis is most appropriate?", "c": ["Lorazepam the night before and morning of chemotherapy", "Palonosetron after chemotherapy", "Aprepitant on day 3", "Scopolamine patch", "Metoclopramide on day 2"], "a": 0, "e": "Benzodiazepines treat conditioned (anticipatory) emesis."}, {"s": "sec-cinv", "q": "Which regimen is recommended for highly emetogenic chemotherapy on day 1?", "c": ["Dexamethasone alone", "5-HT3 antagonist + NK1 antagonist + dexamethasone + olanzapine", "Prochlorperazine alone", "5-HT3 antagonist alone", "No prophylaxis"], "a": 1, "e": "Moderate risk drops olanzapine; low risk uses a single agent; minimal needs none."}, {"s": "sec-cinv", "q": "A patient has breakthrough nausea despite ondansetron and dexamethasone. What is the best approach?", "c": ["Double the ondansetron dose", "Repeat dexamethasone only", "Add a rescue drug from a different class such as prochlorperazine or olanzapine", "Stop prophylaxis", "Add a second 5-HT3 antagonist"], "a": 2, "e": "Breakthrough/refractory CINV is treated with drugs from another pharmacologic class."}, {"s": "sec-cinv", "q": "Which is first-line pharmacotherapy for nausea and vomiting of pregnancy?", "c": ["Ondansetron", "Metoclopramide", "Dexamethasone", "Pyridoxine with or without doxylamine", "Scopolamine"], "a": 3, "e": "Second line includes dimenhydrinate, meclizine or diphenhydramine."}, {"s": "sec-cinv", "q": "Which drug is most appropriate for a pilot who needs motion sickness prevention with the least cognitive effect among the listed options?", "c": ["Lorazepam", "Promethazine", "Diphenhydramine", "Scopolamine plus lorazepam", "Meclizine"], "a": 4, "e": "Cognitive side effects from best to worst: meclizine, scopolamine, promethazine, lorazepam."}, {"s": "sec-pk", "q": "A diabetic patient with delayed gastric emptying is started on a prokinetic. Which drug is first-line?", "c": ["Metoclopramide", "Loperamide", "Bisacodyl", "Octreotide", "Ondansetron"], "a": 0, "e": "It is a D2 antagonist and 5-HT4 agonist that speeds gastric emptying but not small bowel or colon motility."}, {"s": "sec-pk", "q": "Erythromycin improves gastric emptying through which receptor?", "c": ["5-HT4 antagonism", "Motilin receptor agonism", "D2 antagonism", "Muscarinic blockade", "NK1 agonism"], "a": 1, "e": "Tolerance develops rapidly from motilin receptor downregulation."}, {"s": "sec-pk", "q": "Why are cisapride and tegaserod restricted?", "c": ["Hepatotoxicity", "Tardive dyskinesia", "Serious cardiac arrhythmias and ischemic events", "Severe diarrhea only", "Nephrotoxicity"], "a": 2, "e": "5-HT4 agonists were limited by cardiac adverse events."}, {"s": "sec-dx", "q": "A tourist with watery diarrhea, no blood and no fever wants a rapid OTC treatment that does not cross the blood-brain barrier. Which drug?", "c": ["Diphenoxylate with atropine", "Paregoric", "Octreotide", "Loperamide", "Methylnaltrexone"], "a": 3, "e": "Loperamide acts on peripheral mu receptors with no analgesia or addiction potential."}, {"s": "sec-dx", "q": "Why is atropine combined with diphenoxylate?", "c": ["To increase opioid potency", "To prevent nausea", "To reduce hepatic metabolism", "To block mu receptors", "To discourage overdose and abuse"], "a": 4, "e": "The small atropine dose also adds an anticholinergic antidiarrheal effect."}, {"s": "sec-dx", "q": "In which patient are opioid antidiarrheals contraindicated?", "c": ["A patient with bloody diarrhea, high fever and active ulcerative colitis", "A traveler with mild watery diarrhea", "Chronic diarrhea in IBS", "A patient with afebrile diarrhea", "A patient with short bowel without infection"], "a": 0, "e": "They risk toxic megacolon and delay clearance of invasive organisms."}, {"s": "sec-dx", "q": "Which long-term adverse effect of octreotide is most characteristic?", "c": ["Hepatic necrosis", "Gallbladder sludge or gallstones", "Pancreatitis from hypersecretion", "Hypercalcemia", "Hypertension"], "a": 1, "e": "Octreotide inhibits gallbladder contraction and alters fat absorption (steatorrhea)."}, {"s": "sec-lax", "q": "A hospitalized patient recovering from myocardial infarction should avoid straining. Which drug is best?", "c": ["Bisacodyl", "Senna", "Docusate", "Magnesium citrate", "Methylnaltrexone"], "a": 2, "e": "Docusate is a stool softener used to prevent rather than treat constipation."}, {"s": "sec-lax", "q": "A patient with cirrhosis and hepatic encephalopathy is prescribed lactulose. What is its mechanism?", "c": ["Direct ammonia metabolism in the liver", "Inhibition of urease only", "Stimulation of enteric nerves", "Colonic bacteria convert it to acids that trap ammonia and increase transit", "Binding of bile acids"], "a": 3, "e": "The goal is 2-3 soft stools per day with a stool pH of about 5-5.5."}, {"s": "sec-lax", "q": "Which laxative is used with electrolytes for colonoscopy prep because it causes no net fluid shifts?", "c": ["Sodium phosphate", "Magnesium citrate", "Mineral oil", "Senna alone", "Polyethylene glycol"], "a": 4, "e": "PEG-electrolyte solutions are isotonic; sodium phosphate risks hyperphosphatemia and renal failure."}, {"s": "sec-lax", "q": "A patient with advanced cancer on opioids has constipation unresponsive to other agents. Which drug is appropriate?", "c": ["Methylnaltrexone", "Loperamide", "Docusate", "Mineral oil", "Psyllium"], "a": 0, "e": "It blocks peripheral mu receptors without affecting analgesia; contraindicated in GI obstruction."}, {"s": "sec-lax", "q": "A patient with renal insufficiency should avoid prolonged use of which laxative?", "c": ["Psyllium", "Magnesium hydroxide", "Docusate", "PEG 3350", "Bisacodyl"], "a": 1, "e": "Risk of hypermagnesemia."}, {"s": "sec-lax", "q": "Which laxative produces a bowel movement within 30-60 minutes when given rectally?", "c": ["Senna orally", "Psyllium", "Bisacodyl", "Lactulose", "Docusate"], "a": 2, "e": "Orally 6-10 hours; rectal 30-60 minutes."}, {"s": "sec-lax", "q": "Which drug is a guanylate cyclase-C agonist that should not be given to patients younger than 18?", "c": ["Lubiprostone", "Methylnaltrexone", "Alvimopan", "Linaclotide", "Senna"], "a": 3, "e": "It raises cGMP and increases chloride/bicarbonate secretion; death from dehydration occurred in young mice."}];
+const CARDS=[{"l": "N/V", "f": "Vomiting center location and cranial nerves?", "b": "Lateral medullary reticular formation; CN VIII and X; receptors M1, H1, NK1, 5-HT3."}, {"l": "N/V", "f": "CTZ receptors?", "b": "<b>D2</b>, opioid, possibly 5-HT3 and NK1; outside the blood-brain barrier."}, {"l": "N/V", "f": "Vestibular pathway receptors?", "b": "<b>M1 and H1</b> via CN VIII (motion sickness)."}, {"l": "N/V", "f": "GI afferent receptors?", "b": "<b>5-HT3</b> (vagal/spinal), chemo, radiation, distension."}, {"l": "Antiemetics", "f": "Ondansetron MOA and use?", "b": "5-HT3 antagonist; acute CINV, PONV; <b>not motion sickness</b>."}, {"l": "Antiemetics", "f": "5-HT3 antagonist ADRs?", "b": "Headache, dizziness, <b>constipation</b>, <b>QT prolongation</b>, serotonin syndrome."}, {"l": "Antiemetics", "f": "Palonosetron?", "b": "Second-generation; t&frac12; 40 h; higher affinity."}, {"l": "Antiemetics", "f": "Aprepitant?", "b": "<b>NK1</b> (substance P) antagonist; acute + delayed CINV; fosaprepitant IV prodrug."}, {"l": "Antiemetics", "f": "Aprepitant interactions?", "b": "CYP3A4; <b>lowers INR with warfarin</b>; raises dexamethasone and some chemo drugs."}, {"l": "Antiemetics", "f": "Metoclopramide ADRs?", "b": "Extrapyramidal symptoms, <b>tardive dyskinesia</b>, restlessness, hyperprolactinemia."}, {"l": "Antiemetics", "f": "Phenothiazines?", "b": "Prochlorperazine; D2 + muscarinic + H1; sedation, hypotension, EPS."}, {"l": "Antiemetics", "f": "Droperidol?", "b": "Butyrophenone; QT prolongation; reserved PONV."}, {"l": "Antiemetics", "f": "Antihistamines use?", "b": "Motion sickness, PONV, vertigo; sedation, dry mouth, urinary retention."}, {"l": "Antiemetics", "f": "Scopolamine?", "b": "Muscarinic antagonist; patch 1.5 mg q3 days; motion sickness."}, {"l": "Antiemetics", "f": "Dronabinol?", "b": "CB1 agonist (THC); CINV rescue, appetite; euphoria, hallucinations."}, {"l": "Antiemetics", "f": "Corticosteroid and benzodiazepine roles?", "b": "Dexamethasone boosts 5-HT3 antagonists; lorazepam/alprazolam for anticipatory emesis."}, {"l": "Antiemetics", "f": "Olanzapine in CINV?", "b": "5-HT2 and D2 antagonist added to high-risk regimens."}, {"l": "Clinical", "f": "Acute vs delayed CINV?", "b": "Acute &lt;24 h (serotonin + substance P); delayed &gt;24 h, peak 48-72 h (substance P)."}, {"l": "Clinical", "f": "Emetic risk categories?", "b": "Minimal &lt;10%, low 10-30%, moderate 30-90%, high &gt;90%."}, {"l": "Clinical", "f": "High-risk CINV regimen?", "b": "5-HT3 antagonist + NK1 antagonist + dexamethasone + olanzapine."}, {"l": "Clinical", "f": "Breakthrough CINV?", "b": "Rescue with a drug from a different class."}, {"l": "Clinical", "f": "PONV prophylaxis?", "b": "Moderate-high risk: 5-HT3 antagonist + dexamethasone; rescue from another class."}, {"l": "Clinical", "f": "Pregnancy N/V first line?", "b": "Pyridoxine (B6) &plusmn; doxylamine; thiamine for dehydration."}, {"l": "Prokinetic", "f": "Metoclopramide prokinetic effects?", "b": "D2 antagonist, 5-HT4 agonist; first-line <b>diabetic gastroparesis</b>; no small bowel/colon effect."}, {"l": "Prokinetic", "f": "Erythromycin as prokinetic?", "b": "Motilin agonist; short-term; tachyphylaxis."}, {"l": "Diarrhea", "f": "Loperamide vs diphenoxylate?", "b": "Loperamide: OTC, no CNS entry. Diphenoxylate: Rx, CNS effects at high dose, <b>with atropine</b>."}, {"l": "Diarrhea", "f": "Opioid antidiarrheal MOA?", "b": "Peripheral mu receptors; inhibit presynaptic cholinergic nerves; increase transit time and water absorption."}, {"l": "Diarrhea", "f": "Antidiarrheal contraindications?", "b": "IBD/UC (toxic megacolon), C. difficile, dysentery, bloody diarrhea, fever."}, {"l": "Diarrhea", "f": "Octreotide?", "b": "Somatostatin analog; carcinoid, VIPoma, dumping, short bowel; gallstones, steatorrhea."}, {"l": "Diarrhea", "f": "Oral rehydration therapy?", "b": "Nutrient-linked Na+/water co-transport."}, {"l": "Laxatives", "f": "Bulk-forming laxatives?", "b": "Psyllium, methylcellulose, polycarbophil; take with fluid; safe long term."}, {"l": "Laxatives", "f": "Docusate?", "b": "Surfactant; <b>prevents</b> constipation, avoids straining."}, {"l": "Laxatives", "f": "Lactulose?", "b": "Osmotic; bacterial acids; hepatic encephalopathy traps ammonia; gas and cramps."}, {"l": "Laxatives", "f": "Magnesium/phosphate laxatives?", "b": "Mg: hypermagnesemia in renal disease. Phosphate: hyperphosphatemia, renal failure."}, {"l": "Laxatives", "f": "PEG-electrolyte?", "b": "Isotonic; colonoscopy prep 2-4 L; no flatus."}, {"l": "Laxatives", "f": "Senna and bisacodyl?", "b": "Stimulants; senna 6-12 h; bisacodyl PO 6-10 h, PR 30-60 min."}, {"l": "Laxatives", "f": "Methylnaltrexone and alvimopan?", "b": "Peripheral mu antagonists; opioid constipation / postoperative ileus; no CNS entry."}, {"l": "Laxatives", "f": "Lubiprostone and linaclotide?", "b": "ClC-2 activator (nausea 30%); GC-C agonist (not &lt;18 years)."}];
+
+(function(){
+ const hosts={};
+ QS.forEach((o)=>{
+  const sec=document.getElementById(o.s); if(!sec)return;
+  let host=hosts[o.s];
+  if(!host){host=document.createElement('details');host.className='pq';host.dataset.done=0;host.dataset.ok=0;host.dataset.n=0;
+   host.innerHTML='<summary>Check yourself (<span class="cnt"></span> questions) &mdash; click to open</summary><p class="score">Click an answer to see the explanation.</p>';sec.appendChild(host);hosts[o.s]=host;}
+  host.dataset.n=+host.dataset.n+1;host.querySelector('.cnt').textContent=host.dataset.n;const num=host.dataset.n;
+  const d=document.createElement('div');d.className='quiz-q';
+  d.innerHTML='<div class="quiz-mini-header">Practice '+num+'</div><p>'+o.q+'</p>';
+  const ex=document.createElement('div');ex.className='quiz-explain';ex.innerHTML=o.e;
+  o.c.forEach((t,j)=>{const b=document.createElement('button');b.className='quiz-choice';b.innerHTML=t;
+   b.onclick=()=>{[...d.querySelectorAll('.quiz-choice')].forEach((x,k)=>{x.disabled=true;if(k===o.a)x.classList.add('correct');});
+    if(j!==o.a)b.classList.add('incorrect');host.dataset.done=+host.dataset.done+1;if(j===o.a)host.dataset.ok=+host.dataset.ok+1;ex.style.display='block';
+    host.querySelector('.score').textContent='Score: '+host.dataset.ok+' / '+host.dataset.done+' of '+host.dataset.n;};
+   d.appendChild(b);});
+  d.appendChild(ex);host.appendChild(d);});
+})();
+const tg=document.getElementById('sidenavToggle'),pn=document.getElementById('sidenavPanel');
+tg.onclick=()=>pn.classList.toggle('open');
+pn.querySelectorAll('a').forEach(a=>a.onclick=()=>pn.classList.remove('open'));
+const secs=[...document.querySelectorAll('section.card')],links=[...pn.querySelectorAll('a')];
+function spy(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((l,i)=>l.classList.toggle('active',i===cur));}
+addEventListener('scroll',spy);spy();
+document.querySelectorAll('.figure img').forEach(im=>{im.title='Click to open full size';im.onclick=()=>{try{const [h,b]=im.src.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);window.open(URL.createObjectURL(new Blob([u],{type:m})),'_blank');}catch(e){}};});
+
+(function(){
+const ov=document.getElementById('fcOv'),card=document.getElementById('fcCard'),chips=document.getElementById('fcChips');
+const LECS=['All'].concat(Array.from(new Set(CARDS.map(c=>c.l))));
+document.getElementById('fcN').textContent=CARDS.length;
+let lec='All',deck=[],i=0,back=false,got={},miss={},onlyMiss=false;
+CARDS.forEach((c,k)=>c.id=k);
+function build(){deck=CARDS.filter(c=>(lec==='All'||c.l===lec)&&(!onlyMiss||miss[c.id]));i=0;back=false;draw();}
+function draw(){
+ chips.innerHTML=LECS.map(l=>'<button class="fc-chip'+(l===lec?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('');
+ chips.querySelectorAll('.fc-chip').forEach(b=>b.onclick=()=>{lec=b.dataset.l;onlyMiss=false;build();});
+ if(!deck.length){card.className='fc-card';card.innerHTML='<div class="fc-lab">Nothing here</div>No cards in this view.';document.getElementById('fcProg').textContent='';return;}
+ const c=deck[i];card.className='fc-card'+(back?' back':'');
+ card.innerHTML='<div class="fc-lab">'+c.l+' &middot; '+(back?'answer':'prompt')+'</div><div class="fc-body">'+(back?c.b:c.f)+'</div>';
+ const g=Object.keys(got).length,m=Object.keys(miss).length;
+ document.getElementById('fcProg').textContent=(i+1)+' / '+deck.length+'  ·  got '+g+' · missed '+m;
+}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw();}
+function mark(ok){if(!deck.length)return;const c=deck[i];if(ok){got[c.id]=1;delete miss[c.id];}else{miss[c.id]=1;delete got[c.id];}go(1);}
+document.getElementById('fcOpen').onclick=()=>{ov.classList.add('on');build();};
+document.getElementById('fcX').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+card.onclick=()=>{back=!back;draw();};
+document.getElementById('fcFlip').onclick=()=>{back=!back;draw();};
+document.getElementById('fcPrev').onclick=()=>go(-1);
+document.getElementById('fcNext').onclick=()=>go(1);
+document.getElementById('fcGot').onclick=()=>mark(true);
+document.getElementById('fcMiss').onclick=()=>mark(false);
+document.getElementById('fcShuf').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;back=false;draw();};
+document.getElementById('fcRev').onclick=()=>{onlyMiss=true;build();};
+document.getElementById('fcRst').onclick=()=>{got={};miss={};onlyMiss=false;lec='All';build();};
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key==='Escape')ov.classList.remove('on');
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();back=!back;draw();}
+ else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+})();
+</script></body></html>
