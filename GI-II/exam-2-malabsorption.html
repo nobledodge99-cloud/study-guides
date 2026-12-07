@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malabsorption Syndromes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#faf6ee;--cream-card:#fffdf8;--forest-dark:#1f3d2c;--forest:#2f5540;--sage:#7c9885;--sage-light:#e8efe6;--border:#d9d0bd;--accent:#b5602f;--text-main:#2b2620;--text-soft:#6b6357;--correct:#2f7a4a;--incorrect:#b23a2e;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Lora',serif;background:var(--cream);color:var(--text-main);line-height:1.55;}
+  .back-btn{position:fixed;top:18px;left:18px;z-index:70;background:var(--cream-card);border:1px solid var(--border);color:var(--forest-dark);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-decoration:none;padding:8px 14px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .back-btn:hover{background:var(--sage-light);}
+  .header{background:var(--forest-dark);color:var(--cream);padding:56px 24px 30px;text-align:center;}
+  .header h1{font-size:1.8rem;margin:0 0 8px;font-weight:700;}
+  .header p{margin:0;color:var(--sage-light);font-family:'IBM Plex Mono',monospace;font-size:.82rem;}
+  .top-contents{max-width:820px;margin:26px auto 0;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:18px 26px;}
+  .top-contents b{font-family:'IBM Plex Mono',monospace;font-size:.8rem;text-transform:uppercase;color:var(--forest);}
+  .top-contents ul{columns:2;margin:10px 0 0;padding-left:20px;}
+  .top-contents li{margin-bottom:6px;font-size:.92rem;}
+  .top-contents a{color:var(--text-main);text-decoration:none;}
+  .top-contents a:hover{color:var(--accent);text-decoration:underline;}
+  .sidenav-toggle{position:fixed;right:0;top:140px;z-index:70;background:var(--forest);color:var(--cream);border:none;font-family:'IBM Plex Mono',monospace;font-size:.75rem;padding:10px;writing-mode:vertical-rl;cursor:pointer;border-radius:8px 0 0 8px;}
+  .sidenav-panel{position:fixed;right:-250px;top:0;height:100vh;width:230px;background:var(--cream-card);border-left:1px solid var(--border);box-shadow:-2px 0 8px rgba(0,0,0,.08);z-index:69;padding:80px 18px 18px;transition:right .25s ease;display:flex;flex-direction:column;gap:6px;overflow-y:auto;}
+  .sidenav-panel.open{right:0;}
+  .sidenav-panel a{color:var(--forest-dark);text-decoration:none;font-size:.85rem;padding:6px 8px;border-radius:6px;}
+  .sidenav-panel a:hover,.sidenav-panel a.active{background:var(--sage-light);font-weight:600;}
+  .container{max-width:900px;margin:0 auto;padding:20px 20px 80px;}
+  section.card{background:var(--cream-card);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  section.card h2{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;color:var(--forest-dark);border-bottom:2px solid var(--sage);padding-bottom:8px;margin-top:0;}
+  section.card h3{font-family:'IBM Plex Mono',monospace;font-size:.86rem;text-transform:uppercase;color:var(--accent);margin:22px 0 8px;letter-spacing:.02em;}
+  section.card p,section.card li{font-size:.94rem;}
+  section.card ul{padding-left:22px;margin:6px 0;}
+  .hi{background:#fdf0d5;padding:1px 4px;border-radius:3px;}
+  .callout{background:var(--sage-light);border:1px solid var(--sage);border-radius:10px;padding:12px 18px;margin:14px 0;font-size:.9rem;}
+  .callout.warn{background:#fbeee4;border-color:#d9a781;}
+  .callout b.lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--forest);margin-bottom:4px;}
+  .callout.warn b.lbl{color:var(--accent);}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;background:#f1e3c4;color:#8a5a14;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:4px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.85rem;background:var(--cream-card);}
+  table th{background:var(--forest);color:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:.66rem;text-transform:uppercase;padding:8px 10px;text-align:left;border:1px solid var(--forest-dark);}
+  table td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;}
+  table tr:nth-child(even) td{background:#f5f0e5;}
+  .tw{overflow-x:auto;}
+  .figure{text-align:center;margin:14px 0;}
+  .figure img{cursor:zoom-in;max-width:100%;height:auto;max-height:430px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px;}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text-soft);margin-top:6px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:.85rem;background:#f5f0e5;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;}
+  .quiz-mini-header{font-family:'IBM Plex Mono',monospace;font-size:.72rem;text-transform:uppercase;color:var(--forest);margin:0 0 6px;}
+  .quiz-q{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fffefb;}
+  .quiz-q p{margin:0 0 8px;font-weight:600;}
+  .quiz-choice{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;color:var(--text-main);}
+  .quiz-choice:hover{background:var(--sage-light);}
+  .quiz-choice.correct{background:#dff0e4;border-color:var(--correct);}
+  .quiz-choice.incorrect{background:#f8e1de;border-color:var(--incorrect);}
+  .quiz-choice:disabled{cursor:default;}
+  .quiz-explain{display:none;margin-top:8px;font-size:.88rem;background:var(--sage-light);border-left:3px solid var(--forest);padding:8px 12px;border-radius:4px;}
+  details.ans{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:#fffefb;}
+  details.ans summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--forest);}
+  .practice{border-top:2px dashed var(--sage);margin-top:24px;padding-top:4px}
+  .score{font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--forest-dark);}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}.top-contents ul{columns:1;}section.card{padding:20px 16px;}.header{padding-top:64px;}.header h1{font-size:1.45rem;}}
+</style>
+<!--FC1--><style>
+.fc-foot{margin:36px 0 10px;text-align:center}
+.fc-badge{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 8px rgba(31,61,44,.3)}
+.fc-badge:hover{background:var(--forest-dark)}
+.fc-badge span{background:var(--cream);color:var(--forest-dark);border-radius:999px;padding:1px 9px;font-weight:600}
+.fc-ov{position:fixed;inset:0;background:rgba(31,61,44,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:14px}
+.fc-ov.on{display:flex}
+.fc-box{background:var(--cream);border:1px solid var(--border);border-radius:14px;width:min(680px,100%);max-height:96vh;overflow:auto;padding:16px 18px;font-family:'Lora',serif;color:var(--text-main)}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.fc-top b{font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;color:var(--forest)}
+.fc-x{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:1rem;color:var(--text-soft)}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fc-chip{border:1px solid var(--border);background:var(--cream-card);border-radius:999px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;cursor:pointer;color:var(--text-main)}
+.fc-chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fc-card{min-height:230px;border:1px solid var(--border);border-radius:12px;background:var(--cream-card);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;font-size:1.05rem;line-height:1.5;text-align:center;user-select:none}
+.fc-card.back{background:var(--sage-light);border-color:var(--sage);font-size:.98rem;text-align:left}
+.fc-lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--text-soft);margin-bottom:10px;text-align:center}
+.fc-card.back .fc-lab{text-align:left}
+.fc-card b{color:var(--forest-dark)}
+.fc-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.fc-row button{font-family:'IBM Plex Mono',monospace;font-size:.76rem;border:1px solid var(--border);background:var(--cream-card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--text-main)}
+.fc-row .fc-ok{background:var(--correct);color:#fff;border-color:var(--correct)}
+.fc-row .fc-no{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.fc-row .sp{flex:1}
+.fc-prog{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--text-soft)}
+</style><!--/FC1-->
+<style>.rd{color:#b3261e}details.pq{margin-top:22px;border:1px dashed var(--sage);border-radius:10px;padding:6px 14px;background:#fffefb}details.pq>summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--forest);padding:6px 0}.score{margin:6px 0}</style>
+</head><body>
+<a href="../index.html" class="back-btn">&larr; Back to Study Guides</a>
+<div class="header"><h1>Malabsorption Syndromes</h1><p>Built from Dr. Reisburg's clinical video lecture (slides + narration) &middot; GI II &middot; Exam 2</p></div>
+<div class="top-contents"><b>Contents</b><ul><li><a href="#sec-def">1. What Malabsorption Is and How It Presents</a></li><li><a href="#sec-site">2. Where Nutrients Are Digested and Absorbed</a></li><li><a href="#sec-cause">3. Causes of Malabsorption by Mechanism</a></li><li><a href="#sec-test">4. First-Line Testing: Blood Work and Stool Tests</a></li><li><a href="#sec-spec">5. Special Tests and the Work-Up Algorithm</a></li><li><a href="#sec-diar">6. Diarrhea: Definitions, Mechanisms, and the Stool Osmotic Gap</a></li><li><a href="#sec-inf">7. Inflammatory Diarrhea and Case 1 (Ulcerative Colitis)</a></li><li><a href="#sec-fat">8. Steatorrhea and Cases 2 and 3 (Pancreatic/Liver Disease; Short Bowel with Bacterial Overgrowth)</a></li><li><a href="#sec-muc">9. Mucosal Disease and Case 4 (Lactase Deficiency, Celiac Disease, Irritable Bowel Syndrome)</a></li><li><a href="#sec-dump">10. Case 5: Carcinoid Syndrome and Dumping Syndrome</a></li><li><a href="#sec-sum">11. High-Yield Summary Tables</a></li></ul></div>
+<button class="sidenav-toggle" id="sidenavToggle">&#9776; Sections</button>
+<div class="sidenav-panel" id="sidenavPanel"><a href="#sec-def">Definition & Presentation</a><a href="#sec-site">Where Nutrients Are Absorbed</a><a href="#sec-cause">Causes of Malabsorption</a><a href="#sec-test">Blood and Stool Testing</a><a href="#sec-spec">Special Tests & Algorithm</a><a href="#sec-diar">Diarrhea & Osmotic Gap</a><a href="#sec-inf">Inflammatory Diarrhea & Case 1</a><a href="#sec-fat">Steatorrhea & Cases 2-3</a><a href="#sec-muc">Mucosal Disease & Case 4</a><a href="#sec-dump">Carcinoid & Dumping</a><a href="#sec-sum">High-Yield Summary</a></div>
+<div class="container">
+<div class="callout" style="margin-top:0"><b class="lbl">How this guide is built</b>Built from the lecture slides and Dr. Reisburg's narration, in his wording. The five clinical cases are folded into the sections they teach. Practice questions sit in a collapsed tab at the end of each section; the final section is a high-yield summary table.</div>
+<section class="card" id="sec-def"><h2>1. What Malabsorption Is and How It Presents</h2>
+<p>Malabsorption is <b>difficulty in the digestion and/or absorption of nutrients from food</b>. It is <b>not a single disease</b> but the consequence of many disease processes. Think of it as a set of underlying causes that prevent proper digestion or absorption.</p>
+<div class="tw"><table><thead><tr><th>Pattern</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Global</b></td><td>Widespread mucosal involvement or a reduced absorptive surface; absorption is impaired throughout the gut</td><td>Celiac disease (sprue): almost all nutrients</td></tr>
+<tr><td><b>Selective</b></td><td>Only one nutrient or a limited array of nutrients (a missing enzyme or transporter)</td><td>Lactase deficiency</td></tr>
+<tr><td><b>Acquired defect</b></td><td>Something done to the patient (resection) or inflammation causing epithelial disorders</td><td>Ileal resection, short bowel syndrome</td></tr>
+</tbody></table></div>
+<h3>Clinical manifestations</h3>
+<ul>
+<li>Classic presentation = <b>chronic diarrhea</b> with <b>greasy, foul-smelling, voluminous, floating stools</b> (<b>steatorrhea</b>) and <b>unintentional weight loss despite adequate caloric intake</b>.</li>
+<li>The gastrointestinal symptoms are relatively <b>mild</b>. <b>Abdominal pain is usually not prominent</b>, except in inflammatory bowel disease (IBD) and some infectious causes.</li>
+<li>Flatulence is common. Other body systems are affected because vitamins and nutrients are not absorbed (for example, folate or vitamin B<sub>12</sub> deficiency causes <b>macrocytic anemia</b>).</li>
+</ul>
+<div class="callout"><b class="lbl">Board favorites named at the start</b>Whipple disease, Crohn disease, drugs that cause malabsorption and diarrhea, the "zebra" lymphatic obstruction conditions, and the very common pancreatic insufficiency and bile salt deficiency.</div>
+</section>
+<section class="card" id="sec-site"><h2>2. Where Nutrients Are Digested and Absorbed</h2>
+<p>This is the one slide to hang your hat on: it links biochemistry, anatomy, and what matters to patients. Digestion starts in the mouth (salivary amylase and lingual lipase). The stomach is acidic with protease and lipase, absorbs <b>alcohol and some drugs</b>, but there is little nutritional absorption. <b>The real action is the small intestine.</b></p>
+<div class="tw"><table><thead><tr><th>Segment</th><th>Mnemonic</th><th>What is absorbed</th></tr></thead><tbody>
+<tr><td><b>Proximal</b> small bowel</td><td><b>P</b> = Protein</td><td>Amino acids and peptides. <b>Monosaccharides are the one exception to the "distal = sugars" rule: they are absorbed proximally.</b></td></tr>
+<tr><td><b>Mid</b> small bowel</td><td>Mid-belly = <b>Fat</b></td><td>Fatty acids (fat absorption zone)</td></tr>
+<tr><td><b>Distal</b> small bowel</td><td><b>D</b>istal = <b>D</b>iabetes = Sugars</td><td>Sugars: mono-, di-, and oligosaccharides are broken down here (except the monosaccharide exception above)</td></tr>
+<tr><td><b>Large intestine</b></td><td><b>Water</b></td><td>Water, ions, minerals, vitamins</td></tr>
+</tbody></table></div>
+<h3>Three phases where malabsorption occurs</h3>
+<div class="tw"><table><thead><tr><th>Phase</th><th>The question</th><th>Typical problems</th></tr></thead><tbody>
+<tr><td><b>Luminal</b></td><td>Is it happening in the open cavity where food transits?</td><td>Enzyme and bile problems (pancreatic insufficiency, bile salt deficiency, bacterial overgrowth)</td></tr>
+<tr><td><b>Mucosal</b></td><td>Is it at the epithelium (brush border)?</td><td>Enzyme defects and epithelial transport disorders</td></tr>
+<tr><td><b>Post-absorptive</b></td><td>Do nutrients cross the brush border but fail to reach the circulation?</td><td>Intracellular or lymphatic problems; <b>rare</b></td></tr>
+</tbody></table></div>
+<div class="callout"><b class="lbl">Focus</b>Think most about the <b>luminal</b> and <b>mucosal</b> phases. Post-absorptive causes are rare.</div>
+<h3>What each digestive enzyme does</h3>
+<p><b>Amylase</b> breaks down saccharides, <b>proteases</b> break proteins into amino acids and peptides, <b>lipase</b> breaks down fats. Mucosal uptake of fatty acids affects cholesterol, triglycerides, and the <b>fat-soluble vitamins (A, D, E, K)</b>. Fats are packaged into <b>chylomicrons</b> and leave the gut through the <b>lymphatics</b>; sugars and amino acids enter the capillaries.</p>
+</section>
+<section class="card" id="sec-cause"><h2>3. Causes of Malabsorption by Mechanism</h2>
+<h3>Overview</h3>
+<div class="tw"><table><thead><tr><th>Category</th><th>Causes</th></tr></thead><tbody>
+<tr><td><b>Intraluminal phase defect</b></td><td>Pancreatic insufficiency, bile salt deficiency, bacterial overgrowth</td></tr>
+<tr><td><b>Mucosal defect</b></td><td>Disaccharidase deficiency; <b>sprue</b> (celiac disease, tropical sprue); <b>Whipple disease</b>; Crohn disease (UC is less severe if it occurs); abetalipoproteinemia; infection (giardiasis)</td></tr>
+<tr><td><b>Lymphatic obstruction</b></td><td>Intestinal lymphangiectasia, lymphoma</td></tr>
+<tr><td><b>Multiple mechanisms</b></td><td>Gastrectomy, Crohn disease, ileal resection</td></tr>
+<tr><td><b>Drugs</b></td><td>Macrolides, <b>laxatives</b> (magnesium, aluminum), <b>cholestyramine</b></td></tr>
+</tbody></table></div>
+<p><b>Sprue</b> = a disease of the small intestine causing malabsorption of food. Mucosal transport is decreased in celiac disease, tropical sprue, common variable immunodeficiency (CVID) with hypogammaglobulinemia, Whipple disease, intestinal lymphoma, eosinophilic gastroenteritis, and small intestinal bacterial overgrowth (SIBO).</p>
+<h3>Steatorrhea: five ways to fail</h3>
+<div class="tw"><table><thead><tr><th>Step that fails</th><th>Causes</th></tr></thead><tbody>
+<tr><td><b>Impaired lipolysis</b></td><td>Pancreatic lipase deficiency: congenital absence; destruction (<b>alcohol-related pancreatitis</b>, <b>cystic fibrosis</b>, <b>pancreatic cancer</b>); <b>Zollinger-Ellison syndrome</b> (excess gastric acid denatures lipase)</td></tr>
+<tr><td><b>Impaired mixing</b></td><td><b>Gastrectomy with gastrojejunostomy (Billroth II)</b>; gastrointestinal bypass surgeries for obesity</td></tr>
+<tr><td><b>Impaired micelle formation</b></td><td>Low bile salt <b>synthesis</b> (severe liver disease), low <b>delivery</b> (cholestasis), or <b>removal of luminal bile salts</b> (bacterial overgrowth, terminal ileal disease or resection, <b>cholestyramine</b>, acid hypersecretion)</td></tr>
+<tr><td><b>Impaired mucosal absorption</b></td><td>Lactase deficiency, congenital enteropeptidase (enterokinase) deficiency, abetalipoproteinemia, celiac disease, tropical sprue, Whipple disease, graft-versus-host disease, short bowel syndrome</td></tr>
+<tr><td><b>Impaired nutrient delivery (lymphatic drainage)</b></td><td>Primary congenital lymphangiectasia (malunion of the intestinal lymphatics); secondary: lymphoma, tuberculosis, Kaposi sarcoma, retroperitoneal fibrosis, <b>severe heart failure</b></td></tr>
+</tbody></table></div>
+<div class="callout"><b class="lbl">Pancreatic insufficiency and bile acid deficiency</b>Pancreatic insufficiency: stool exam shows <b>undigested muscle fibers, neutral fat, split fat</b> and <b>low fecal elastase</b>. <b>Rule out pancreatic cancer in patients over 55.</b> Bile acid deficiency: <b>ileal resection &gt;100 cm</b> or disease that decreases bile acid uptake; severe liver disease (decreased production); Zollinger-Ellison (excess acid precipitates bile acids); SIBO (bacteria break down bile acids). Bile deficiency is usually <b>iatrogenic</b> (surgery) or from alcohol-related liver disease.</div>
+</section>
+<section class="card" id="sec-test"><h2>4. First-Line Testing: Blood Work and Stool Tests</h2>
+<p>Before an expensive work-up, take a good history <b>including medications and recent antibiotics</b> ("Did we cause this problem?"). Then start with blood work: it tells you <b>what is and is not being absorbed</b>.</p>
+<div class="tw"><table><thead><tr><th>Test</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td><b>CBC</b></td><td>Anemia clues: B<sub>12</sub> or folate deficiency → <b>macrocytic anemia</b>; iron loss → microcytic</td></tr>
+<tr><td><b>BMP / CMP</b></td><td>Potassium, bicarbonate, acid-base status; liver enzymes</td></tr>
+<tr><td><b>Anti-tissue transglutaminase IgA</b> and <b>total IgA</b></td><td>Celiac disease; IgA deficiency causes proximal jejunal villous atrophy</td></tr>
+<tr><td><b>C-reactive protein (CRP)</b></td><td>Inflammation (exquisitely sensitive); included in every initial work-up</td></tr>
+</tbody></table></div>
+<div class="callout"><b class="lbl">The "Big 6" suggesting malabsorption</b><b>Albumin, calcium, cholesterol, carotene, and serum iron are all LOW, and the prothrombin time (PT) is PROLONGED.</b> Each reflects a direct deficiency (carotene is not usually tested).</div>
+<h3>Stool tests</h3>
+<div class="tw"><table><thead><tr><th>Test</th><th>Key points</th></tr></thead><tbody>
+<tr><td><b>Sudan III stain</b></td><td>Bright <b>red</b> globules = fecal fat. Start with a single specimen. Needs adequate fat intake (about 100 g/day). <b>Sensitivity and specificity about 90%</b> when fat is &gt;10 g/24 h.</td></tr>
+<tr><td><b>72-hour fecal fat excretion</b></td><td><b>Gold standard</b> and quantitative. High-fat diet (100 g/day) for 2 days before and during; stool collected for <b>3 days</b>. <b>Over 14 g/24 h is diagnostic</b>. Unpleasant and expensive, so not the first step.</td></tr>
+<tr><td>Acid steatocrit</td><td>Spot stool sample for steatorrhea (not usually on boards)</td></tr>
+<tr><td>Near infrared reflectance analysis (NIRA)</td><td>As accurate as the 72-hour test, quicker; measures fecal fat, nitrogen, and carbohydrate in one sample</td></tr>
+<tr><td><b>Fecal elastase-1</b></td><td>Stool test of <b>pancreatic function</b>: low = pancreatic insufficiency</td></tr>
+<tr><td><b>Stool lactoferrin</b> and <b>calprotectin</b></td><td>Neutrophil-derived <b>inflammation</b> markers: IBD vs irritable bowel syndrome (IBS), malignancy, infection; frequent first-line test</td></tr>
+<tr><td><b>Stool osmotic gap</b></td><td>See the diarrhea section</td></tr>
+</tbody></table></div>
+<h3>Medications that cause diarrhea</h3>
+<p>Check the medication list first: <b>almost all antihypertensives</b> (ACE inhibitors, beta blockers, hydralazine), <b>cholesterol-lowering drugs</b> (cholestyramine, gemfibrozil, statins), <b>thyroid replacement</b> (levothyroxine), <b>NSAIDs</b> (ibuprofen, naproxen), <b>antibiotics</b> (gut microbiome changes), macrolides, and magnesium/aluminum laxatives.</p>
+</section>
+<section class="card" id="sec-spec"><h2>5. Special Tests and the Work-Up Algorithm</h2>
+<div class="tw"><table><thead><tr><th>Test</th><th>Use</th><th>Points</th></tr></thead><tbody>
+<tr><td><b>Hydrogen breath test</b></td><td>SIBO; carbohydrate absorption (lactose, fructose, sucrose)</td><td>Unabsorbed sugar is <b>fermented by bacteria</b>; hydrogen enters the blood and is breathed out. Not very accurate but not invasive. <b>Lactose test: 50 g lactose; rise &gt;20 parts per million within 90 minutes = positive.</b></td></tr>
+<tr><td><b>D-xylose absorption test</b></td><td>Is the <b>mucosa</b> the problem?</td><td>D-xylose is a <b>monosaccharide</b> absorbed in the <b>proximal small intestine</b>. If it appears in blood or urine, the mucosa is absorbing it.</td></tr>
+<tr><td><b>Secretin stimulation test</b></td><td>Pancreatic function</td><td><b>Gold standard</b> for pancreatic function; duodenal intubation with a double-lumen tube, measures bicarbonate and enzymes; labor-intensive, rarely done</td></tr>
+<tr><td><b>Enteroscopy with small bowel biopsy</b></td><td>Decreased intestinal absorption</td><td>Best test for mucosal disease (definitive)</td></tr>
+<tr><td><b>Schilling test</b></td><td>Vitamin B<sub>12</sub> malabsorption</td><td>Board favorite: associate <b>Schilling = B<sub>12</sub> deficiency</b></td></tr>
+<tr><td>SeHCAT test</td><td>Bile acid malabsorption</td><td>Not available in the United States</td></tr>
+<tr><td>Alpha-1 antitrypsin clearance; <sup>99m</sup>Tc-albumin scintigraphy</td><td>Protein-losing enteropathy</td><td>Localizes where the protein is lost</td></tr>
+<tr><td><b>Diagnosis by treatment</b></td><td>Empiric trial</td><td>Pancreatic enzymes improve pancreatic insufficiency; probiotics may help bacterial overgrowth; lactose-free diet for 2 weeks for lactase deficiency</td></tr>
+</tbody></table></div>
+<h3>The approach in one pass</h3>
+<ol>
+<li>Chronic diarrhea (&gt;4 weeks): <b>history including medications</b>, then blood work (CBC, CMP, tTG-IgA, total IgA, CRP) and <b>Sudan III</b>. If anemic, check ferritin, B<sub>12</sub>, folate.</li>
+<li>Ask <b>"Is there inflammation?"</b> (fecal leukocytes, hemoccult, calprotectin, CRP).</li>
+<li>Ask <b>"Is there fat?"</b> If yes, tease out bile acid vs lipase vs pancreatic insufficiency (fecal elastase). If no fat and still suspicious, 72-hour stool collection.</li>
+<li>If watery and not inflammatory, calculate the <b>stool osmotic gap</b> to decide osmotic vs secretory.</li>
+<li>Mucosal disease: <b>scope with small bowel biopsy</b>. Enzyme/chemical problems: specific tests (Schilling, D-xylose, breath tests).</li>
+</ol>
+<div class="callout"><b class="lbl">Summary of the approach</b>Suspect malabsorption in chronic diarrhea. <b>Is there inflammation? Is there fat? If watery, is it osmotic or secretory?</b></div>
+</section>
+<section class="card" id="sec-diar"><h2>6. Diarrhea: Definitions, Mechanisms, and the Stool Osmotic Gap</h2>
+<h3>Definitions</h3>
+<ul>
+<li><b>Subjective:</b> decrease in stool consistency (more fluid) and an increase in frequency to <b>3 or more per day</b>.</li>
+<li><b>Objective:</b> 24-hour stool weight <b>&gt;200 g</b> (misses about 20% of patients with diarrhea).</li>
+<li><b>Acute</b> = 1 to 2 days (maybe longer); <b>persistent</b> = 2 weeks to under 4 weeks; <b>chronic</b> = <b>more than 4 weeks</b> (needs a work-up).</li>
+</ul>
+<p><b>Tenesmus</b> = painful spasm of the anal sphincter with the urge to defecate but little stool produced; it fits watery, large-bowel diarrhea. The <b>large bowel mainly absorbs water</b>, so large-bowel diarrhea is frequent, small, and watery, while small-bowel diarrhea is larger volume.</p>
+<h3>Mechanisms and types</h3>
+<p>Mechanisms: <b>osmotic, secretory, inflammatory/exudative, altered motility</b> (peristalsis too fast for absorption to keep up). Group patients into three buckets:</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Subtypes / clues</th></tr></thead><tbody>
+<tr><td><b>Inflammatory</b></td><td>Pus and blood: <b>positive hemoccult, fecal leukocytes, calprotectin</b>; painful, may be febrile. <b>Infectious</b> (E. coli, Giardia, Cryptosporidium, Entamoeba, <i>Clostridioides difficile</i>) or <b>noninfectious</b> (IBD)</td></tr>
+<tr><td><b>Watery (non-inflammatory)</b></td><td><b>Osmotic</b> or <b>secretory</b> (decided by the stool osmotic gap)</td></tr>
+<tr><td><b>Malabsorptive (fatty)</b></td><td>Steatorrhea: fat in stool; lipase, bile acid, or mucosal problem</td></tr>
+</tbody></table></div>
+<h3>Stool osmotic gap (SOG)</h3>
+<div class="callout"><b class="lbl">Formula</b><b>SOG = 290 &minus; 2 &times; (stool Na<sup>+</sup> + stool K<sup>+</sup>)</b>. Stool is normally in equilibrium with serum (290 mOsm/kg). Normal gap is about 50 to 100.</div>
+<div class="tw"><table><thead><tr><th></th><th>Osmotic</th><th>Secretory</th></tr></thead><tbody>
+<tr><td><b>Osmotic gap</b></td><td><b>&gt;100 mOsm/kg</b></td><td><b>&lt;50 mOsm/kg</b></td></tr>
+<tr><td>Volume</td><td>&lt;1 L/day</td><td>&gt;1 L/day</td></tr>
+<tr><td>Pattern</td><td><b>Intermittent; relieved by fasting</b> (less osmotic load in the lumen)</td><td><b>Continuous; interrupts sleep</b>; not relieved by fasting</td></tr>
+<tr><td>Causes</td><td>Lactase or other disaccharidase deficiency, poorly absorbed salts, <b>laxative use</b></td><td>Bile acids, neuroendocrine tumors, motility (diabetes drugs, IBS), villous adenoma, colitis, infections</td></tr>
+</tbody></table></div>
+<h3>Bristol stool chart and Rome IV (IBS)</h3>
+<ul>
+<li><b>Bristol type 1 or 2</b> = hard, nugget stools (constipation); <b>type 5 or 6</b> = loose (diarrhea); <b>type 7</b> = watery (needs work-up). Bristol types subtype IBS (constipation, diarrhea, mixed).</li>
+<li><b>Rome IV</b>: abdominal pain <b>at least 1 day a week</b> related to defecation, with a change in stool frequency or form. Pain relieved by or worsened after defecation or meals.</li>
+</ul>
+</section>
+<section class="card" id="sec-inf"><h2>7. Inflammatory Diarrhea and Case 1 (Ulcerative Colitis)</h2>
+<div class="callout"><b class="lbl">Case 1</b>35-year-old man, 2 months of left lower quadrant pain, <b>tenesmus</b>, up to <b>20 small stools a day</b>, <b>no weight loss</b>, no travel. Hemoglobin 8.7, <b>MCV 71</b>, white blood cells 12.1, stool positive for <b>fecal leukocytes and hemoccult</b>. CT: rectal and sigmoid thickening. Stool studies negative. Colonoscopy: red, denuded, ulcerated mucosa. <b>Diagnosis: ulcerative colitis.</b></div>
+<ul>
+<li>Frequent small stools + tenesmus point to the <b>large bowel</b> (the colon absorbs water).</li>
+<li>Microcytic anemia + fecal leukocytes + hemoccult = <b>inflammation with blood loss</b>. No weight loss and short course = caught early.</li>
+<li>Negative stool cultures/parasites with a colitis on CT leads back to <b>IBD</b>.</li>
+</ul>
+<h3>Inflammatory causes</h3>
+<div class="tw"><table><thead><tr><th>Group</th><th>Examples</th></tr></thead><tbody>
+<tr><td><b>Infectious</b></td><td>E. coli, Giardia, Cryptosporidium, Entamoeba, Isospora, microsporidia, Strongyloides, <b><i>Clostridioides difficile</i></b> (hospitalized patients on antibiotics; very contagious; board favorite), Brainerd diarrhea (unknown agent)</td></tr>
+<tr><td><b>Noninfectious</b></td><td>Crohn disease, ulcerative colitis, eosinophilic gastroenteritis, collagenous/microscopic colitis, food allergy, radiation enteritis, protein-losing gastroenteropathy</td></tr>
+<tr><td><b>Board "zebras"</b></td><td>Chronic mesenteric vascular ischemia, gastrointestinal tuberculosis, gastrointestinal histoplasmosis, <b>Behçet syndrome</b>, <b>eosinophilic granulomatosis with polyangiitis (Churg-Strauss)</b>, neutropenic enterocolitis</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="sec-fat"><h2>8. Steatorrhea and Cases 2 and 3 (Pancreatic/Liver Disease; Short Bowel with Bacterial Overgrowth)</h2>
+<div class="callout"><b class="lbl">Case 2</b>59-year-old man, alcohol use disorder (sober 2 years), abdominal pain worse after meals, <b>loose, bulky, floating stools</b>, 45-lb weight loss. Jaundice, bruising, distended abdomen. Sudan III <b>positive</b>, no fecal leukocytes or occult blood, <b>low fecal elastase</b>. CT: small <b>cirrhotic liver</b>, ascites, <b>pancreatic calcifications</b>, thickened gallbladder with sludge.</div>
+<p><b>Diagnosis:</b> chronic pancreatitis + cirrhosis → malabsorptive diarrhea from <b>lipase deficiency</b> and <b>decreased bile salt synthesis</b>. Fat is absorbed in the <b>mid small bowel</b>.</p>
+<div class="tw"><table><thead><tr><th>Finding</th><th>Why</th></tr></thead><tbody>
+<tr><td>Macrocytic anemia (Hb 9.5, MCV 105)</td><td>Alcohol, folate/B<sub>12</sub> malabsorption, liver disease</td></tr>
+<tr><td>Thrombocytopenia (platelets 61)</td><td>Cirrhosis with portal hypertension and splenic sequestration; alcohol effect on marrow</td></tr>
+<tr><td>Hyponatremia (Na 126)</td><td>Cirrhosis with ascites</td></tr>
+<tr><td>Hypocalcemia (6.7)</td><td><b>Low albumin</b>; fat-soluble vitamin D malabsorption (part of the "Big 6"); the corrected calcium is less low</td></tr>
+<tr><td>Direct hyperbilirubinemia (10.1 total, 8.7 direct)</td><td>Cirrhosis/cholestasis</td></tr>
+<tr><td>Hyperglycemia (170)</td><td>Loss of pancreatic endocrine function</td></tr>
+<tr><td>Low albumin (1.8)</td><td>Decreased hepatic synthesis (Big 6)</td></tr>
+<tr><td>Normal ALT/AST</td><td>Burned-out cirrhosis; little ongoing hepatocyte injury</td></tr>
+<tr><td>Prolonged PT (17), normal PTT</td><td>Decreased clotting factors: vitamin K malabsorption and synthetic failure (Big 6)</td></tr>
+</tbody></table></div>
+<div class="callout"><b class="lbl">Case 3</b>42-year-old man with <b>Crohn disease and colon cancer</b>; prior partial small bowel resection and <b>right hemicolectomy</b>. Weakness, dizziness, <b>ataxia</b>, <b>memory problems</b>, chronic diarrhea. Hb 7.5, <b>MCV 110</b>, <b>K 3.1</b>, Cl 118, <b>bicarbonate 18</b>, alkaline phosphatase 150, albumin 3.1. Stool: fecal fat positive; no white cells or occult blood.</div>
+<ul>
+<li><b>Diagnosis:</b> short bowel syndrome with bacterial overgrowth → <b>decreased ileal reabsorption of bile acids</b> (failed micelle formation, steatorrhea, bile-acid diarrhea) and <b>vitamin B<sub>12</sub> malabsorption</b> (terminal ileum) → macrocytic anemia and neurologic symptoms.</li>
+<li>Hypokalemia and low bicarbonate = stool losses. Low albumin = protein malabsorption. Alkaline phosphatase is nonspecific tissue stress.</li>
+<li><b>Treatment:</b> antibiotics, then probiotics; bile acid binder (<b>cholestyramine</b>); <b>low-fat diet</b>; <b>vitamin B<sub>12</sub> injections</b>. Neurologic symptoms improve.</li>
+</ul>
+</section>
+<section class="card" id="sec-muc"><h2>9. Mucosal Disease and Case 4 (Lactase Deficiency, Celiac Disease, Irritable Bowel Syndrome)</h2>
+<div class="callout"><b class="lbl">Case 4</b>45-year-old woman, 10 years of abdominal pain, <b>postprandial bloating</b>, alternating diarrhea and constipation, day and night; worse with <b>dairy, fatty foods, bread, meats, sugar, alcohol, and stress</b>. CBC, CMP, liver tests normal; stool negative for white cells, blood, fat, ova and parasites, <i>C. difficile</i>, bacterial pathogens; CT normal. <b>Stool osmotic gap 135.</b></div>
+<h3>Lactase deficiency (lactose intolerance)</h3>
+<ul>
+<li>Osmotic gap <b>&gt;100</b>, relieved by fasting, worse with dairy.</li>
+<li>Diagnose: <b>hydrogen breath test</b> (50 g lactose; rise &gt;20 ppm within 90 minutes) or an <b>empiric lactose-free diet for 2 weeks</b> (resolution suggests lactase deficiency).</li>
+<li>A rise in breath hydrogen after <b>lactulose</b> (unabsorbed sugar) suggests fermentation by bacteria in the small bowel: <b>SIBO</b>.</li>
+</ul>
+<h3>Celiac disease (sprue)</h3>
+<div class="tw"><table><thead><tr><th>Step</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Why bread?</td><td>Worsening after bread suggests gluten: think celiac disease</td></tr>
+<tr><td><b>Serology</b></td><td><b>IgA tissue transglutaminase (tTG)</b>: about <b>95% sensitive and specific</b>. Antigliadin antibodies (poor sensitivity/specificity) and IgA antiendomysial antibodies (not standardized) are no longer recommended. Check total IgA.</td></tr>
+<tr><td><b>Confirm</b></td><td><b>Endoscopic duodenal biopsy = gold standard ("tissue is the issue").</b> Findings: <b>intraepithelial lymphocytosis</b>, lymphocytes and plasma cells infiltrating the lamina propria, <b>crypt hypertrophy</b>, <b>blunted or absent villi</b></td></tr>
+<tr><td>Treatment</td><td><b>Gluten-free diet</b>; partial or complete reversal of the abnormalities in <b>3 to 24 months</b></td></tr>
+<tr><td>Skin</td><td><b>Dermatitis herpetiformis</b> (grouped pruritic vesicles on the buttocks and upper trunk)</td></tr>
+<tr><td>Why no malabsorption in this patient?</td><td>No anemia, no fecal fat, normal liver tests and albumin: the disease is mild/limited, so no global malabsorption</td></tr>
+</tbody></table></div>
+<h3>Sprue look-alikes and Whipple disease</h3>
+<div class="tw"><table><thead><tr><th>Disease</th><th>Key points</th></tr></thead><tbody>
+<tr><td><b>Tropical sprue</b></td><td>Infectious; overgrowth of <b>coliform bacteria</b>; residents or travelers to the tropics; <b>does not worsen with gluten</b>; <b>megaloblastic anemia</b> from vitamin B<sub>12</sub> and folate deficiency. Treat with <b>prolonged tetracycline, folic acid, and vitamin B<sub>12</sub> injections (1000 &micro;g weekly)</b></td></tr>
+<tr><td><b>Whipple disease</b></td><td><b><i>Tropheryma whipplei</i></b>. <b>Arthralgias (migratory), diarrhea, abdominal pain, weight loss, intermittent low-grade fever, generalized lymphadenopathy</b>. Heart: myocardial or valvular involvement (heart failure, regurgitation). Central nervous system: dementia, lethargy, coma, seizures, myoclonus, cranial nerve palsy</td></tr>
+</tbody></table></div>
+<h3>Irritable bowel syndrome (IBS)</h3>
+<ul>
+<li>Functional disorder: abdominal pain and altered bowel habits <b>without a specific organic pathology</b>. Prevalence <b>10 to 20%</b>. Dx and subtype with <b>Rome IV</b> and Bristol stool types.</li>
+<li>Symptoms: diarrhea, constipation, or both; diffuse pain and distention <b>worse after meals, better after defecation</b>; postprandial urgency; <b>clear or white mucorrhea (noninflammatory)</b>; dyspepsia, nausea; worse perimenstrually; comorbid fibromyalgia; stress-related.</li>
+<li><b>Inconsistent with IBS (red flags):</b> onset in middle age or older, acute or progressive symptoms, nocturnal symptoms, anorexia or weight loss, fever, rectal bleeding, painless diarrhea, steatorrhea, gluten intolerance.</li>
+<li><b>Final diagnosis for Case 4:</b> lactose intolerance (lactase deficiency) + celiac disease + possible IBS.</li>
+</ul>
+</section>
+<section class="card" id="sec-dump"><h2>10. Case 5: Carcinoid Syndrome and Dumping Syndrome</h2>
+<div class="callout"><b class="lbl">Case 5</b>57-year-old woman, 3 to 4 months of <b>watery diarrhea</b> and cramps, <b>hot flashes</b> that returned, and <b>worsening asthma</b> (albuterol 3 to 4 times daily). Na 133, <b>Cl 125</b>, <b>bicarbonate 16</b>; stool negative for blood, white cells, cultures, <i>C. difficile</i>, ova and parasites. <b>Stool osmotic gap &lt;50</b>. Upper and lower endoscopy normal; barium study with small-bowel follow-through: <b>mass in the mid ileum</b>; <b>5-HIAA elevated</b>.</div>
+<ul>
+<li>Osmotic gap &lt;50, continuous, persistent = <b>secretory diarrhea</b>. No inflammation, little malabsorption, hyperchloremic low-bicarbonate profile from diarrheal bicarbonate loss.</li>
+<li><b>5-hydroxyindoleacetic acid (5-HIAA)</b> = breakdown product of <b>serotonin</b>. A mid-ileal serotonin-secreting mass = <b>carcinoid tumor</b>. Flushing ("hot flashes"), wheezing, and secretory diarrhea.</li>
+<li>Treated with partial small bowel resection (about 2 feet of ileum); biopsy confirmed carcinoid.</li>
+</ul>
+<h3>Dumping syndrome</h3>
+<div class="callout"><b class="lbl">Follow-up</b>One year later after more surgery (partial stomach and entire duodenum removed with a gastrojejunal anastomosis): 50-lb weight loss, fatigue, diarrhea and cramps, and <b>postprandial</b> sweating, dizziness, tachycardia, dyspnea, headaches.</div>
+<ul>
+<li>Occurs <b>after surgery</b>: distal esophagectomy, Nissen wrap, gastrojejunostomy, <b>Roux-en-Y gastric bypass</b>, duodenal switch.</li>
+<li>Cause: <b>delivery of concentrated sugars and food directly into the duodenum and jejunum</b> → <b>hyperosmolar jejunal chyme</b>, osmotic fluid shift into the lumen (decreased blood volume), altered insulin regulation, maldigestion, and rapid transit with insufficient absorption. A motility issue plus an osmotic issue.</li>
+<li><b>Early dumping</b> (systemic, like a fast run): fatigue, sweating, rapid heart rate, flushing, dizziness, low blood pressure, shortness of breath, bloating, pain, diarrhea.</li>
+<li><b>Late dumping</b>: shakiness, cold sweats, fatigue, headaches (rapid glucose absorption, spike, then <b>rebound hypoglycemia</b>), vagal-type symptoms.</li>
+</ul>
+</section>
+<section class="card" id="sec-sum"><h2>11. High-Yield Summary Tables</h2>
+<h3>If you see&hellip; think&hellip;</h3>
+<div class="tw"><table><thead><tr><th>If you see&hellip;</th><th>Think&hellip;</th></tr></thead><tbody>
+<tr><td>Greasy, foul, floating stools + weight loss with good intake, little pain</td><td>Steatorrhea / fat malabsorption</td></tr>
+<tr><td>Albumin, Ca, cholesterol, carotene, iron low + PT prolonged</td><td>"Big 6": malabsorption</td></tr>
+<tr><td>Low fecal elastase, undigested muscle fibers, split fat; &gt;55 years</td><td>Pancreatic insufficiency; rule out pancreatic cancer</td></tr>
+<tr><td>Ileal resection &gt;100 cm, cholestyramine, severe liver disease</td><td>Bile salt deficiency → no micelles → steatorrhea</td></tr>
+<tr><td>Macrocytic anemia + neurologic symptoms after ileal disease/resection</td><td>Vitamin B<sub>12</sub> malabsorption (Schilling test)</td></tr>
+<tr><td>Ulcers + steatorrhea (acid denatures lipase)</td><td>Zollinger-Ellison syndrome</td></tr>
+<tr><td>Osmotic gap &gt;100, better with fasting, dairy trigger</td><td>Lactase deficiency (hydrogen breath test; 2-week lactose-free diet)</td></tr>
+<tr><td>Osmotic gap &lt;50, nocturnal, &gt;1 L/day</td><td>Secretory diarrhea (carcinoid with 5-HIAA, bile acids, villous adenoma, infection)</td></tr>
+<tr><td>Fecal leukocytes, hemoccult, calprotectin, LLQ pain, tenesmus</td><td>Inflammatory: ulcerative colitis (IBD); <i>C. difficile</i> if on antibiotics</td></tr>
+<tr><td>Bloating after bread, positive tTG-IgA, blunted villi, intraepithelial lymphocytes</td><td>Celiac disease; dermatitis herpetiformis</td></tr>
+<tr><td>Tropics + coliform overgrowth + megaloblastic anemia, no gluten effect</td><td>Tropical sprue (tetracycline, folate, B<sub>12</sub>)</td></tr>
+<tr><td>Migratory arthralgia, fever, lymphadenopathy, heart and CNS involvement</td><td>Whipple disease (<i>Tropheryma whipplei</i>)</td></tr>
+<tr><td>Pain relieved by defecation, mucorrhea, stress, normal work-up</td><td>Irritable bowel syndrome (Rome IV)</td></tr>
+<tr><td>Flushing, wheeze, watery diarrhea, mid-ileal mass</td><td>Carcinoid tumor (5-HIAA)</td></tr>
+<tr><td>Sweating, tachycardia, dizziness right after eating post-gastric surgery</td><td>Dumping syndrome (early: fluid shift; late: hypoglycemia)</td></tr>
+</tbody></table></div>
+<h3>Which test for what</h3>
+<div class="tw"><table><thead><tr><th>Test</th><th>Answers</th><th>Pearl</th></tr></thead><tbody>
+<tr><td>Sudan III stain</td><td>Fecal fat present?</td><td>~90% sensitive/specific; needs ~100 g/day fat intake</td></tr>
+<tr><td>72-hour fecal fat</td><td>How much fat?</td><td>Gold standard; &gt;14 g/24 h diagnostic</td></tr>
+<tr><td>Fecal elastase-1</td><td>Pancreatic function</td><td>Secretin test = gold standard, rarely done</td></tr>
+<tr><td>D-xylose absorption</td><td>Is the mucosa absorbing?</td><td>Proximal small bowel monosaccharide</td></tr>
+<tr><td>Hydrogen breath test</td><td>SIBO; lactose/fructose/sucrose malabsorption</td><td>Lactose 50 g, &gt;20 ppm within 90 min</td></tr>
+<tr><td>Stool osmotic gap</td><td>Osmotic vs secretory</td><td>290 &minus; 2(Na + K); &gt;100 osmotic, &lt;50 secretory</td></tr>
+<tr><td>Calprotectin / lactoferrin</td><td>Inflammation</td><td>IBD vs IBS, infection, malignancy</td></tr>
+<tr><td>tTG-IgA, then duodenal biopsy</td><td>Celiac disease</td><td>Biopsy = gold standard</td></tr>
+<tr><td>Schilling test</td><td>Vitamin B<sub>12</sub> malabsorption</td><td>Board favorite</td></tr>
+<tr><td>Small bowel biopsy</td><td>Mucosal disease</td><td>Definitive</td></tr>
+</tbody></table></div>
+<h3>Three questions that organize every chronic diarrhea</h3>
+<div class="tw"><table><thead><tr><th>Question</th><th>If yes&hellip;</th></tr></thead><tbody>
+<tr><td>Is there inflammation?</td><td>Infectious vs noninfectious (IBD) work-up</td></tr>
+<tr><td>Is there fat?</td><td>Bile acid vs lipase vs pancreatic insufficiency vs mucosal disease</td></tr>
+<tr><td>Is it watery?</td><td>Calculate the stool osmotic gap: osmotic vs secretory</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="fc-foot"><button class="fc-badge" id="fcOpen">&#127183; Flashcards <span id="fcN"></span></button></div>
+<div class="fc-ov" id="fcOv"><div class="fc-box" role="dialog" aria-label="Flashcards">
+<div class="fc-top"><b>Flashcards &middot; lecture wording</b><button class="fc-x" id="fcX" aria-label="Close">&times;</button></div>
+<div class="fc-chips" id="fcChips"></div>
+<div class="fc-card" id="fcCard"></div>
+<div class="fc-row"><button id="fcPrev">&larr; Prev</button><button id="fcFlip">Flip</button><button id="fcNext">Next &rarr;</button><span class="sp"></span><span class="fc-prog" id="fcProg"></span></div>
+<div class="fc-row"><button class="fc-no" id="fcMiss">Missed</button><button class="fc-ok" id="fcGot">Got it</button><span class="sp"></span><button id="fcShuf">Shuffle</button><button id="fcRev">Review missed</button><button id="fcRst">Reset</button></div>
+</div></div>
+</div>
+<script>
+const QS=[{"s": "sec-def", "q": "A 38-year-old woman reports weight loss despite eating more, with bulky, greasy, foul-smelling stools that float. She has little abdominal pain. Which term best describes the stool?", "c": ["Steatorrhea", "Tenesmus", "Hematochezia", "Melena", "Obstipation"], "a": 0, "e": "Greasy, floating, foul, voluminous stool with weight loss despite adequate intake is steatorrhea, the classic malabsorption picture. Pain is usually mild or absent."}, {"s": "sec-def", "q": "A disease that interferes with absorption of only one nutrient, such as lactase deficiency, is best classified as which pattern of malabsorption?", "c": ["Global", "Selective", "Post-absorptive", "Iatrogenic only", "Exudative"], "a": 1, "e": "Selective malabsorption affects a single nutrient or a limited array. Global involves widespread mucosal disease or reduced surface (celiac disease)."}, {"s": "sec-def", "q": "Which feature would make malabsorption less likely to be the explanation for a patient with chronic diarrhea?", "c": ["Weight loss with adequate caloric intake", "Flatulence", "Prominent crampy pain with fever and bloody stools", "Macrocytic anemia", "Floating greasy stools"], "a": 2, "e": "Malabsorption GI symptoms are relatively mild and pain is usually not present except in IBD and a few others. Pain, fever and blood point toward inflammatory disease."}, {"s": "sec-site", "q": "Using the lecture mnemonic, which nutrient is predominantly absorbed in the proximal small bowel?", "c": ["Fat only", "Water", "Bile acids", "Protein", "Sugars only"], "a": 3, "e": "Proximal = Protein. Fat is mid small bowel, sugars distal (D for diabetes), and water in the large intestine. Monosaccharides are the exception, absorbed proximally."}, {"s": "sec-site", "q": "Which malabsorption phase would be disrupted by a deficiency of pancreatic lipase?", "c": ["Mucosal phase", "Post-absorptive phase", "Lymphatic phase", "Hepatic phase", "Luminal phase"], "a": 4, "e": "Enzyme and bile problems happen in the lumen, before nutrients reach the epithelium. Post-absorptive causes are rare."}, {"s": "sec-site", "q": "After absorption, dietary fat leaves the enterocyte packaged in chylomicrons and travels through which route?", "c": ["Intestinal lymphatics", "Portal vein", "Hepatic artery", "Mesenteric arteries", "Direct bile secretion"], "a": 0, "e": "Fats enter lymphatics as chylomicrons; sugars and amino acids enter the capillaries. This is why lymphatic obstruction causes fat malabsorption."}, {"s": "sec-cause", "q": "A 60-year-old man with chronic alcohol-related pancreatitis has steatorrhea. Which step of fat digestion has failed?", "c": ["Impaired mixing", "Impaired lipolysis", "Impaired micelle formation", "Impaired lymphatic drainage", "Impaired chylomicron export only"], "a": 1, "e": "Destruction of the pancreas (alcohol, cystic fibrosis, cancer) causes lipase deficiency and impaired lipolysis."}, {"s": "sec-cause", "q": "A patient with a duodenal gastrinoma has severe ulcer disease and steatorrhea. What is the mechanism of the fat malabsorption?", "c": ["Loss of intrinsic factor", "Absent enterokinase", "Excess gastric acid denatures lipase and precipitates bile acids", "Lymphatic obstruction", "Villous atrophy from gluten"], "a": 2, "e": "Zollinger-Ellison syndrome causes acid hypersecretion that denatures pancreatic lipase and precipitates bile acids."}, {"s": "sec-cause", "q": "A patient has had a gastrectomy with gastrojejunostomy (Billroth II). Which category of steatorrhea does this represent?", "c": ["Impaired lipolysis", "Impaired micelle formation", "Impaired mucosal absorption", "Impaired mixing", "Impaired lymphatic delivery"], "a": 3, "e": "Billroth II and obesity bypass surgeries cause poor mixing of food with bile and pancreatic enzymes."}, {"s": "sec-cause", "q": "Which finding on stool exam supports pancreatic insufficiency?", "c": ["Fecal leukocytes", "Positive hydrogen breath test", "Elevated calprotectin", "Blunted villi", "Undigested muscle fibers and low fecal elastase"], "a": 4, "e": "Pancreatic insufficiency shows undigested muscle fibers, neutral and split fat, and low fecal elastase. Rule out pancreatic cancer in patients over 55."}, {"s": "sec-cause", "q": "A man with severe congestive heart failure develops fat malabsorption. Which mechanism is most likely?", "c": ["Impaired lymphatic drainage", "Bile acid deficiency", "Lipase deficiency", "Lactase deficiency", "Bacterial deconjugation only"], "a": 0, "e": "Severe heart failure raises venous pressure and impairs lymphatic drainage, listed under impaired nutrient delivery with lymphoma, TB, Kaposi sarcoma and retroperitoneal fibrosis."}, {"s": "sec-test", "q": "Which combination best fits the \"Big 6\" suggesting malabsorption?", "c": ["High albumin and cholesterol with short PT", "Low albumin, calcium, cholesterol, carotene, iron with prolonged PT", "Low albumin with normal PT", "High calcium and iron with low carotene", "Low carotene with high cholesterol"], "a": 1, "e": "The Big 6: albumin, calcium, cholesterol, carotene and serum iron are low and the PT is prolonged."}, {"s": "sec-test", "q": "What is the gold standard quantitative test for fat malabsorption, and what result is diagnostic?", "c": ["Sudan III stain; any red globules", "Fecal elastase; over 200", "72-hour fecal fat collection; over 14 g per 24 hours", "D-xylose test; low urine level", "Acid steatocrit; over 5 g"], "a": 2, "e": "72-hour collection on a 100 g/day fat diet; more than 14 g/24 h is diagnostic. Sudan III is a qualitative screen."}, {"s": "sec-test", "q": "Which stool marker, produced by neutrophils, helps distinguish IBD from IBS?", "c": ["Elastase-1", "Sudan III", "Osmotic gap", "Calprotectin", "Alpha-1 antitrypsin"], "a": 3, "e": "Calprotectin and lactoferrin are neutrophil inflammation markers used for IBD vs IBS, malignancy and infection."}, {"s": "sec-test", "q": "A patient on which of the following medications could develop diarrhea that mimics malabsorption?", "c": ["Warfarin", "Acetaminophen", "Albuterol", "Famotidine only", "Cholestyramine"], "a": 4, "e": "Cholestyramine removes luminal bile salts. Macrolides, magnesium/aluminum laxatives, NSAIDs, antihypertensives, levothyroxine and antibiotics also cause diarrhea."}, {"s": "sec-spec", "q": "A patient&#39;s D-xylose is detected normally in blood and urine, yet she has steatorrhea. What does this suggest?", "c": ["The proximal small bowel mucosa is absorbing; look for a luminal cause such as pancreatic insufficiency", "Celiac disease", "Tropical sprue", "Whipple disease", "Extensive jejunal resection"], "a": 0, "e": "D-xylose is absorbed passively in the proximal small bowel and needs no pancreatic enzymes. If it is absorbed, the mucosa is intact."}, {"s": "sec-spec", "q": "Which test is the gold standard for pancreatic function but is rarely done?", "c": ["Fecal elastase-1", "Secretin stimulation test", "Sudan III", "72-hour fecal fat", "Hydrogen breath test"], "a": 1, "e": "Secretin testing needs duodenal intubation with a double-lumen tube; fecal elastase is the practical stool alternative."}, {"s": "sec-spec", "q": "Which test is associated with vitamin B12 malabsorption on boards?", "c": ["D-xylose test", "SeHCAT", "Schilling test", "Secretin test", "Acid steatocrit"], "a": 2, "e": "The Schilling test evaluates B12 absorption. SeHCAT assesses bile acid malabsorption and is not available in the United States."}, {"s": "sec-diar", "q": "A stool osmotic gap is calculated as 135 mOsm/kg. Which pattern fits?", "c": ["Secretory diarrhea that wakes the patient at night", "Inflammatory diarrhea", "Fatty diarrhea only", "Osmotic diarrhea that improves with fasting", "Factitious diarrhea from water"], "a": 3, "e": "Osmotic gap over 100 = osmotic (under 1 L/day, intermittent, relieved by fasting). Under 50 = secretory."}, {"s": "sec-diar", "q": "Which formula gives the stool osmotic gap?", "c": ["290 plus (stool Na + stool K)", "2 times stool Na minus 290", "290 minus (stool Cl + HCO3)", "Serum osmolality plus stool urea", "290 minus 2 times (stool Na + stool K)"], "a": 4, "e": "SOG = 290 - 2(stool Na + stool K); stool is normally in equilibrium with serum at about 290."}, {"s": "sec-diar", "q": "A diarrheal illness lasting 5 weeks is classified as which type?", "c": ["Chronic", "Acute", "Persistent", "Subacute", "Cyclic"], "a": 0, "e": "Acute is 1 to 2 days (maybe longer), persistent 2 to under 4 weeks, chronic more than 4 weeks."}, {"s": "sec-inf", "q": "A 35-year-old man has up to 20 small stools a day, tenesmus, LLQ pain, microcytic anemia, fecal leukocytes and hemoccult. Stool cultures are negative. Which is most likely?", "c": ["Celiac disease", "Ulcerative colitis", "Lactase deficiency", "Carcinoid syndrome", "Chronic pancreatitis"], "a": 1, "e": "Frequent small stools with tenesmus point to the large bowel; inflammatory stool with negative infectious work-up and rectosigmoid thickening is ulcerative colitis."}, {"s": "sec-inf", "q": "A hospitalized patient on antibiotics develops inflammatory diarrhea. Which pathogen is the board favorite?", "c": ["Giardia lamblia", "Tropheryma whipplei", "Clostridioides difficile", "Vibrio cholerae", "Brainerd agent"], "a": 2, "e": "C. difficile follows antibiotic exposure, is very contagious and causes inflammatory diarrhea."}, {"s": "sec-inf", "q": "Which of the following is listed as a \"board-related\" cause of inflammatory diarrhea?", "c": ["Lactase deficiency", "Celiac disease", "Carcinoid syndrome", "Behcet syndrome", "Dumping syndrome"], "a": 3, "e": "Chronic mesenteric ischemia, GI tuberculosis, GI histoplasmosis, Behcet syndrome, EGPA (Churg-Strauss) and neutropenic enterocolitis."}, {"s": "sec-fat", "q": "A 59-year-old man with prior alcohol use disorder has steatorrhea, pancreatic calcifications on CT, and a cirrhotic liver. Which two mechanisms explain his fat malabsorption?", "c": ["Lactase deficiency and lymphatic obstruction", "Bacterial overgrowth and ileal resection", "Gastric acid excess and enterokinase deficiency", "Villous atrophy and dumping", "Lipase deficiency and decreased bile salt synthesis"], "a": 4, "e": "Chronic pancreatitis causes lipase deficiency and cirrhosis decreases bile salt synthesis."}, {"s": "sec-fat", "q": "In the same patient, calcium is 6.7 and PT is prolonged with a normal PTT. Which explanation is best?", "c": ["Low albumin and vitamin D malabsorption; vitamin K malabsorption and decreased clotting factor synthesis", "Excess PTH secretion; heparin effect", "Hemolysis; factor VIII deficiency", "Hypoparathyroidism; lupus anticoagulant", "Renal failure; DIC"], "a": 0, "e": "Both are part of the Big 6. Fat-soluble vitamin malabsorption and hepatic synthetic failure raise the PT."}, {"s": "sec-fat", "q": "A 42-year-old with Crohn disease, prior ileal resection and right hemicolectomy has macrocytic anemia, ataxia and memory problems. Which deficiency explains the neurologic findings?", "c": ["Vitamin K", "Vitamin B12", "Vitamin C", "Iron", "Vitamin A"], "a": 1, "e": "The terminal ileum absorbs B12. Resection plus bacterial overgrowth causes B12 deficiency with macrocytic anemia and neurologic findings."}, {"s": "sec-fat", "q": "Which treatment was used in the short bowel/bacterial overgrowth case?", "c": ["Pancreatic enzymes only", "Gluten-free diet", "Antibiotics, probiotics, cholestyramine, low-fat diet and B12 injections", "Lactose-free diet", "Octreotide and surgery"], "a": 2, "e": "Unabsorbed bile acids cause diarrhea so a binder (cholestyramine) was used, with a low-fat diet and B12 shots."}, {"s": "sec-muc", "q": "A woman has bloating after dairy and bread, osmotic gap of 135, and positive tTG-IgA. Which is the gold standard to confirm celiac disease?", "c": ["Antigliadin antibody", "IgA antiendomysial antibody", "D-xylose test", "Endoscopic duodenal biopsy", "Hydrogen breath test"], "a": 3, "e": "Serology (tTG-IgA, about 95% sensitive and specific) is the screen; biopsy is the gold standard."}, {"s": "sec-muc", "q": "Which histologic finding is typical of celiac disease?", "c": ["Foamy macrophages with PAS-positive granules", "Noncaseating granulomas", "Crypt abscesses with pseudopolyps", "Normal villi with giant cells", "Intraepithelial lymphocytosis, crypt hypertrophy and blunted villi"], "a": 4, "e": "Celiac shows intraepithelial lymphocytosis, lamina propria infiltrate, crypt hypertrophy and villous blunting or loss. PAS-positive macrophages are Whipple disease."}, {"s": "sec-muc", "q": "A traveler returns from the tropics with diarrhea and megaloblastic anemia that does not worsen with gluten. Which regimen is correct?", "c": ["Prolonged tetracycline, folic acid and vitamin B12 injections", "Gluten-free diet alone", "Cholestyramine", "Pancreatic enzymes", "Lactose-free diet"], "a": 0, "e": "Tropical sprue is treated with a prolonged tetracycline course, folate and B12 (1000 microgram weekly)."}, {"s": "sec-muc", "q": "A man has migratory arthralgias, low-grade fever, diarrhea, weight loss, lymphadenopathy and later dementia. Which organism is responsible?", "c": ["Giardia lamblia", "Tropheryma whipplei", "Clostridioides difficile", "Cryptosporidium", "Entamoeba histolytica"], "a": 1, "e": "Whipple disease involves joints, GI tract, heart (valvular disease) and CNS."}, {"s": "sec-muc", "q": "Which feature argues against irritable bowel syndrome?", "c": ["Pain relieved by defecation", "Mucorrhea", "Weight loss and nocturnal symptoms", "Worsening perimenstrually", "Fibromyalgia comorbidity"], "a": 2, "e": "Red flags: onset in middle age, acute or progressive course, nocturnal symptoms, weight loss, fever, bleeding, painless diarrhea, steatorrhea."}, {"s": "sec-dump", "q": "A 57-year-old woman has watery diarrhea, flushing, worsening wheeze, osmotic gap under 50 and a mid-ileal mass. Which test is most useful?", "c": ["Fecal elastase", "tTG-IgA", "Hydrogen breath test", "Urinary 5-HIAA", "72-hour fecal fat"], "a": 3, "e": "5-HIAA is the breakdown product of serotonin; elevated levels indicate carcinoid."}, {"s": "sec-dump", "q": "Which stool osmotic gap and feature best fit carcinoid-related diarrhea?", "c": ["Gap over 100; relieved by fasting", "Gap over 100; fecal leukocytes", "Gap under 50; steatorrhea", "Gap 50 to 100; floating stools", "Gap under 50; continuous, large volume"], "a": 4, "e": "Secretory diarrhea has a low gap, is continuous and often more than 1 L/day."}, {"s": "sec-dump", "q": "A patient who had gastrojejunostomy develops sweating, dizziness and tachycardia soon after meals. What drives these symptoms?", "c": ["Rapid delivery of concentrated sugars into the jejunum causing an osmotic fluid shift", "Gastric acid hypersecretion", "Bacterial overgrowth of the ileum", "Absent pancreatic enzymes", "Serotonin release from a tumor"], "a": 0, "e": "Dumping syndrome: hyperosmolar chyme, fluid shifts into the lumen, altered insulin regulation and rapid transit."}];
+const CARDS=[{"l": "Basics", "f": "Define malabsorption.", "b": "Difficulty in the <b>digestion and/or absorption</b> of nutrients from food; not one disease but the result of many."}, {"l": "Basics", "f": "Global vs selective malabsorption?", "b": "<b>Global</b>: widespread mucosal disease or reduced surface (celiac). <b>Selective</b>: one nutrient or few (lactase deficiency)."}, {"l": "Basics", "f": "Classic malabsorption presentation?", "b": "<b>Chronic diarrhea</b>, greasy foul voluminous floating stools (steatorrhea), weight loss despite adequate intake; mild GI symptoms, usually no pain."}, {"l": "Basics", "f": "Absorption mnemonic by small bowel segment?", "b": "Proximal = <b>P</b>rotein; mid = <b>fat</b>; distal = <b>D</b>iabetes/sugars; large bowel = water. Monosaccharides absorbed proximally."}, {"l": "Basics", "f": "Which phases of malabsorption matter most?", "b": "<b>Luminal</b> and <b>mucosal</b>. Post-absorptive causes are rare."}, {"l": "Causes", "f": "Five ways steatorrhea happens?", "b": "Impaired <b>lipolysis</b>, <b>mixing</b>, <b>micelle formation</b>, <b>mucosal absorption</b>, <b>nutrient delivery</b> (lymphatics)."}, {"l": "Causes", "f": "Impaired lipolysis causes?", "b": "Pancreatic lipase deficiency (alcohol pancreatitis, cystic fibrosis, pancreatic cancer, congenital) and <b>Zollinger-Ellison</b> (acid denatures lipase)."}, {"l": "Causes", "f": "Impaired mixing causes?", "b": "<b>Billroth II</b> (gastrojejunostomy) and obesity bypass surgeries."}, {"l": "Causes", "f": "Impaired micelle formation causes?", "b": "Low bile salt synthesis (liver disease), delivery (cholestasis) or luminal loss (bacterial overgrowth, ileal resection, cholestyramine, acid hypersecretion)."}, {"l": "Causes", "f": "Impaired mucosal absorption causes?", "b": "Lactase deficiency, enterokinase deficiency, abetalipoproteinemia, celiac, tropical sprue, Whipple, GVHD, short bowel."}, {"l": "Causes", "f": "Impaired lymphatic delivery causes?", "b": "Primary congenital lymphangiectasia; lymphoma, TB, Kaposi sarcoma, retroperitoneal fibrosis, severe heart failure."}, {"l": "Causes", "f": "Bile acid deficiency causes?", "b": "Ileal resection &gt;100 cm, severe liver disease, ZES (acid precipitates bile acids), SIBO (bacteria break down bile acids)."}, {"l": "Causes", "f": "Stool findings in pancreatic insufficiency?", "b": "Undigested muscle fibers, neutral fat, split fat, <b>low fecal elastase</b>; rule out pancreatic cancer if over 55."}, {"l": "Testing", "f": "The \"Big 6\" of malabsorption?", "b": "Low <b>albumin, calcium, cholesterol, carotene, iron</b>; <b>prolonged PT</b>."}, {"l": "Testing", "f": "Sudan III stain facts?", "b": "Red globules = fecal fat; ~90% sensitive/specific if fat &gt;10 g/24 h; needs ~100 g/day fat intake."}, {"l": "Testing", "f": "72-hour fecal fat?", "b": "<b>Gold standard</b>; 100 g/day fat diet, 3-day collection; <b>&gt;14 g/24 h</b> diagnostic."}, {"l": "Testing", "f": "Fecal elastase vs secretin test?", "b": "Fecal elastase-1 = stool test of pancreatic function. Secretin stimulation = <b>gold standard</b>, invasive, rarely done."}, {"l": "Testing", "f": "Hydrogen breath test uses?", "b": "SIBO; lactose/fructose/sucrose malabsorption. Lactose: 50 g, rise &gt;20 ppm in 90 min = positive."}, {"l": "Testing", "f": "D-xylose test?", "b": "Monosaccharide absorbed in the proximal small bowel; if in blood/urine, the mucosa is absorbing (mucosal vs luminal cause)."}, {"l": "Testing", "f": "Calprotectin and lactoferrin?", "b": "Neutrophil <b>inflammation markers</b>: IBD vs IBS, malignancy, infection."}, {"l": "Testing", "f": "Best test for decreased intestinal absorption?", "b": "Enteroscopy with small bowel <b>biopsy</b>."}, {"l": "Testing", "f": "Test associated with B12 malabsorption?", "b": "<b>Schilling test</b>."}, {"l": "Diarrhea", "f": "Chronic diarrhea definition?", "b": "Over <b>4 weeks</b> (acute 1-2 days; persistent 2 to &lt;4 weeks); &ge;3 stools/day or &gt;200 g/24 h."}, {"l": "Diarrhea", "f": "Stool osmotic gap formula?", "b": "<b>290 &minus; 2 &times; (stool Na + stool K)</b>; normal ~50-100."}, {"l": "Diarrhea", "f": "Osmotic vs secretory diarrhea?", "b": "Osmotic: gap &gt;100, &lt;1 L/day, relieved by fasting. Secretory: gap &lt;50, &gt;1 L/day, continuous, wakes from sleep."}, {"l": "Diarrhea", "f": "Three buckets of chronic diarrhea?", "b": "Inflammatory, watery (osmotic/secretory), malabsorptive (fatty)."}, {"l": "Diarrhea", "f": "Rome IV for IBS?", "b": "Abdominal pain at least 1 day/week related to defecation with change in stool frequency or form."}, {"l": "Diseases", "f": "Tenesmus + frequent small stools?", "b": "<b>Large bowel</b> inflammatory disease, e.g. ulcerative colitis."}, {"l": "Diseases", "f": "Celiac diagnosis steps?", "b": "<b>tTG-IgA</b> (~95%/95%; check total IgA) then <b>duodenal biopsy</b> (gold standard)."}, {"l": "Diseases", "f": "Celiac biopsy findings?", "b": "Intraepithelial lymphocytosis, lamina propria infiltrate, crypt hypertrophy, blunted/absent villi; improves 3-24 months on gluten-free diet."}, {"l": "Diseases", "f": "Celiac skin manifestation?", "b": "<b>Dermatitis herpetiformis</b>."}, {"l": "Diseases", "f": "Tropical sprue key points?", "b": "Tropics, coliform overgrowth, <b>not gluten-sensitive</b>, megaloblastic anemia; treat tetracycline + folate + B12."}, {"l": "Diseases", "f": "Whipple disease?", "b": "<i>Tropheryma whipplei</i>: arthralgias, diarrhea, weight loss, fever, lymphadenopathy; heart valves and CNS (dementia, myoclonus)."}, {"l": "Diseases", "f": "Lactase deficiency diagnosis?", "b": "Hydrogen breath test or 2-week <b>lactose-free diet</b>; osmotic gap &gt;100."}, {"l": "Diseases", "f": "IBS red flags?", "b": "Older onset, progressive/nocturnal symptoms, weight loss, fever, bleeding, steatorrhea."}, {"l": "Diseases", "f": "Short bowel + overgrowth with ataxia and macrocytosis?", "b": "Ileal bile acid and <b>B12</b> malabsorption; treat antibiotics, probiotics, cholestyramine, low fat, B12 shots."}, {"l": "Diseases", "f": "Carcinoid syndrome clues?", "b": "Flushing, wheeze, secretory diarrhea, mid-ileal mass; <b>5-HIAA</b> (serotonin metabolite) elevated."}, {"l": "Diseases", "f": "Dumping syndrome cause?", "b": "Surgery (Roux-en-Y, gastrojejunostomy, esophagectomy, Nissen) delivers concentrated sugar into jejunum: osmotic shift, insulin changes, rapid transit."}];
+
+(function(){
+ const hosts={};
+ QS.forEach((o)=>{
+  const sec=document.getElementById(o.s); if(!sec)return;
+  let host=hosts[o.s];
+  if(!host){host=document.createElement('details');host.className='pq';host.dataset.done=0;host.dataset.ok=0;host.dataset.n=0;
+   host.innerHTML='<summary>Check yourself (<span class="cnt"></span> questions) &mdash; click to open</summary><p class="score">Click an answer to see the explanation.</p>';sec.appendChild(host);hosts[o.s]=host;}
+  host.dataset.n=+host.dataset.n+1;host.querySelector('.cnt').textContent=host.dataset.n;const num=host.dataset.n;
+  const d=document.createElement('div');d.className='quiz-q';
+  d.innerHTML='<div class="quiz-mini-header">Practice '+num+'</div><p>'+o.q+'</p>';
+  const ex=document.createElement('div');ex.className='quiz-explain';ex.innerHTML=o.e;
+  o.c.forEach((t,j)=>{const b=document.createElement('button');b.className='quiz-choice';b.innerHTML=t;
+   b.onclick=()=>{[...d.querySelectorAll('.quiz-choice')].forEach((x,k)=>{x.disabled=true;if(k===o.a)x.classList.add('correct');});
+    if(j!==o.a)b.classList.add('incorrect');host.dataset.done=+host.dataset.done+1;if(j===o.a)host.dataset.ok=+host.dataset.ok+1;ex.style.display='block';
+    host.querySelector('.score').textContent='Score: '+host.dataset.ok+' / '+host.dataset.done+' of '+host.dataset.n;};
+   d.appendChild(b);});
+  d.appendChild(ex);host.appendChild(d);});
+})();
+const tg=document.getElementById('sidenavToggle'),pn=document.getElementById('sidenavPanel');
+tg.onclick=()=>pn.classList.toggle('open');
+pn.querySelectorAll('a').forEach(a=>a.onclick=()=>pn.classList.remove('open'));
+const secs=[...document.querySelectorAll('section.card')],links=[...pn.querySelectorAll('a')];
+function spy(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i;});links.forEach((l,i)=>l.classList.toggle('active',i===cur));}
+addEventListener('scroll',spy);spy();
+document.querySelectorAll('.figure img').forEach(im=>{im.title='Click to open full size';im.onclick=()=>{try{const [h,b]=im.src.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);window.open(URL.createObjectURL(new Blob([u],{type:m})),'_blank');}catch(e){}};});
+
+(function(){
+const ov=document.getElementById('fcOv'),card=document.getElementById('fcCard'),chips=document.getElementById('fcChips');
+const LECS=['All'].concat(Array.from(new Set(CARDS.map(c=>c.l))));
+document.getElementById('fcN').textContent=CARDS.length;
+let lec='All',deck=[],i=0,back=false,got={},miss={},onlyMiss=false;
+CARDS.forEach((c,k)=>c.id=k);
+function build(){deck=CARDS.filter(c=>(lec==='All'||c.l===lec)&&(!onlyMiss||miss[c.id]));i=0;back=false;draw();}
+function draw(){
+ chips.innerHTML=LECS.map(l=>'<button class="fc-chip'+(l===lec?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('');
+ chips.querySelectorAll('.fc-chip').forEach(b=>b.onclick=()=>{lec=b.dataset.l;onlyMiss=false;build();});
+ if(!deck.length){card.className='fc-card';card.innerHTML='<div class="fc-lab">Nothing here</div>No cards in this view.';document.getElementById('fcProg').textContent='';return;}
+ const c=deck[i];card.className='fc-card'+(back?' back':'');
+ card.innerHTML='<div class="fc-lab">'+c.l+' &middot; '+(back?'answer':'prompt')+'</div><div class="fc-body">'+(back?c.b:c.f)+'</div>';
+ const g=Object.keys(got).length,m=Object.keys(miss).length;
+ document.getElementById('fcProg').textContent=(i+1)+' / '+deck.length+'  ·  got '+g+' · missed '+m;
+}
+function go(d){if(!deck.length)return;i=(i+d+deck.length)%deck.length;back=false;draw();}
+function mark(ok){if(!deck.length)return;const c=deck[i];if(ok){got[c.id]=1;delete miss[c.id];}else{miss[c.id]=1;delete got[c.id];}go(1);}
+document.getElementById('fcOpen').onclick=()=>{ov.classList.add('on');build();};
+document.getElementById('fcX').onclick=()=>ov.classList.remove('on');
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+card.onclick=()=>{back=!back;draw();};
+document.getElementById('fcFlip').onclick=()=>{back=!back;draw();};
+document.getElementById('fcPrev').onclick=()=>go(-1);
+document.getElementById('fcNext').onclick=()=>go(1);
+document.getElementById('fcGot').onclick=()=>mark(true);
+document.getElementById('fcMiss').onclick=()=>mark(false);
+document.getElementById('fcShuf').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;back=false;draw();};
+document.getElementById('fcRev').onclick=()=>{onlyMiss=true;build();};
+document.getElementById('fcRst').onclick=()=>{got={};miss={};onlyMiss=false;lec='All';build();};
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key==='Escape')ov.classList.remove('on');
+ else if(e.key===' '||e.key==='Enter'){e.preventDefault();back=!back;draw();}
+ else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);});
+})();
+</script></body></html>
