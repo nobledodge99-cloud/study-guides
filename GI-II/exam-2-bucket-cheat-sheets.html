@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GI II Exam 2 — Bucket Cheat Sheets</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6f1e6; --cream-card:#fffdf8; --forest-dark:#1f3d2e; --forest:#2f5d43;
+  --sage:#7ba384; --sage-light:#e4ecdf; --border:#d8cfb8; --accent:#b3562a;
+  --text-main:#26291f; --text-soft:#5a5f4f;
+  --obs:#2b5a8c; --obs-light:#e3ecf4;
+  --rst:#b3562a; --rst-light:#fbeee2;
+  --neo:#6b3fa0; --neo-light:#eee6f6;
+  --aty:#2f8a7a; --aty-light:#e2f3ef;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Lora',Georgia,serif;background:var(--cream);color:var(--text-main);line-height:1.5;}
+h1,h2,h3,h4{font-family:'IBM Plex Mono',monospace;color:var(--forest-dark);letter-spacing:.02em;}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 70px;}
+header.hero{background:linear-gradient(135deg,var(--forest-dark),var(--forest));color:#f6f1e6;padding:46px 20px 30px;text-align:center;}
+header.hero h1{color:#fff;font-size:1.7rem;margin:0 0 6px;}
+header.hero p{color:#dfe9de;font-family:'Lora',serif;font-size:.98rem;margin:4px 0;}
+header.hero .src{font-size:.8rem;color:#b9d0bb;margin-top:10px;font-family:'IBM Plex Mono',monospace;}
+nav.toc{background:var(--cream-card);border:1px solid var(--border);border-radius:10px;margin:24px 0;padding:14px 18px;font-size:.88rem;}
+nav.toc h2{font-size:.92rem;margin:0 0 8px;}
+nav.toc .toc-row{display:flex;flex-wrap:wrap;gap:6px 16px;}
+nav.toc a{color:var(--forest);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:.78rem;}
+nav.toc a:hover{text-decoration:underline;}
+
+.bucket{border-radius:14px;margin:30px 0;overflow:hidden;border:1px solid var(--border);}
+.bucket-head{padding:18px 22px;color:#fff;}
+.bucket-head h2{color:#fff;margin:0 0 4px;font-size:1.25rem;}
+.bucket-head .tag{font-family:'IBM Plex Mono',monospace;font-size:.72rem;opacity:.85;text-transform:uppercase;letter-spacing:.07em;}
+.bucket-body{background:var(--cream-card);padding:16px 22px 22px;}
+.bucket-hy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px;}
+@media(max-width:620px){.bucket-hy{grid-template-columns:1fr;}}
+.hy-box{border-radius:8px;padding:10px 13px;font-size:.84rem;}
+.hy-box b.hy-label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+
+
+.subbucket{border:1px solid var(--border);border-radius:10px;margin:14px 0;padding:12px 16px 14px;background:#fffefb;}
+.subbucket h3{font-size:.95rem;margin:0 0 2px;}
+.sub-note{font-size:.82rem;color:var(--text-soft);margin:0 0 10px;font-style:italic;}
+
+.dz-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:700px){.dz-grid{grid-template-columns:1fr;}}
+.dz-card{background:var(--sage-light);border-radius:7px;padding:8px 11px;font-size:.84rem;}
+.dz-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.8rem;color:var(--forest-dark);display:block;margin-bottom:2px;}
+.dz-ids{font-size:.81rem;}
+.dz-ids b{color:var(--text-main);}
+
+.spectrum{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.82rem;margin:6px 0;}
+.spectrum .step{background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-family:'IBM Plex Mono',monospace;font-size:.74rem;max-width:100%;}
+.spectrum .arrow{color:var(--text-soft);}
+
+.pearl{background:#fdf2e4;border-left:4px solid var(--accent);border-radius:6px;padding:9px 13px;margin:12px 0;font-size:.86rem;}
+.pearl-label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+
+.back-btn{position:fixed;top:14px;left:14px;background:var(--forest-dark);color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:.78rem;z-index:50;}
+footer{text-align:center;padding:26px;font-size:.78rem;color:var(--text-soft);}
+.master-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0;}
+.master-table th{background:var(--forest-dark);color:#fff;padding:6px 9px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.7rem;}
+.master-table td{padding:6px 9px;border-bottom:1px solid var(--border);}
+.master-table tr:nth-child(even) td{background:var(--sage-light);}
+
+.sidenav-toggle{position:fixed;top:14px;right:14px;background:var(--forest);color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;cursor:pointer;z-index:50;}
+.sidenav-panel{position:fixed;top:56px;right:14px;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:14px;max-height:78vh;overflow-y:auto;width:250px;display:none;z-index:49;box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.sidenav-panel.open{display:block;}
+.sidenav-panel h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-soft);margin:12px 0 4px;}
+.sidenav-panel h4:first-child{margin-top:0;}
+.sidenav-panel a{display:block;font-size:.82rem;color:var(--text-main);text-decoration:none;padding:4px 6px;border-radius:5px;}
+.sidenav-panel a:hover{background:var(--sage-light);}
+.c1 .bucket-head{background:#2b5a8c;} .c1 .hy-box{background:#e3ecf4;color:#1b3a57;} .c1 .hy-box b.hy-label{color:#2b5a8c;} .c1 .subbucket h3{color:#2b5a8c;} .c1 .dz-card{background:#e3ecf4;}
+.c2 .bucket-head{background:#6b3fa0;} .c2 .hy-box{background:#eee6f6;color:#452869;} .c2 .hy-box b.hy-label{color:#6b3fa0;} .c2 .subbucket h3{color:#6b3fa0;} .c2 .dz-card{background:#eee6f6;}
+.c3 .bucket-head{background:#b3562a;} .c3 .hy-box{background:#fbeee2;color:#6e331a;} .c3 .hy-box b.hy-label{color:#b3562a;} .c3 .subbucket h3{color:#b3562a;} .c3 .dz-card{background:#fbeee2;}
+.c4 .bucket-head{background:#a23b5a;} .c4 .hy-box{background:#f8e4ea;color:#5d1f33;} .c4 .hy-box b.hy-label{color:#a23b5a;} .c4 .subbucket h3{color:#a23b5a;} .c4 .dz-card{background:#f8e4ea;}
+.c5 .bucket-head{background:#2f8a7a;} .c5 .hy-box{background:#e2f3ef;color:#1c5349;} .c5 .hy-box b.hy-label{color:#2f8a7a;} .c5 .subbucket h3{color:#2f8a7a;} .c5 .dz-card{background:#e2f3ef;}
+.c6 .bucket-head{background:#7a5c1e;} .c6 .hy-box{background:#f4ecd6;color:#4d3a10;} .c6 .hy-box b.hy-label{color:#7a5c1e;} .c6 .subbucket h3{color:#7a5c1e;} .c6 .dz-card{background:#f4ecd6;}
+.c7 .bucket-head{background:#3f6b2f;} .c7 .hy-box{background:#e6f0df;color:#26421c;} .c7 .hy-box b.hy-label{color:#3f6b2f;} .c7 .subbucket h3{color:#3f6b2f;} .c7 .dz-card{background:#e6f0df;}
+.c8 .bucket-head{background:#4a4f8f;} .c8 .hy-box{background:#e6e8f6;color:#2b2e5c;} .c8 .hy-box b.hy-label{color:#4a4f8f;} .c8 .subbucket h3{color:#4a4f8f;} .c8 .dz-card{background:#e6e8f6;}
+.hero-sub{font-size:.82rem;}
+.gloss{font-size:.8rem;columns:2;column-gap:24px;} @media(max-width:620px){.gloss{columns:1;}}
+.rule{border-left:3px solid var(--accent);padding:2px 10px;margin:4px 0;font-size:.82rem;}
+
+.tabbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:0;z-index:40;background:var(--cream);padding:10px 0}
+.tabbtn{font-family:'IBM Plex Mono',monospace;font-size:.85rem;padding:9px 20px;border-radius:22px;border:2px solid var(--forest);background:var(--cream-card);color:var(--forest-dark);cursor:pointer}
+.tabbtn.active{background:var(--forest-dark);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.panel-intro{text-align:center;margin:10px 0 0}.panel-intro h2.panel-title{font-size:1.3rem;margin:6px 0}.panel-intro p{font-size:.9rem;color:var(--text-soft);margin:3px 0}.panel-intro .src{font-family:'IBM Plex Mono',monospace;font-size:.72rem}
+b.rd{color:#c00000}
+.c9 .bucket-head{background:#1f3d2e}
+.sn{display:none}.sn.show{display:block}
+</style>
+</head>
+
+<body>
+<a href="../index.html" class="back-btn">← Back to Study Guides</a>
+<button class="sidenav-toggle" id="sidenavToggle">Sections ☰</button>
+<div class="sidenav-panel" id="sidenavPanel">
+<div class="sn show" data-tab="ph">
+<h4>1. Inflammatory Bowel Disease Drugs</h4>
+<a href="#ph-ibd-asa">Aminosalicylates (5-ASA)</a>
+<a href="#ph-ibd-steroid">Glucocorticoids</a>
+<a href="#ph-ibd-immuno">Immunosuppressants</a>
+<a href="#ph-ibd-bio">Biologics and Advanced Therapies</a>
+<h4>2. Irritable Bowel Syndrome Drugs</h4>
+<a href="#ph-ibs-ibsd">By symptom pattern</a>
+<h4>3. Antiemetics and Prokinetics</h4>
+<a href="#ph-emesis-abx2">Antiemetic classes</a>
+<a href="#ph-emesis-regimen">By indication</a>
+<a href="#ph-emesis-pro">Prokinetics</a>
+<h4>4. Antidiarrheals and Laxatives</h4>
+<a href="#ph-diar-antid">Antidiarrheals</a>
+<a href="#ph-diar-lax">Laxatives</a>
+<h4>5. Antibiotics for Infectious Diarrhea</h4>
+<a href="#ph-abx-when">Treat or withhold</a>
+<a href="#ph-abx-bypath">By pathogen</a>
+<a href="#ph-abx-drugs">Red-font drug cards</a>
+<h4>Reference</h4><a href="#ph-table">Summary table</a><a href="#ph-gloss">Abbreviations</a></div>
+<div class="sn" data-tab="pa">
+<h4>1. Inflammatory Bowel Disease and Colitides</h4>
+<a href="#pa-ibd-cdu">Crohn disease vs ulcerative colitis</a>
+<a href="#pa-ibd-coli">Other colitides</a>
+<h4>2. Congenital, Obstructive, Vascular and Diverticular Disease</h4>
+<a href="#pa-struct-cong">Congenital</a>
+<a href="#pa-struct-obs">Obstruction and ischemia</a>
+<a href="#pa-struct-div">Diverticular disease</a>
+<h4>3. Malabsorption, Infection and Peritoneal Disease</h4>
+<a href="#pa-mal-malp">Malabsorptive diseases</a>
+<a href="#pa-mal-inf">Infection and appendix</a>
+<h4>4. Polyps and Tumors of the Intestine</h4>
+<a href="#pa-tum-pol">Polyps</a>
+<a href="#pa-tum-rare">Small bowel, appendix, anus and peritoneum</a>
+<h4>5. Hereditary Syndromes and Colorectal Cancer</h4>
+<a href="#pa-crc-syn">Hereditary syndromes</a>
+<a href="#pa-crc-crcp">Sporadic colorectal cancer</a>
+<h4>Reference</h4><a href="#pa-table">Summary table</a><a href="#pa-gloss">Abbreviations</a></div>
+<div class="sn" data-tab="cl">
+<h4>1. Diarrhea Work-Up and Malabsorption</h4>
+<a href="#cl-diar-tests">Tests and what they answer</a>
+<a href="#cl-diar-dis">Diseases by phase</a>
+<a href="#cl-diar-b12">Classic clinical clues</a>
+<h4>2. Inflammatory Bowel Disease: Diagnose and Treat</h4>
+<a href="#cl-ibd-dx">Diagnosis</a>
+<a href="#cl-ibd-rx">Treatment and complications</a>
+<h4>3. Diverticular and Anorectal Disease</h4>
+<a href="#cl-div-dv">Diverticulitis</a>
+<a href="#cl-div-ar">Anorectal</a>
+<h4>4. Infectious Diarrhea</h4>
+<a href="#cl-inf-pat">By exposure</a>
+<a href="#cl-inf-mg">Management</a>
+<h4>5. Pediatric Lower GI</h4>
+<a href="#cl-peds-pd">Conditions</a>
+<h4>Reference</h4><a href="#cl-table">Summary table</a><a href="#cl-gloss">Abbreviations</a></div>
+</div>
+<header class="hero"><h1>GI II Exam 2 — Bucket Cheat Sheets</h1><p>Pharmacology · Pathology · Clinical — one bucket sheet per discipline</p><p class="hero-sub">Each tab is written for the way that discipline writes questions: pharmacology asks mechanism, adverse effects and contraindications; pathology asks morphology and buzzwords; clinical asks what you do next.</p><p class="src">Quick-reference organizational guide — not a replacement for the full study guides</p></header><div class="wrap">
+<div class="tabbar"><button class="tabbtn active" data-tab="ph">Pharmacology</button><button class="tabbtn" data-tab="pa">Pathology</button><button class="tabbtn" data-tab="cl">Clinical</button></div>
+<div class="pearl"><span class="pearl-label">How to use this</span>Each bucket opens with its own mechanism and high-yield buzzwords. Know those cold and the diseases or drugs underneath become variations on one idea. A summary table closes every tab. Red text marks the red-font core drugs from the pharmacology lectures.</div>
+<section class="panel active" id="panel-ph" data-tab="ph">
+<div class="panel-intro"><h2 class="panel-title">Pharmacology Bucket Sheet</h2><p>IBD and IBS drugs · antiemetics and prokinetics · antidiarrheals and laxatives · antibiotics for infectious diarrhea</p><p class="src">Dr. Waller (red-font drugs in red): Pharmacology of IBD and IBS, Pharmacotherapy of Nausea, Vomiting, Diarrhea and Constipation, Antibiotic Therapy for Diarrhea</p></div>
+<nav class="toc"><h2>Jump to a bucket</h2><div class="toc-row"><a href="#ph-ibd">1. Inflammatory Bowel Disease Drugs</a><a href="#ph-ibs">2. Irritable Bowel Syndrome Drugs</a><a href="#ph-emesis">3. Antiemetics and Prokinetics</a><a href="#ph-diar">4. Antidiarrheals and Laxatives</a><a href="#ph-abx">5. Antibiotics for Infectious Diarrhea</a><a href="#ph-table">Summary table</a><a href="#ph-gloss">Abbreviations</a></div></nav>
+<section class="bucket c1" id="ph-ibd"><div class="bucket-head"><span class="tag">Bucket 1</span><h2>Inflammatory Bowel Disease Drugs</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>IBD = relapsing inflammation driven by an aberrant immune response to gut microbiota. Every drug hits one node: <b>prostaglandin/leukotriene (5-ASA)</b>, <b>global cytokines/NF-κB (steroids)</b>, <b>lymphocyte proliferation (purine analogs, methotrexate, calcineurin)</b>, <b>TNF-α</b>, <b>integrin trafficking</b>, <b>IL-12/23</b>, <b>JAK</b>, or <b>S1P</b>. Ask: *which node, and which side effect follows from it?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>Ulcerative colitis (UC) = mild-moderate → 5-aminosalicylate (5-ASA)</b>. <b>Crohn disease (CD)</b> needs transmural reach → <b>steroids, immunomodulators, anti-TNF</b>. Colectomy cures UC, not CD. <b>Screen for TB before anti-TNF.</b> <b>TPMT</b> before azathioprine. <b>Allopurinol + azathioprine = cut to 25%.</b> NSAIDs are contraindicated.</div></div>
+<div class="subbucket" id="ph-ibd-asa"><h3>Aminosalicylates (5-ASA)</h3><p class="sub-note">Topical anti-inflammatory; the formulation is the whole trick</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Sulfasalazine</b></span><span class="dz-ids">5-ASA + <b>sulfapyridine</b> joined by an <b>azo bond</b>; colonic bacteria cleave it. Sulfa toxicity (rash, Stevens-Johnson, hemolytic anemia, marrow suppression), headache, nausea; <b>↓ sperm count/motility</b>; <b>blocks folate absorption (give folate)</b>. First line mild-moderate UC.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Olsalazine</b> and <b class="rd">balsalazide</b></span><span class="dz-ids">Azo prodrugs (olsalazine = two 5-ASA; balsalazide = 5-ASA + inert carrier); release 5-ASA in the colon. Olsalazine: <b>diarrhea 10-20%</b>. UC.</span></div>
+<div class="dz-card"><span class="dz-name">Mesalamine</span><span class="dz-ids">Delayed/extended-release coatings (Apriso, Asacol, Lialda, Pentasa) release in terminal ileum/colon (<b>small-bowel Crohn</b>); rectal <b>Rowasa (enema), Canasa (suppository)</b> for distal disease. <b>Interstitial nephritis</b> (monitor renal function).</span></div>
+<div class="dz-card"><span class="dz-name">Mechanism and rules</span><span class="dz-ids">Topical; modulates <b>COX/lipoxygenase</b>, inhibits <b>NF-κB</b>, scavenges ROS, activates PPAR-γ. <b>Not for Crohn maintenance</b> (mucosal effect). <b>Traditional NSAIDs contraindicated</b> (can flare IBD). Cross placenta but appear safe in pregnancy.</span></div>
+</div></div>
+<div class="subbucket" id="ph-ibd-steroid"><h3>Glucocorticoids</h3><p class="sub-note">Rescue, not maintenance</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Prednisone / IV methylprednisolone, hydrocortisone</span><span class="dz-ids"><b>↓ adhesion molecules, TNF-α, IL-1, IL-8; inhibit NF-κB, NOS, PLA2, COX-2.</b> For moderate-severe or acute flares; <b>not for maintaining remission</b>; taper (HPA suppression). Responsive / dependent / unresponsive. ADRs: Cushingoid, hypertension, hyperglycemia, osteoporosis, infection, cataracts, psychiatric effects, insomnia.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Budesonide</b></span><span class="dz-ids">Prednisolone analog with <b>high receptor affinity</b>, controlled release to <b>distal ileum/colon</b>, <b>extensive first-pass (CYP3A4)</b> → fewer systemic effects. <b>Crohn ileitis/right colon.</b></span></div>
+</div></div>
+<div class="subbucket" id="ph-ibd-immuno"><h3>Immunosuppressants</h3><p class="sub-note">Slow onset: steroid-sparing</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Azathioprine</b> and 6-mercaptopurine</span><span class="dz-ids">Purine analogs → <b>6-thioguanine nucleotides</b> (impair purine synthesis, T/B function, IL-2). <b>Median onset ~17 weeks</b> (not for acute flares). <b>XO</b> inactivates; <b>TPMT</b> → 6-MMP (hepatotoxic); <b>HGPRT</b> activates. <b>Low TPMT → marrow suppression.</b> <b>Allopurinol (XO inhibitor) → reduce to 25%.</b> ADRs: pancreatitis (~5%), marrow suppression, ↑ LFTs, lymphoma.</span></div>
+<div class="dz-card"><span class="dz-name">Methotrexate</span><span class="dz-ids"><b>DHFR inhibitor</b> (folate analog); 15-25 mg weekly SC; give folic acid. Steroid-dependent Crohn; adjunct to biologics. ADRs: stomatitis, macrocytosis, alopecia; ↑ toxicity with NSAIDs, PPIs, penicillins, renal insufficiency.</span></div>
+<div class="dz-card"><span class="dz-name">Cyclosporine</span><span class="dz-ids"><b>Calcineurin inhibitor → ↓ IL-2</b>. <b>Severe steroid-resistant UC</b>, IV bridge that may avoid colectomy. <b>Nephrotoxicity, hypertension, seizures</b>, infection; many interactions.</span></div>
+</div></div>
+<div class="subbucket" id="ph-ibd-bio"><h3>Biologics and Advanced Therapies</h3><p class="sub-note">Target → drug → signature toxicity</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Infliximab</b> (anti-TNF)</span><span class="dz-ids"><b>Chimeric IgG1, IV.</b> Siblings: adalimumab, golimumab (humanized IgG1), <b>certolizumab</b> (PEGylated Fab). Bind soluble + membrane TNF-α; ~60% respond in Crohn. <b>TB reactivation (screen first)</b>, serious infections, hepatitis B, <b>anti-drug antibodies/infusion reactions</b>, lupus-like, demyelination, <b>heart failure</b>, lymphoma.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Vedolizumab</b></span><span class="dz-ids"><b>α4β7 integrin, gut-selective</b> (blocks MAdCAM-1). UC and CD failing anti-TNF. <b>Low PML risk.</b></span></div>
+<div class="dz-card"><span class="dz-name">Natalizumab</span><span class="dz-ids"><b>α4 integrin (gut + CNS)</b> → <b>progressive multifocal leukoencephalopathy (JC virus)</b>; TOUCH program; rarely used.</span></div>
+<div class="dz-card"><span class="dz-name">Ustekinumab / risankizumab</span><span class="dz-ids"><b>Anti-IL-12/23</b> (ustekinumab, CD and UC) / <b>anti-IL-23</b> (risankizumab, CD). Risankizumab: <b>liver injury, check LFTs</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Tofacitinib / upadacitinib</span><span class="dz-ids"><b>JAK inhibitors</b> (tofacitinib JAK1/3; upadacitinib selective JAK1), oral, UC. <b>Boxed warning: CV events, thrombosis, cancer, death</b>; zoster, ↑ lipids.</span></div>
+<div class="dz-card"><span class="dz-name">Ozanimod</span><span class="dz-ids"><b>S1P receptor modulator</b> (sequesters lymphocytes). UC. Bradyarrhythmia, <b>macular edema</b>, liver injury; screen CBC/LFT/EKG.</span></div>
+<div class="dz-card"><span class="dz-name">Antibiotics, probiotics, FMT</span><span class="dz-ids">Metronidazole, ciprofloxacin etc. (dysbiosis): <b>perianal/fistulizing Crohn</b>, abscess, postoperative prophylaxis; <b>not FDA approved for IBD</b>. FMT proven for recurrent <b>C. difficile</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Therapeutic pyramid</span><span class="dz-ids">Mild: 5-ASA, topical steroid, budesonide. Moderate: oral steroid, <b>azathioprine/6-MP/MTX</b>, anti-TNF. Severe: IV steroids, anti-TNF, surgery; cyclosporine for severe UC; natalizumab for refractory CD.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c2" id="ph-ibs"><div class="bucket-head"><span class="tag">Bucket 2</span><h2>Irritable Bowel Syndrome Drugs</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Irritable bowel syndrome (IBS) = visceral hypersensitivity + altered motility; <b>serotonin (5-HT)</b> from enterochromaffin cells drives pain (5-HT3 on extrinsic afferents) and motility (5-HT4). Match the drug to the dominant symptom.</div><div class="hy-box"><b class="hy-label">High yield</b><b>IBS-D</b>: loperamide; severe women → <b>alosetron (5-HT3 antagonist)</b>. <b>IBS-C</b>: fiber/psyllium, osmotics; women → <b>lubiprostone</b>. <b>Pain</b>: low-dose amitriptyline. <b>Cramping</b>: dicyclomine/hyoscyamine.</div></div>
+<div class="subbucket" id="ph-ibs-ibsd"><h3>By symptom pattern</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Loperamide</b> / <b class="rd">diphenoxylate</b></span><span class="dz-ids">Peripheral <b>μ-opioid</b> agonists (see antidiarrheals). Episodic IBS-D.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Alosetron</b></span><span class="dz-ids"><b>Highly selective 5-HT3 antagonist</b> (↓ visceral pain and colonic motility). Severe IBS-D in <b>women</b> who failed therapy. <b>Constipation (30%), ischemic colitis (3/1000)</b>; restricted program.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Lubiprostone</b></span><span class="dz-ids"><b>ClC-2 chloride channel activator</b> in small intestine → Cl−-rich secretion. IBS-C in women. <b>Nausea.</b></span></div>
+<div class="dz-card"><span class="dz-name">Tegaserod</span><span class="dz-ids">5-HT4 partial agonist; withdrawn for ischemic CV events.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Psyllium</b> / bran, osmotics (PEG, milk of magnesia)</span><span class="dz-ids">Bulk-forming and osmotic laxatives for IBS-C; fiber can worsen gas and pain.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Dicyclomine</b> / <b class="rd">hyoscyamine</b></span><span class="dz-ids"><b>Muscarinic antagonists</b> (anticholinergic antispasmodics): short-term pain; dry mouth, blurred vision, urinary retention, constipation.</span></div>
+<div class="dz-card"><span class="dz-name">Low-dose amitriptyline</span><span class="dz-ids">Tricyclic; alters central processing of visceral pain; anticholinergic slowing.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c3" id="ph-emesis"><div class="bucket-head"><span class="tag">Bucket 3</span><h2>Antiemetics and Prokinetics</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>The <b>vomiting center</b> (lateral medullary reticular formation) receives input from the <b>chemoreceptor trigger zone (D2, opioid, 5-HT3, NK1)</b>, the <b>vestibular system (M1, H1)</b>, <b>GI vagal afferents (5-HT3)</b> and the cortex. Pick the drug by receptor.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Chemotherapy-induced nausea and vomiting (CINV): 5-HT3 antagonist + NK1 antagonist + dexamethasone (+ olanzapine if high risk).</b> <b>Motion sickness: scopolamine patch, antihistamines</b> (5-HT3 antagonists do not work). <b>Diabetic gastroparesis: metoclopramide.</b> <b>Pregnancy: pyridoxine ± doxylamine.</b></div></div>
+<div class="subbucket" id="ph-emesis-abx2"><h3>Antiemetic classes</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Ondansetron</b> (5-HT3 antagonists)</span><span class="dz-ids">Dolasetron, granisetron, <b>palonosetron (t½ ~40 h)</b>. Acute CINV, postoperative (PONV), radiation. <b>QT prolongation</b> (dolasetron; not palonosetron), constipation, headache; <b>serotonin syndrome</b> with SSRIs/SNRIs. Poor for motion sickness.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Aprepitant</b> (NK1 antagonist)</span><span class="dz-ids">Fosaprepitant IV prodrug. Blocks <b>substance P</b>; <b>acute AND delayed CINV</b>; always with 5-HT3 + steroid. <b>CYP3A4 moderate inhibitor/inducer</b>; <b>↓ INR with warfarin</b>. Fatigue, diarrhea.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Metoclopramide</b></span><span class="dz-ids"><b>D2 antagonist + 5-HT4 agonist</b> (high dose 5-HT3 antagonist). <b>First-line diabetic gastroparesis</b>; CINV rescue. <b>Extrapyramidal symptoms/tardive dyskinesia</b>, hyperprolactinemia, restlessness.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Prochlorperazine</b> (phenothiazine)</span><span class="dz-ids">Blocks D2 + muscarinic + H1: "general purpose"; low-risk CINV, motion sickness. Sedation, hypotension, extrapyramidal.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Diphenhydramine</b> / <b class="rd">promethazine</b></span><span class="dz-ids"><b>H1 antihistamines</b> (+ anticholinergic): motion sickness, PONV, vertigo; <b>meclizine</b> daily, least sedating. Sedation, dry mouth, urinary retention.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Scopolamine</b></span><span class="dz-ids">Muscarinic antagonist; <b>transdermal patch 1.5 mg every 3 days</b>; best for motion sickness. Dry mouth, visual disturbance, drowsiness.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Dronabinol</b></span><span class="dz-ids"><b>CB1 agonist (THC)</b>; CINV refractory; appetite. Euphoria, hallucinations, tachycardia, orthostasis.</span></div>
+<div class="dz-card"><span class="dz-name">Dexamethasone, lorazepam, olanzapine, droperidol</span><span class="dz-ids">Dexamethasone boosts 5-HT3 efficacy; <b>lorazepam/alprazolam for anticipatory CINV</b>; olanzapine added for high-risk CINV; droperidol (QT, sedation) reserved.</span></div>
+</div></div>
+<div class="subbucket" id="ph-emesis-regimen"><h3>By indication</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">CINV timing</span><span class="dz-ids"><b>Acute</b> &lt;24 h (serotonin + substance P); <b>delayed</b> &gt;24 h, peaks 48-72 h (substance P → NK1); <b>anticipatory</b> (conditioned; lorazepam); <b>breakthrough</b> (add a different class).</span></div>
+<div class="dz-card"><span class="dz-name">CINV risk tiers</span><span class="dz-ids"><b>High (&gt;90%)</b>: 5-HT3 + NK1 + dexamethasone + olanzapine. <b>Moderate</b>: 5-HT3 + dexamethasone ± NK1. <b>Low</b>: single agent. Combos take the <b>most emetogenic</b> agent.</span></div>
+<div class="dz-card"><span class="dz-name">PONV</span><span class="dz-ids">Prophylaxis only for moderate-high risk: <b>5-HT3 + dexamethasone</b>; rescue from a different class.</span></div>
+<div class="dz-card"><span class="dz-name">Motion sickness / vertigo</span><span class="dz-ids"><b>Scopolamine patch</b>, dimenhydrinate/promethazine, meclizine. <b>5-HT3 antagonists ineffective.</b></span></div>
+<div class="dz-card"><span class="dz-name">Pregnancy</span><span class="dz-ids">First-line <b>pyridoxine (B6) ± doxylamine</b>; then dimenhydrinate/meclizine; ondansetron if needed; hyperemesis: IV fluids + thiamine.</span></div>
+</div></div>
+<div class="subbucket" id="ph-emesis-pro"><h3>Prokinetics</h3><p class="sub-note">Gastric hypomotility (diabetic gastroparesis)</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Metoclopramide</b> (prokinetic)</span><span class="dz-ids">↑ gastric emptying, esophageal peristalsis, LES pressure; <b>no effect on small bowel/colon</b>. Take before meals and at bedtime. <b>Tardive dyskinesia (children, young adults, high dose).</b></span></div>
+<div class="dz-card"><span class="dz-name">Erythromycin</span><span class="dz-ids"><b>Motilin agonist</b>; short-term only; <b>tachyphylaxis</b>, cramping, dumping, resistance.</span></div>
+<div class="dz-card"><span class="dz-name">Cisapride, tegaserod, prucalopride</span><span class="dz-ids">5-HT4 agonists; cisapride <b>QT arrhythmias</b>; restricted.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c4" id="ph-diar"><div class="bucket-head"><span class="tag">Bucket 4</span><h2>Antidiarrheals and Laxatives</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b><b>Antidiarrheals</b> slow motility or fluid secretion; <b>laxatives</b> hold water in the stool (bulk, osmotic), soften it (surfactants), or stimulate the gut (stimulants, secretagogues). Contraindications are the exam: <b>never an antimotility drug with bloody diarrhea, fever, IBD, or C. difficile.</b></div><div class="hy-box"><b class="hy-label">High yield</b><b>Loperamide</b> does not cross the blood-brain barrier; <b>diphenoxylate</b> is Schedule V with <b>atropine</b>. <b>Octreotide</b> for carcinoid/VIPoma. <b>Lactulose</b> for hepatic encephalopathy. <b>PEG</b> is isotonic (bowel prep). <b>Sodium phosphate</b> → acute renal failure. <b>Methylnaltrexone</b> for opioid constipation (not in obstruction).</div></div>
+<div class="subbucket" id="ph-diar-antid"><h3>Antidiarrheals</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Loperamide</b></span><span class="dz-ids"><b>Peripheral μ-opioid</b> agonist; ↑ transit time, ↑ water absorption; <b>no CNS effects or addiction potential</b>; OTC. <b>Contraindicated</b>: UC/active IBD (toxic megacolon), C. difficile, dysentery, bloody diarrhea, fever. Stop if no response in 48 h.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Diphenoxylate</b> + atropine (Lomotil)</span><span class="dz-ids">Meperidine-related, <b>Schedule V</b>; atropine discourages abuse; CNS effects/dependence at high dose.</span></div>
+<div class="dz-card"><span class="dz-name">Octreotide</span><span class="dz-ids"><b>Somatostatin analog</b>: ↓ fluid, hormones (VIP, serotonin, gastrin). <b>Carcinoid, VIPoma, dumping, short bowel.</b> <b>Gallstones/sludge</b>, steatorrhea, hypo/hyperglycemia.</span></div>
+<div class="dz-card"><span class="dz-name">Bismuth subsalicylate</span><span class="dz-ids">Mucosal protective, antimicrobial; darkens stool/tongue; <b>salicylate</b> absorbed (toxicity at the large doses needed for traveler diarrhea).</span></div>
+</div></div>
+<div class="subbucket" id="ph-diar-lax"><h3>Laxatives</h3><p class="sub-note">Class → mechanism → catch</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Psyllium</b> (bulk-forming)</span><span class="dz-ids">Hydrophilic colloid → bulky gel; <b>take with fluid</b>; first-line prevention; 1-3 days; bloating.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Docusate</b></span><span class="dz-ids">Surfactant softener; <b>prevents</b> straining; does not treat existing constipation.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Lactulose</b> / <b class="rd">magnesium hydroxide</b> (osmotic)</span><span class="dz-ids">Nonabsorbed → retain water. <b>Lactulose → hepatic encephalopathy</b> (acidifies colon, traps ammonia as ammonium; goal 2-3 soft stools). <b>Mg: hypermagnesemia in renal failure.</b></span></div>
+<div class="dz-card"><span class="dz-name">Saline high-dose</span><span class="dz-ids">Magnesium citrate; <b>sodium phosphate</b> (hyperphosphatemia, hypocalcemia, <b>acute renal failure</b>; avoid in elderly/renal/cardiac).</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">PEG-electrolyte</b></span><span class="dz-ids"><b>Isotonic</b>, no net electrolyte shifts; colonoscopy prep; PEG 3350 for constipation; no cramps/flatus.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Senna</b> / <b class="rd">bisacodyl</b> (stimulants)</span><span class="dz-ids">Stimulate enteric nervous system; <b>6-12 h oral</b>, bisacodyl suppository 30-60 min; cramping; use intermittently.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Methylnaltrexone</b></span><span class="dz-ids"><b>Peripheral μ antagonist</b>; preserves analgesia; <b>opioid-induced constipation</b>; <b>contraindicated in GI obstruction</b>. Alvimopan: postoperative ileus.</span></div>
+<div class="dz-card"><span class="dz-name">Lubiprostone / linaclotide</span><span class="dz-ids"><b>ClC-2 activator</b> (nausea) / <b>guanylate cyclase-C agonist ↑ cGMP</b> (diarrhea; <b>not under 18</b>). Chronic constipation, IBS-C.</span></div>
+<div class="dz-card"><span class="dz-name">Mineral oil</span><span class="dz-ids">Lubricant: fecal impaction; <b>lipid pneumonitis</b>; blocks fat-soluble vitamins.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c5" id="ph-abx"><div class="bucket-head"><span class="tag">Bucket 5</span><h2>Antibiotics for Infectious Diarrhea</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Most infectious diarrhea is viral and self-limited, so <b>oral rehydration is the treatment</b> and antibiotics are the exception. Treat when <b>severe, inflammatory, or high risk</b>; <b>withhold</b> for <b>STEC</b> (hemolytic uremic syndrome) and non-typhoidal <b>Salmonella</b> in healthy hosts.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Oral rehydration solution (ORS) uses glucose-coupled sodium transport</b>; juice, soda and Gatorade have too much glucose. <b>Azithromycin</b> replaces fluoroquinolones for febrile/Southeast Asian traveler diarrhea. <b>C. difficile → fidaxomicin (preferred) or oral vancomycin; metronidazole last.</b> <b>Giardia → tinidazole.</b> Alcohol + nitroimidazole = disulfiram-like reaction.</div></div>
+<div class="subbucket" id="ph-abx-when"><h3>Treat or withhold</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Treat</span><span class="dz-ids"><b>Severe</b> (fever ≥38.5 °C, hypovolemia, ≥6 stools/day, severe pain), <b>inflammatory</b> (blood, mucus, fever), <b>high-risk hosts</b> (age ≥70, immunocompromised, IBD, pregnancy). Empiric: <b>azithromycin</b> or fluoroquinolone.</span></div>
+<div class="dz-card"><span class="dz-name">Withhold</span><span class="dz-ids">Acute <b>non-bloody</b> diarrhea; <b>STEC/EHEC</b> (bloody, little fever; antibiotics ↑ toxin release and HUS); <b>non-typhoidal Salmonella</b> in healthy hosts (prolongs carriage; exception: immunocompromised).</span></div>
+<div class="dz-card"><span class="dz-name">ORS (WHO)</span><span class="dz-ids"><b>200-310 mOsm/L; glucose &lt;20 g/L, equimolar with Na (60-90 mEq/L)</b>; K 15-25; Cl 50-80; citrate 8-12. ORT ~94-97% effective, <b>thirst limits overhydration</b>.</span></div>
+</div></div>
+<div class="subbucket" id="ph-abx-bypath"><h3>By pathogen</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Shigellosis</span><span class="dz-ids">Shortens illness ~2 days, ↓ shedding, <b>no ↑ HUS</b>. Treat immunocompromised, severe, food handlers/childcare. Fluoroquinolone, azithromycin, ceftriaxone/cefixime, TMP-SMX, ampicillin; carbapenem if severe. <b>Avoid antimotility drugs.</b></span></div>
+<div class="dz-card"><span class="dz-name">Traveler diarrhea</span><span class="dz-ids">Mild: loperamide/bismuth. Severe, fever or blood: <b>azithromycin</b> (3 days) or <b>rifaximin</b> (noninvasive, ≥12 y). FQ limited by resistance; <b>quinolone-resistant Campylobacter in South Asia</b>; not for children/pregnancy. <b>No prophylactic antibiotics.</b></span></div>
+<div class="dz-card"><span class="dz-name">Campylobacter</span><span class="dz-ids"><b>Azithromycin</b> (erythromycin if started within 4 days).</span></div>
+<div class="dz-card"><span class="dz-name">Giardia / persistent (&gt;7-10 days)</span><span class="dz-ids"><b>Tinidazole</b> (&gt;90%, single dose) &gt; nitazoxanide, metronidazole. <b>Cryptosporidium</b>: nitazoxanide; in AIDS restore immunity with antiretrovirals.</span></div>
+<div class="dz-card"><span class="dz-name">C. difficile</span><span class="dz-ids">Stop the inciting antibiotic; contact precautions; <b>soap and water</b> (spores resist alcohol). Severity: WBC &gt;15,000 or Cr ≥1.5 = severe. <b>Fidaxomicin (lower recurrence) or oral vancomycin</b>, ~10 days; metronidazole only if neither is available. Do not treat asymptomatic positives; no test of cure. Risk antibiotics: <b>clindamycin, ampicillin, cephalosporins, fluoroquinolones</b>; PPIs.</span></div>
+</div></div>
+<div class="subbucket" id="ph-abx-drugs"><h3>Red-font drug cards</h3><p class="sub-note">Mechanism, use, adverse effects</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name"><b class="rd">Ciprofloxacin</b></span><span class="dz-ids"><b>DNA gyrase and topoisomerase IV</b> (concentration-dependent bactericidal). Gram-negatives (E. coli, Salmonella, Shigella, Campylobacter). <b>Achilles tendon rupture</b>, CNS effects, GI distress, photosensitivity; <b>contraindicated in children</b>.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Azithromycin</b></span><span class="dz-ids"><b>50S ribosome, blocks translocation</b> (bacteriostatic). <b>QT prolongation</b>, epigastric distress, hepatotoxicity, CYP3A4 inhibition.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Metronidazole</b></span><span class="dz-ids"><b>Nitro radical anions damage DNA</b>; anaerobes, C. difficile, H. pylori, amebiasis, giardiasis. <b>Disulfiram-like reaction</b> (no alcohol during and 3 days after), metallic taste.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Tinidazole</b></span><span class="dz-ids">Nitroimidazole (same mechanism); <b>drug of choice for giardiasis</b>; also E. histolytica tissue infection; same ADRs, fewer than metronidazole.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Fidaxomicin</b></span><span class="dz-ids"><b>RNA polymerase inhibitor</b>, bactericidal, <b>minimal systemic absorption</b>; <b>C. difficile</b>. Nausea, abdominal pain; hypersensitivity.</span></div>
+<div class="dz-card"><span class="dz-name"><b class="rd">Vancomycin</b></span><span class="dz-ids"><b>Binds D-Ala-D-Ala, blocks transglycosylation</b> (no enzyme needed, unlike β-lactams). <b>Oral not absorbed → C. difficile.</b> IV: infusion reaction (histamine), <b>oto- and nephrotoxicity</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Rifaximin, TMP-SMX</span><span class="dz-ids">Rifaximin: non-absorbed <b>RNA polymerase</b> inhibitor (traveler diarrhea, hepatic encephalopathy). TMP-SMX: <b>DHPS + DHFR</b> sequential folate block (rash, Stevens-Johnson).</span></div>
+<div class="dz-card"><span class="dz-name">Other antiprotozoals</span><span class="dz-ids">Nitazoxanide (<b>PFOR</b> inhibitor, Cryptosporidium); <b>paromomycin</b> (30S, luminal amebicide); iodoquinol (luminal adjunct); albendazole (microtubules, helminths).</span></div>
+</div></div>
+</div></section>
+<section class="bucket c9" id="ph-table"><div class="bucket-head"><span class="tag">Final</span><h2>High-Yield Summary Table</h2></div><div class="bucket-body"><table class="master-table"><thead><tr><th>Drug / situation</th><th>Mechanism or choice</th><th>Must-know point</th></tr></thead><tbody>
+<tr><td><b class="rd">Sulfasalazine</b> / <b class="rd">olsalazine</b> / mesalamine</td><td>5-ASA azo prodrugs; coated mesalamine</td><td>UC first line; sulfa toxicity, folate, ↓ sperm; NSAIDs contraindicated</td></tr>
+<tr><td><b class="rd">Budesonide</b></td><td>High-affinity steroid, first-pass</td><td>Crohn ileitis; few systemic effects</td></tr>
+<tr><td><b class="rd">Azathioprine</b></td><td>6-thioguanine nucleotides</td><td>17-week onset; TPMT; allopurinol → 25%</td></tr>
+<tr><td>Methotrexate / cyclosporine</td><td>DHFR / calcineurin</td><td>Folate and stomatitis / nephrotoxicity, severe UC bridge</td></tr>
+<tr><td><b class="rd">Infliximab</b></td><td>Anti-TNF-α</td><td>Screen for TB; infections; lymphoma</td></tr>
+<tr><td><b class="rd">Vedolizumab</b> vs natalizumab</td><td>α4β7 (gut) vs α4 (gut + CNS)</td><td>PML with natalizumab</td></tr>
+<tr><td>Tofacitinib / ozanimod</td><td>JAK / S1P modulator</td><td>Boxed warning / EKG, macular edema</td></tr>
+<tr><td><b class="rd">Alosetron</b> / <b class="rd">lubiprostone</b></td><td>5-HT3 antagonist / ClC-2 activator</td><td>Ischemic colitis, constipation / nausea</td></tr>
+<tr><td><b class="rd">Ondansetron</b></td><td>5-HT3 antagonist</td><td>QT prolongation; acute CINV; not motion sickness</td></tr>
+<tr><td><b class="rd">Aprepitant</b></td><td>NK1 antagonist</td><td>Delayed CINV; CYP3A4; ↓ INR with warfarin</td></tr>
+<tr><td><b class="rd">Metoclopramide</b></td><td>D2 antagonist, 5-HT4 agonist</td><td>Gastroparesis; tardive dyskinesia</td></tr>
+<tr><td><b class="rd">Scopolamine</b></td><td>Muscarinic antagonist patch</td><td>Motion sickness; anticholinergic</td></tr>
+<tr><td><b class="rd">Loperamide</b></td><td>Peripheral μ agonist</td><td>No bloody diarrhea, fever, IBD, C. difficile</td></tr>
+<tr><td><b class="rd">Lactulose</b> / <b class="rd">PEG</b> / <b class="rd">senna</b></td><td>Osmotic / isotonic osmotic / stimulant</td><td>Hepatic encephalopathy / colonoscopy prep / cramping</td></tr>
+<tr><td><b class="rd">Methylnaltrexone</b></td><td>Peripheral μ antagonist</td><td>Opioid constipation; not in obstruction</td></tr>
+<tr><td><b class="rd">Ciprofloxacin</b></td><td>Gyrase and topoisomerase IV</td><td>Tendon rupture; avoid in children</td></tr>
+<tr><td><b class="rd">Azithromycin</b></td><td>50S, translocation</td><td>QT prolongation; first line febrile traveler diarrhea</td></tr>
+<tr><td><b class="rd">Metronidazole</b> / <b class="rd">tinidazole</b></td><td>Nitro radicals damage DNA</td><td>Disulfiram-like reaction; tinidazole for Giardia</td></tr>
+<tr><td><b class="rd">Fidaxomicin</b> / <b class="rd">vancomycin</b></td><td>RNA polymerase / D-Ala-D-Ala</td><td>Oral C. difficile therapy; IV vancomycin oto/nephrotoxicity</td></tr>
+<tr><td>STEC (bloody, no fever)</td><td>No antibiotics</td><td>HUS risk</td></tr>
+<tr><td>ORS</td><td>Glucose-sodium cotransport</td><td>Not juice, soda or Gatorade</td></tr>
+</tbody></table></div></section>
+<section class="bucket c1" id="ph-gloss"><div class="bucket-head"><span class="tag">Reference</span><h2>Abbreviations</h2></div><div class="bucket-body"><div class="gloss"><div><b>5-ASA</b> — 5-aminosalicylic acid</div><div><b>5-HT</b> — serotonin</div><div><b>CD / UC</b> — Crohn disease / ulcerative colitis</div><div><b>CFTR / ClC-2</b> — cystic fibrosis transmembrane regulator / chloride channel 2</div><div><b>CINV</b> — chemotherapy-induced nausea and vomiting</div><div><b>CTZ</b> — chemoreceptor trigger zone</div><div><b>DHFR / DHPS</b> — dihydrofolate reductase / dihydropteroate synthase</div><div><b>FMT</b> — fecal microbiota transplant</div><div><b>HGPRT</b> — hypoxanthine-guanine phosphoribosyltransferase</div><div><b>HPA</b> — hypothalamic-pituitary-adrenal</div><div><b>HUS</b> — hemolytic uremic syndrome</div><div><b>IBS-D / IBS-C</b> — irritable bowel syndrome, diarrhea / constipation predominant</div><div><b>JAK</b> — Janus kinase</div><div><b>MAdCAM-1</b> — mucosal addressin cell adhesion molecule-1</div><div><b>NK1</b> — neurokinin-1</div><div><b>ORS / ORT</b> — oral rehydration solution / therapy</div><div><b>PEG</b> — polyethylene glycol</div><div><b>PML</b> — progressive multifocal leukoencephalopathy</div><div><b>PONV</b> — postoperative nausea and vomiting</div><div><b>QT</b> — electrocardiographic QT interval</div><div><b>S1P</b> — sphingosine-1-phosphate</div><div><b>STEC / EHEC</b> — Shiga toxin-producing / enterohemorrhagic E. coli</div><div><b>TPMT</b> — thiopurine methyltransferase</div><div><b>XO</b> — xanthine oxidase</div></div></div></section>
+</section>
+<section class="panel" id="panel-pa" data-tab="pa">
+<div class="panel-intro"><h2 class="panel-title">Pathology Bucket Sheet</h2><p>IBS and IBD · congenital, vascular and diverticular disease · malabsorption and infection · polyps, tumors and colorectal cancer</p><p class="src">Dr. McCuen: Inflammatory Bowel Disease, Intestinal Pathology, Intestinal Tumors</p></div>
+<nav class="toc"><h2>Jump to a bucket</h2><div class="toc-row"><a href="#pa-ibd">1. Inflammatory Bowel Disease and Colitides</a><a href="#pa-struct">2. Congenital, Obstructive, Vascular and Diverticular Disease</a><a href="#pa-mal">3. Malabsorption, Infection and Peritoneal Disease</a><a href="#pa-tum">4. Polyps and Tumors of the Intestine</a><a href="#pa-crc">5. Hereditary Syndromes and Colorectal Cancer</a><a href="#pa-table">Summary table</a><a href="#pa-gloss">Abbreviations</a></div></nav>
+<section class="bucket c1" id="pa-ibd"><div class="bucket-head"><span class="tag">Bucket 1</span><h2>Inflammatory Bowel Disease and Colitides</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Chronic, relapsing inflammation from a dysregulated mucosal immune response to gut flora in genetically susceptible hosts (<b>NOD2/CARD15</b> in Crohn disease). Ask: <b>how deep (mucosa vs transmural), how continuous (skip vs diffuse), and where (ileum vs rectum)?</b></div><div class="hy-box"><b class="hy-label">High yield</b><b>Crohn disease (CD)</b>: skip lesions, transmural, <b>noncaseating granulomas</b>, cobblestone, creeping fat, strictures, fistulas, ileum. <b>Ulcerative colitis (UC)</b>: continuous from the rectum, mucosal/submucosal, crypt abscesses, pseudopolyps, toxic megacolon, <b>p-ANCA</b>, <b>primary sclerosing cholangitis</b>, colon cancer risk.</div></div>
+<div class="subbucket" id="pa-ibd-cdu"><h3>Crohn disease vs ulcerative colitis</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Crohn disease</span><span class="dz-ids"><b>Anywhere mouth to anus</b>, terminal ileum most. <b>Skip lesions</b>, <b>transmural</b> inflammation with lymphoid aggregates, <b>noncaseating granulomas</b> (~35%), <b>creeping fat</b>, string sign, linear ulcers + edema = <b>cobblestone</b>, <b>fissures/fistulas</b>, strictures, perianal disease. <b>ASCA+</b>; smoking worsens. Complications: <b>malabsorption (B12, bile salts), gallstones, oxalate kidney stones</b>, fistula, obstruction, cancer.</span></div>
+<div class="dz-card"><span class="dz-name">Ulcerative colitis</span><span class="dz-ids"><b>Rectum always</b>, continuous proximally to cecum (<b>backwash ileitis</b>), limited to <b>mucosa and submucosa</b>. Friable, ulcerated mucosa, <b>pseudopolyps</b>, <b>crypt abscesses</b>, crypt distortion, <b>no granulomas</b>, no fistulas. <b>p-ANCA+</b>; smoking is protective. <b>Toxic megacolon</b>, perforation, <b>dysplasia/carcinoma</b> (extent × duration), <b>primary sclerosing cholangitis</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Extraintestinal</span><span class="dz-ids">Uveitis, <b>ankylosing spondylitis/sacroiliitis</b>, migratory polyarthritis, <b>erythema nodosum, pyoderma gangrenosum</b>, primary sclerosing cholangitis (more UC), pericholangitis.</span></div>
+</div></div>
+<div class="subbucket" id="pa-ibd-coli"><h3>Other colitides</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Microscopic colitis</span><span class="dz-ids">Watery diarrhea in <b>middle-aged women</b>, <b>normal colonoscopy</b>. <b>Collagenous</b> (subepithelial collagen band) vs <b>lymphocytic</b> (intraepithelial lymphocytes). Linked to NSAIDs, PPIs.</span></div>
+<div class="dz-card"><span class="dz-name">Pseudomembranous colitis</span><span class="dz-ids"><b>C. difficile</b> toxins after antibiotics; <b>volcano/summit</b> exudate of neutrophils and fibrin on mucosa.</span></div>
+<div class="dz-card"><span class="dz-name">Ischemic colitis</span><span class="dz-ids">Watershed (<b>splenic flexure</b>); mucosal hemorrhage, <b>ghost crypts</b>, pseudomembranes; elderly with atherosclerosis or low flow.</span></div>
+<div class="dz-card"><span class="dz-name">IBS (functional)</span><span class="dz-ids"><b>No morphologic lesion</b>; abdominal pain with altered bowel habits; stress-related; diagnosis of exclusion.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c2" id="pa-struct"><div class="bucket-head"><span class="tag">Bucket 2</span><h2>Congenital, Obstructive, Vascular and Diverticular Disease</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Gut wall defects and flow problems: <b>failed development</b>, <b>mechanical obstruction</b>, <b>perfusion failure</b>, or <b>weak points in the muscularis</b>. Ask: *is it born, blocked, starved of blood, or herniated?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>Hirschsprung disease</b> = absent ganglion cells (<b>RET</b>), aganglionic segment narrow, proximal dilated. <b>Meckel</b> = rule of 2s, <b>vitelline duct</b>. <b>Intussusception</b>, <b>volvulus</b>, adhesions, hernias. <b>Ischemic bowel</b>: mesenteric thrombosis/embolus, <b>watershed</b>. <b>Diverticulosis</b>: sigmoid, low fiber, <b>no muscularis in outpouching (false diverticula)</b>. <b>Angiodysplasia</b> = right colon bleeding in older adults.</div></div>
+<div class="subbucket" id="pa-struct-cong"><h3>Congenital</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Hirschsprung disease</span><span class="dz-ids">Failure of neural crest migration (<b>RET</b>; Down syndrome); <b>absent Meissner and Auerbach plexuses</b>; rectum involved, <b>delayed meconium</b>, <b>toxic megacolon/enterocolitis</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Meckel diverticulum</span><span class="dz-ids"><b>True</b> diverticulum (all layers), <b>2 feet from ileocecal valve, 2 inches, 2% of people</b>; may contain <b>ectopic gastric or pancreatic tissue</b> → ulcer and <b>painless bleeding</b> or appendicitis mimic.</span></div>
+<div class="dz-card"><span class="dz-name">Atresia / stenosis, malrotation, omphalocele, gastroschisis</span><span class="dz-ids">Failed recanalization (<b>duodenal atresia</b>: <b>double-bubble</b>, Down syndrome); midgut malrotation → <b>volvulus</b>; omphalocele has a sac, gastroschisis does not.</span></div>
+</div></div>
+<div class="subbucket" id="pa-struct-obs"><h3>Obstruction and ischemia</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Mechanical obstruction</span><span class="dz-ids"><b>Adhesions</b> (most common), <b>hernias</b>, <b>volvulus</b> (sigmoid, cecum), <b>intussusception</b> (telescoping; lead point, infant ileocolic). Closed-loop → ischemia.</span></div>
+<div class="dz-card"><span class="dz-name">Ischemic bowel disease</span><span class="dz-ids">Arterial <b>thrombosis/embolism</b> (SMA), nonocclusive low flow, venous thrombosis. <b>Transmural infarct</b> vs mucosal; coagulative necrosis, <b>watershed zones</b> (splenic flexure, rectosigmoid) most vulnerable.</span></div>
+<div class="dz-card"><span class="dz-name">Angiodysplasia</span><span class="dz-ids">Dilated mucosal and submucosal vessels, <b>cecum/right colon</b>, elderly; bleeding; associated with aortic stenosis.</span></div>
+<div class="dz-card"><span class="dz-name">Hemorrhoids</span><span class="dz-ids">Dilated hemorrhoidal venous plexus; <b>portal hypertension and pregnancy</b>.</span></div>
+</div></div>
+<div class="subbucket" id="pa-struct-div"><h3>Diverticular disease</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Diverticulosis</span><span class="dz-ids"><b>Pulsion false diverticula</b> (mucosa + submucosa herniate through muscularis at vasa recta), <b>sigmoid</b>, <b>low fiber → high intraluminal pressure</b>; usually asymptomatic.</span></div>
+<div class="dz-card"><span class="dz-name">Diverticulitis</span><span class="dz-ids">Obstructed/inflamed diverticulum: <b>LLQ pain, fever</b>; complications <b>abscess, perforation, fistula (colovesical), stricture</b>.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c3" id="pa-mal"><div class="bucket-head"><span class="tag">Bucket 3</span><h2>Malabsorption, Infection and Peritoneal Disease</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>The villi absorb, the <b>crypts</b> repair. Loss of surface (<b>villous blunting</b>) or lumen defects cause malabsorption; infections invade or secrete. Ask: *what does the biopsy show, and which nutrient is missing?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>Celiac</b>: HLA-DQ2/DQ8, <b>tTG-IgA</b>, <b>villous atrophy + intraepithelial lymphocytes + crypt hyperplasia</b>, duodenum, T-cell lymphoma. <b>Whipple</b>: <b>PAS+ foamy macrophages</b> (*Tropheryma whipplei*). <b>Abetalipoproteinemia</b>: vacuolated enterocytes, acanthocytes. <b>Appendicitis</b>: neutrophils in the muscularis propria. <b>Peritonitis</b>.</div></div>
+<div class="subbucket" id="pa-mal-malp"><h3>Malabsorptive diseases</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Celiac disease</span><span class="dz-ids">Gluten/<b>gliadin</b> → <b>tTG deamidation</b> → T-cell attack; <b>HLA-DQ2/DQ8</b>. <b>Dermatitis herpetiformis</b>, ↑ risk of <b>enteropathy-associated T-cell lymphoma</b> and small bowel adenocarcinoma.</span></div>
+<div class="dz-card"><span class="dz-name">Tropical sprue</span><span class="dz-ids">Tropics, bacterial overgrowth; <b>villous blunting</b> across jejunum and ileum, <b>B12/folate deficiency</b>; responds to tetracycline.</span></div>
+<div class="dz-card"><span class="dz-name">Whipple disease</span><span class="dz-ids"><b>Foamy, PAS-positive macrophages</b> in lamina propria with <b>rod-shaped bacilli</b>; arthralgia, neurologic, cardiac, lymphadenopathy.</span></div>
+<div class="dz-card"><span class="dz-name">Lactase deficiency, abetalipoproteinemia, CVID, giardiasis, autoimmune enteropathy</span><span class="dz-ids"><b>Lactase</b>: normal histology. <b>Abetalipoproteinemia</b>: no chylomicrons, vacuolated enterocytes. <b>Giardia</b>: flask-shaped trophozoites, <b>IgA deficiency</b>.</span></div>
+</div></div>
+<div class="subbucket" id="pa-mal-inf"><h3>Infection and appendix</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Infectious enterocolitis</span><span class="dz-ids"><b>Viral</b> (rotavirus, norovirus): villous blunting; <b>bacterial</b>: Salmonella (Peyer patches, typhoid), Shigella, EHEC (hemorrhagic, HUS); <b>parasites</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Acute appendicitis</span><span class="dz-ids"><b>Luminal obstruction (fecalith, lymphoid hyperplasia)</b>; <b>neutrophils in the muscularis propria</b>; periumbilical → RLQ pain; perforation.</span></div>
+<div class="dz-card"><span class="dz-name">Peritonitis</span><span class="dz-ids">Bile, enzymes, bacteria; <b>bacterial (spontaneous in cirrhosis/ascites)</b>, chemical; <b>sclerosing</b>; adhesions after.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c4" id="pa-tum"><div class="bucket-head"><span class="tag">Bucket 4</span><h2>Polyps and Tumors of the Intestine</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Mucosal polyps are either <b>non-neoplastic (hyperplastic, hamartomatous, inflammatory)</b> or <b>neoplastic adenomas</b>. Adenomas progress to carcinoma over years via accumulated mutations. Ask: *what is the architecture (tubular vs villous), grade of dysplasia and size?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>Villous</b>, <b>large</b> and <b>high-grade</b> adenomas carry greatest cancer risk. <b>Hamartomatous</b>: Peutz-Jeghers (STK11), juvenile polyposis. <b>Small bowel</b> tumors rare: <b>carcinoid (serotonin; 5-HIAA)</b>, lymphoma, GIST. <b>Appendix</b>: carcinoid, <b>mucinous neoplasm → pseudomyxoma peritonei</b>. <b>Anal</b>: squamous (HPV).</div></div>
+<div class="subbucket" id="pa-tum-pol"><h3>Polyps</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Hyperplastic</span><span class="dz-ids">Left colon, small, <b>serrated (saw-tooth) glands</b>, benign; sessile serrated polyps (right colon, <b>BRAF</b>, MSI) are premalignant.</span></div>
+<div class="dz-card"><span class="dz-name">Adenomas</span><span class="dz-ids"><b>Tubular</b> (most common, pedunculated), <b>villous</b> (sessile, high risk), <b>tubulovillous</b>. Dysplasia + size &gt;1 cm → cancer risk; <b>removal by colonoscopy</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Hamartomatous</span><span class="dz-ids"><b>Peutz-Jeghers</b> (STK11/LKB1; mucocutaneous pigmentation, arborizing smooth muscle), <b>juvenile polyposis</b>, Cowden.</span></div>
+</div></div>
+<div class="subbucket" id="pa-tum-rare"><h3>Small bowel, appendix, anus and peritoneum</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Neuroendocrine (carcinoid)</span><span class="dz-ids">Ileum/appendix; <b>serotonin</b>; <b>carcinoid syndrome</b> (flushing, diarrhea, wheeze, right-heart valvular fibrosis) <b>only after liver metastasis</b>; urine <b>5-HIAA</b>; "salt-and-pepper" chromatin.</span></div>
+<div class="dz-card"><span class="dz-name">Lymphoma, GIST, adenocarcinoma</span><span class="dz-ids"><b>Enteropathy-associated T-cell lymphoma</b> (celiac), <b>MALT lymphoma</b>; <b>GIST</b> (KIT, interstitial cells of Cajal, imatinib); small bowel adenocarcinoma in Crohn/celiac.</span></div>
+<div class="dz-card"><span class="dz-name">Appendix and peritoneum</span><span class="dz-ids"><b>Mucinous neoplasm</b> rupture → <b>pseudomyxoma peritonei</b>; <b>mesothelioma</b> (asbestos); peritoneal carcinomatosis.</span></div>
+<div class="dz-card"><span class="dz-name">Anal canal</span><span class="dz-ids">Above the dentate line adenocarcinoma; <b>below, squamous cell carcinoma (HPV 16/18)</b>; HIV and MSM at risk.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c5" id="pa-crc"><div class="bucket-head"><span class="tag">Bucket 5</span><h2>Hereditary Syndromes and Colorectal Cancer</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Colorectal cancer arises by two routes: the <b>chromosomal instability (APC → KRAS → p53)</b> pathway and the <b>microsatellite instability (mismatch repair deficiency)</b> pathway. Ask: *which gene hit, which pathway, and which side of the colon?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>FAP</b> = <b>APC</b>, thousands of polyps, 100% cancer, <b>prophylactic colectomy</b>. <b>Lynch (HNPCC)</b> = mismatch repair (<b>MLH1, MSH2</b>), right-sided, <b>MSI</b>, endometrial cancer. <b>Left side</b>: obstruction, bleeding, napkin ring; <b>right side</b>: iron deficiency anemia, polypoid mass. <b>CEA</b> monitors recurrence. Stage (<b>TNM</b>) is the best prognosis.</div></div>
+<div class="subbucket" id="pa-crc-syn"><h3>Hereditary syndromes</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Familial adenomatous polyposis</span><span class="dz-ids"><b>APC</b> (5q21), autosomal dominant; <b>&gt;100 to thousands</b> of adenomas by teens; cancer by 30-40 if untreated. <b>Gardner</b> (osteomas, soft tissue), <b>Turcot</b> (brain tumors).</span></div>
+<div class="dz-card"><span class="dz-name">Lynch syndrome</span><span class="dz-ids"><b>Mismatch repair genes</b> (MLH1, MSH2, MSH6, PMS2); <b>proximal colon</b>, few polyps, <b>MSI-high</b>, endometrial/ovarian cancer, early age.</span></div>
+<div class="dz-card"><span class="dz-name">Peutz-Jeghers / juvenile polyposis</span><span class="dz-ids">Hamartomatous; ↑ GI and extraintestinal cancer risk (pancreas, breast).</span></div>
+</div></div>
+<div class="subbucket" id="pa-crc-crcp"><h3>Sporadic colorectal cancer</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">APC / β-catenin pathway (adenoma-carcinoma)</span><span class="dz-ids"><b>APC loss</b> → <b>KRAS</b> → <b>SMAD4/18q</b> → <b>p53</b> loss; ~80% of sporadic cases; chromosomal instability.</span></div>
+<div class="dz-card"><span class="dz-name">Microsatellite instability pathway</span><span class="dz-ids"><b>Mismatch repair</b> defect (MLH1 promoter methylation, <b>BRAF</b>), right colon, serrated route, mucinous, better prognosis.</span></div>
+<div class="dz-card"><span class="dz-name">Morphology and spread</span><span class="dz-ids"><b>Right</b>: exophytic, bleeding → anemia; <b>left</b>: annular, <b>napkin-ring</b>, obstruction. <b>Adenocarcinoma</b>; spread to <b>liver</b> via portal vein. <b>CEA</b> follow-up.</span></div>
+<div class="dz-card"><span class="dz-name">Risk factors</span><span class="dz-ids">Age, red/processed meat, low fiber, obesity, <b>UC/Crohn</b>, family history, smoking.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c9" id="pa-table"><div class="bucket-head"><span class="tag">Final</span><h2>High-Yield Summary Table</h2></div><div class="bucket-body"><table class="master-table"><thead><tr><th>If you see…</th><th>Think…</th><th>Key point</th></tr></thead><tbody>
+<tr><td>Skip lesions, granulomas, cobblestone, fistulas</td><td><b>Crohn disease</b></td><td>Transmural; terminal ileum; ASCA+; smoking worsens</td></tr>
+<tr><td>Continuous from rectum, crypt abscesses, pseudopolyps</td><td><b>Ulcerative colitis</b></td><td>p-ANCA+; PSC; cancer; toxic megacolon</td></tr>
+<tr><td>Watery diarrhea, normal colonoscopy, thickened collagen band</td><td><b>Microscopic colitis</b></td><td>Middle-aged women</td></tr>
+<tr><td>Splenic flexure, ghost crypts, elderly</td><td><b>Ischemic colitis</b></td><td>Watershed</td></tr>
+<tr><td>Neonate, no meconium, absent ganglion cells</td><td><b>Hirschsprung disease</b></td><td>RET; narrow distal segment</td></tr>
+<tr><td>Ileal pouch with ectopic gastric tissue, painless bleeding</td><td><b>Meckel diverticulum</b></td><td>Rule of 2s</td></tr>
+<tr><td>LLQ pain, outpouchings in sigmoid, low fiber</td><td><b>Diverticulitis</b></td><td>False diverticula</td></tr>
+<tr><td>Blunted villi, intraepithelial lymphocytes, tTG</td><td><b>Celiac disease</b></td><td>HLA-DQ2/DQ8; lymphoma risk</td></tr>
+<tr><td>PAS+ foamy macrophages</td><td><b>Whipple disease</b></td><td>Tropheryma whipplei</td></tr>
+<tr><td>Neutrophils in muscularis propria</td><td><b>Appendicitis</b></td><td>Fecalith</td></tr>
+<tr><td>Serotonin, 5-HIAA, flushing after liver mets</td><td><b>Carcinoid</b></td><td>Ileum/appendix</td></tr>
+<tr><td>Thousands of polyps, APC</td><td><b>FAP</b></td><td>Prophylactic colectomy</td></tr>
+<tr><td>Proximal cancer, MSI, endometrial cancer</td><td><b>Lynch syndrome</b></td><td>Mismatch repair</td></tr>
+<tr><td>Mucocutaneous pigmentation + hamartomas</td><td><b>Peutz-Jeghers</b></td><td>STK11</td></tr>
+<tr><td>Mucinous appendix tumor with jelly belly</td><td><b>Pseudomyxoma peritonei</b></td><td>Appendix origin</td></tr>
+<tr><td>Anal squamous carcinoma</td><td><b>HPV</b></td><td>Below dentate line</td></tr>
+</tbody></table></div></section>
+<section class="bucket c1" id="pa-gloss"><div class="bucket-head"><span class="tag">Reference</span><h2>Abbreviations</h2></div><div class="bucket-body"><div class="gloss"><div><b>5-HIAA</b> — 5-hydroxyindoleacetic acid</div><div><b>APC</b> — adenomatous polyposis coli</div><div><b>ASCA</b> — anti-Saccharomyces cerevisiae antibody</div><div><b>CD / UC</b> — Crohn disease / ulcerative colitis</div><div><b>CEA</b> — carcinoembryonic antigen</div><div><b>CVID</b> — common variable immunodeficiency</div><div><b>EHEC</b> — enterohemorrhagic E. coli</div><div><b>FAP</b> — familial adenomatous polyposis</div><div><b>GIST</b> — gastrointestinal stromal tumor</div><div><b>HLA</b> — human leukocyte antigen</div><div><b>HNPCC</b> — hereditary nonpolyposis colorectal cancer</div><div><b>HPV</b> — human papillomavirus</div><div><b>HUS</b> — hemolytic uremic syndrome</div><div><b>IBS</b> — irritable bowel syndrome</div><div><b>KIT</b> — tyrosine-protein kinase KIT</div><div><b>MALT</b> — mucosa-associated lymphoid tissue</div><div><b>MSI</b> — microsatellite instability</div><div><b>NOD2</b> — nucleotide-binding oligomerization domain 2</div><div><b>p-ANCA</b> — perinuclear anti-neutrophil cytoplasmic antibody</div><div><b>PAS</b> — periodic acid-Schiff</div><div><b>PSC</b> — primary sclerosing cholangitis</div><div><b>RET</b> — rearranged during transfection proto-oncogene</div><div><b>SMA</b> — superior mesenteric artery</div><div><b>TNM</b> — tumor, node, metastasis</div><div><b>tTG</b> — tissue transglutaminase</div></div></div></section>
+</section>
+<section class="panel" id="panel-cl" data-tab="cl">
+<div class="panel-intro"><h2 class="panel-title">Clinical Bucket Sheet</h2><p>Malabsorption and diarrhea work-up · IBD, diverticular and anorectal disease · infectious diarrhea · pediatric lower GI</p><p class="src">Dr. Reisburg (malabsorption), Dr. Coleman (IBD, diverticular, anorectal), Dr. Langevin (infectious diarrhea), Dr. Smith (pediatric lower GI)</p></div>
+<nav class="toc"><h2>Jump to a bucket</h2><div class="toc-row"><a href="#cl-diar">1. Diarrhea Work-Up and Malabsorption</a><a href="#cl-ibd">2. Inflammatory Bowel Disease: Diagnose and Treat</a><a href="#cl-div">3. Diverticular and Anorectal Disease</a><a href="#cl-inf">4. Infectious Diarrhea</a><a href="#cl-peds">5. Pediatric Lower GI</a><a href="#cl-table">Summary table</a><a href="#cl-gloss">Abbreviations</a></div></nav>
+<section class="bucket c1" id="cl-diar"><div class="bucket-head"><span class="tag">Bucket 1</span><h2>Diarrhea Work-Up and Malabsorption</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Three questions organize every chronic diarrhea: <b>Is there inflammation? Is there fat? Is it watery (osmotic vs secretory)?</b> Malabsorption fails at the <b>luminal</b> (enzyme, bile), <b>mucosal</b> (brush border) or <b>post-absorptive</b> (lymphatic) phase.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Big 6</b>: low albumin, calcium, cholesterol, carotene, iron + <b>prolonged PT</b>. <b>Sudan III</b> first; <b>72-hour fecal fat &gt;14 g/24 h</b> = gold standard. <b>Fecal elastase</b> = pancreas. <b>Osmotic gap = 290 − 2(Na + K)</b>: <b>&gt;100 osmotic, &lt;50 secretory</b>. <b>tTG-IgA</b> → duodenal biopsy.</div></div>
+<div class="subbucket" id="cl-diar-tests"><h3>Tests and what they answer</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Stool tests</span><span class="dz-ids"><b>Sudan III</b> (red globules; ~90%, needs ~100 g/day fat); <b>72-hour fecal fat</b> (&gt;14 g); <b>fecal elastase-1</b> (low = pancreatic insufficiency); <b>calprotectin/lactoferrin</b> (IBD vs IBS, infection).</span></div>
+<div class="dz-card"><span class="dz-name">Special tests</span><span class="dz-ids"><b>Hydrogen breath test</b> (SIBO; lactose 50 g, rise &gt;20 ppm in 90 min); <b>D-xylose</b> (mucosal absorption); <b>secretin test</b> (pancreas gold standard); <b>Schilling</b> (B12); <b>small bowel biopsy</b> (mucosal disease).</span></div>
+<div class="dz-card"><span class="dz-name">Osmotic vs secretory</span><span class="dz-ids"><b>Osmotic</b>: gap &gt;100, &lt;1 L/day, <b>stops with fasting</b>, lactase deficiency, laxatives. <b>Secretory</b>: gap &lt;50, &gt;1 L/day, <b>nocturnal</b>, continues fasting; bile acids, <b>carcinoid</b>, VIPoma, infection.</span></div>
+</div></div>
+<div class="subbucket" id="cl-diar-dis"><h3>Diseases by phase</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Luminal</span><span class="dz-ids"><b>Chronic pancreatitis/cystic fibrosis</b> (low lipase), <b>Zollinger-Ellison</b> (acid denatures lipase), <b>bile salt deficiency</b> (ileal resection &gt;100 cm, cholestyramine, liver disease), <b>SIBO</b> (deconjugates bile).</span></div>
+<div class="dz-card"><span class="dz-name">Mucosal</span><span class="dz-ids"><b>Celiac</b> (tTG-IgA, biopsy, gluten-free diet, <b>dermatitis herpetiformis</b>); <b>tropical sprue</b> (tetracycline + folate + B12); <b>Whipple</b> (arthralgia, CNS, cardiac); lactase deficiency (2-week lactose-free diet).</span></div>
+<div class="dz-card"><span class="dz-name">Lymphatic / post-absorptive</span><span class="dz-ids"><b>Intestinal lymphangiectasia</b>, lymphoma, TB, heart failure.</span></div>
+<div class="dz-card"><span class="dz-name">Other presentations</span><span class="dz-ids"><b>Carcinoid</b> (flushing, wheeze, secretory diarrhea, mid-ileal mass, 5-HIAA); <b>dumping syndrome</b> after gastric surgery (early: fluid shift; late: hypoglycemia); <b>IBS</b> (Rome IV; Bristol chart; red flags exclude).</span></div>
+</div></div>
+<div class="subbucket" id="cl-diar-b12"><h3>Classic clinical clues</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Ileal disease or resection</span><span class="dz-ids"><b>B12 malabsorption</b> → macrocytic anemia + neurologic symptoms; bile acid diarrhea → cholestyramine.</span></div>
+<div class="dz-card"><span class="dz-name">Macrocytic anemia + alcohol + steatorrhea</span><span class="dz-ids">Chronic pancreatitis/cirrhosis; low albumin, <b>hypocalcemia, prolonged PT</b> (vitamin K).</span></div>
+</div></div>
+</div></section>
+<section class="bucket c2" id="cl-ibd"><div class="bucket-head"><span class="tag">Bucket 2</span><h2>Inflammatory Bowel Disease: Diagnose and Treat</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Crohn disease (CD) and ulcerative colitis (UC) are separated by <b>location, continuity, depth and serology</b>; treatment is chosen by <b>location, severity and risk of progression</b>.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Crohn</b>: RLQ pain, oral ulcers, erythema nodosum, <b>ASCA+</b>, skip lesions, fistulas; surgery only for <b>complications</b>. <b>UC</b>: bloody diarrhea, tenesmus, <b>p-ANCA+</b>, continuous from rectum; <b>proctitis → rectal mesalamine</b>; severe → admit IV steroids. <b>Toxic megacolon</b>: colon &gt;12 cm; <b>no barium enema</b>.</div></div>
+<div class="subbucket" id="cl-ibd-dx"><h3>Diagnosis</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Crohn disease</span><span class="dz-ids">Smoker, RLQ pain, diarrhea, fatigue, weight loss, aphthous ulcers, <b>erythema nodosum</b>, <b>perianal disease</b>. <b>Colonoscopy</b> with <b>cobblestone ileal mucosa</b>, <b>MR enterography</b> skip areas; fecal calprotectin; ASCA, ESR/CRP.</span></div>
+<div class="dz-card"><span class="dz-name">Ulcerative colitis</span><span class="dz-ids">Bloody diarrhea, <b>tenesmus</b>, urgency, arthropathy. Colonoscopy: friable mucosa, <b>continuous from rectum</b>, loss of vascular markings, pseudopolyps, <b>sharp cutoff</b>; <b>p-ANCA+</b>, ASCA−.</span></div>
+<div class="dz-card"><span class="dz-name">Crohn-only features</span><span class="dz-ids"><b>Oral ulcers, bone disease, B12 deficiency, fistulas, strictures, perianal disease</b> (small bowel involvement).</span></div>
+<div class="dz-card"><span class="dz-name">IBS vs IBD</span><span class="dz-ids">IBS: no inflammation, normal labs, mucus, pain relieved by defecation; treat symptoms (loperamide, dicyclomine, TCAs, fiber, stress).</span></div>
+</div></div>
+<div class="subbucket" id="cl-ibd-rx"><h3>Treatment and complications</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Severity (UC)</span><span class="dz-ids"><b>Mild</b> &lt;4 stools/day; <b>moderate</b> &gt;4 bloody; <b>severe</b> ≥6 bloody + toxicity (temp ≥37.5 °C, HR ≥90, Hb &lt;10.5, ESR ≥30).</span></div>
+<div class="dz-card"><span class="dz-name">Treatment ladders</span><span class="dz-ids"><b>UC</b>: 5-ASA → oral steroids/azathioprine/anti-TNF → IV steroids, cyclosporine → <b>colectomy</b>. <b>CD</b>: budesonide/steroids, immunomodulator, <b>anti-TNF</b> (fistulas); NPO/TPN for severe.</span></div>
+<div class="dz-card"><span class="dz-name">Surgery</span><span class="dz-ids"><b>UC</b>: emergent (megacolon, perforation, hemorrhage), elective (dysplasia, cancer, &gt;10 y); <b>proctocolectomy</b> with <b>ileal pouch-anal anastomosis</b> or ileostomy. <b>CD</b>: only obstruction, perforation, abscess; recurrence, <b>short bowel</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Surveillance</span><span class="dz-ids">Cancer risk with <b>pancolitis and &gt;8-10 years</b>; surveillance colonoscopy.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c3" id="cl-div"><div class="bucket-head"><span class="tag">Bucket 3</span><h2>Diverticular and Anorectal Disease</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Outpouchings form where <b>vasa recta pierce the muscularis</b> in the sigmoid; anorectal disease follows <b>anatomy</b>: <b>dentate line</b>, internal sphincter, anal crypts and glands. Ask: *is it pain, painless bleeding, a collection, or a tract?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>Diverticulitis</b>: LLQ pain, fever, leukocytosis; CT; uncomplicated → liquid diet ± antibiotics, <b>colonoscopy at 6 weeks</b>; abscess → drain. <b>Fissure</b>: pain with defecation. <b>Internal hemorrhoid</b>: painless bright red blood. <b>Abscess</b>: I&amp;D. <b>Fistula</b>: fistulotomy (not in Crohn).</div></div>
+<div class="subbucket" id="cl-div-dv"><h3>Diverticulitis</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Presentation</span><span class="dz-ids">61-year-old, <b>LLQ pain, fever, anorexia, WBC 16,000</b>, CT with <b>pericolic stranding</b>; differential: perforation, cancer, ischemia, IBD, ureteral stone.</span></div>
+<div class="dz-card"><span class="dz-name">Management</span><span class="dz-ids"><b>Uncomplicated</b>: analgesia, liquids, reassess in 2-3 days; antibiotics emerging as optional. <b>Complicated</b>: IV fluids/antibiotics, NPO. <b>Abscess</b>: antibiotics ± percutaneous drainage (80%), else surgery. Surgery: perforation, obstruction, fistula, deterioration.</span></div>
+<div class="dz-card"><span class="dz-name">Fistulas</span><span class="dz-ids"><b>Colovesical</b>: <b>pneumaturia</b>, recurrent UTI, feculent urine. <b>Rectovaginal</b>: stool/gas from vagina; obstetric injury, Crohn, radiation.</span></div>
+</div></div>
+<div class="subbucket" id="cl-div-ar"><h3>Anorectal</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Anal fissure</span><span class="dz-ids">Linear tear after hard stool; <b>severe pain with defecation</b>; fiber, <b>topical nitroglycerin or CCB</b>; chronic → <b>lateral internal sphincterotomy</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Hemorrhoids</span><span class="dz-ids">Internal: <b>painless bright red bleeding</b>; external thrombosed: pain. Fiber, <b>banding</b>; strangulated → surgery.</span></div>
+<div class="dz-card"><span class="dz-name">Perianal abscess and fistula</span><span class="dz-ids">Cryptoglandular; abscess → <b>incision and drainage</b>; ~half form <b>fistula</b> → <b>fistulotomy</b> (except Crohn: antibiotics + <b>anti-TNF</b>).</span></div>
+<div class="dz-card"><span class="dz-name">Anal cancer</span><span class="dz-ids">Upper third adenocarcinoma; <b>lower third squamous (HPV)</b>; HIV, MSM.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c4" id="cl-inf"><div class="bucket-head"><span class="tag">Bucket 4</span><h2>Infectious Diarrhea</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Match the <b>pathogen</b> to the <b>exposure and stool pattern</b>: watery/toxin vs inflammatory/invasive. <b>Hydrate first</b>; test and treat selectively; always ask about <b>antibiotics, travel, food, day care</b>.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Oral rehydration</b> is first-line. <b>No antimotility drugs</b> with fever or blood. <b>STEC</b>: no antibiotics (HUS). <b>C. difficile</b>: fidaxomicin or oral vancomycin. <b>Giardia</b>: tinidazole. <b>Traveler</b>: azithromycin. <b>Hospital + antibiotics + diarrhea</b> → test C. difficile.</div></div>
+<div class="subbucket" id="cl-inf-pat"><h3>By exposure</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Food and toxin</span><span class="dz-ids"><b>Preformed toxin</b> (Staph aureus, Bacillus cereus): vomiting hours after meal. <b>Clostridium perfringens</b>: meats, 8-16 h. Self-limited.</span></div>
+<div class="dz-card"><span class="dz-name">Bacterial invasive</span><span class="dz-ids"><b>Salmonella</b> (poultry, eggs), <b>Shigella</b> (dysentery, day care), <b>Campylobacter</b> (poultry; Guillain-Barré), <b>E. coli</b> (traveler, <b>EHEC: bloody, no fever → HUS</b>), <b>Yersinia</b>, <b>Vibrio</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Parasites and viruses</span><span class="dz-ids"><b>Giardia</b> (campers, fatty foul stool), <b>Cryptosporidium</b> (immunocompromised, pools), <b>Entamoeba</b> (liver abscess); <b>norovirus/rotavirus</b> self-limited.</span></div>
+<div class="dz-card"><span class="dz-name">C. difficile</span><span class="dz-ids">Recent antibiotics/hospital; <b>toxin A/B</b>; <b>pseudomembranes</b>; severe if WBC &gt;15,000 or Cr ≥1.5; soap and water.</span></div>
+</div></div>
+<div class="subbucket" id="cl-inf-mg"><h3>Management</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Evaluate</span><span class="dz-ids">Volume status, fever, blood, duration (acute &lt;14 days, persistent 14-30, chronic &gt;30); <b>stool culture/PCR only if severe, bloody, febrile, or immunocompromised</b>.</span></div>
+<div class="dz-card"><span class="dz-name">Treat</span><span class="dz-ids">ORS; <b>azithromycin</b> for febrile/invasive; <b>STEC no antibiotics</b>; Giardia tinidazole; C. diff fidaxomicin/vancomycin; <b>fecal microbiota transplant</b> for recurrence.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c5" id="cl-peds"><div class="bucket-head"><span class="tag">Bucket 5</span><h2>Pediatric Lower GI</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Pediatric lower GI problems follow <b>age</b>: neonatal obstruction, infant <b>intussusception</b>, <b>constipation and Hirschsprung disease</b>, <b>Meckel</b>, appendicitis. Ask: *how old is the child, is there bilious vomiting, blood, or a delay in meconium?*</div><div class="hy-box"><b class="hy-label">High yield</b><b>No meconium in 48 h</b> → Hirschsprung (rectal biopsy). <b>Intussusception</b>: 3-12 months, intermittent colic, <b>currant jelly stool</b>, sausage mass; <b>air enema</b>. <b>Malrotation with volvulus</b>: bilious vomiting → emergency surgery. <b>Meckel</b>: painless bleeding. <b>Appendicitis</b>: periumbilical → RLQ.</div></div>
+<div class="subbucket" id="cl-peds-pd"><h3>Conditions</h3><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Hirschsprung disease</span><span class="dz-ids">Delayed meconium, abdominal distension, explosive stool on rectal exam, <b>enterocolitis</b>; <b>suction rectal biopsy</b> (absent ganglion cells); surgical pull-through.</span></div>
+<div class="dz-card"><span class="dz-name">Intussusception</span><span class="dz-ids">Ileocolic; <b>colicky pain with drawing up legs, currant jelly stool</b>, lethargy; ultrasound <b>target sign</b>; <b>air/contrast enema</b> diagnostic and therapeutic; surgery if perforation.</span></div>
+<div class="dz-card"><span class="dz-name">Malrotation/volvulus</span><span class="dz-ids"><b>Bilious emesis</b>; upper GI shows corkscrew; <b>Ladd procedure</b>; surgical emergency.</span></div>
+<div class="dz-card"><span class="dz-name">Meckel diverticulum</span><span class="dz-ids">Painless rectal bleeding in a toddler; <b>technetium-99m pertechnetate scan</b> (Meckel scan).</span></div>
+<div class="dz-card"><span class="dz-name">Appendicitis</span><span class="dz-ids">Periumbilical pain → RLQ, anorexia, fever; <b>ultrasound/CT</b>; appendectomy; perforation risk higher in young children.</span></div>
+<div class="dz-card"><span class="dz-name">Functional constipation and encopresis</span><span class="dz-ids">Withholding; <b>disimpaction then polyethylene glycol</b>, behavioral training; red flags suggest Hirschsprung.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c9" id="cl-table"><div class="bucket-head"><span class="tag">Final</span><h2>High-Yield Summary Table</h2></div><div class="bucket-body"><table class="master-table"><thead><tr><th>If you see…</th><th>Think…</th><th>Next step</th></tr></thead><tbody>
+<tr><td>Greasy floating stools, weight loss, low albumin, prolonged PT</td><td>Fat malabsorption</td><td>Sudan III, 72-hour fecal fat</td></tr>
+<tr><td>Low fecal elastase, calcifications, alcohol</td><td>Chronic pancreatitis</td><td>Enzymes, abstinence</td></tr>
+<tr><td>Bloating after bread, tTG-IgA positive</td><td>Celiac disease</td><td>Duodenal biopsy, gluten-free diet</td></tr>
+<tr><td>Osmotic gap &gt;100, dairy trigger</td><td>Lactase deficiency</td><td>Hydrogen breath test; lactose-free diet</td></tr>
+<tr><td>Gap &lt;50, flushing, wheeze</td><td>Carcinoid</td><td>5-HIAA</td></tr>
+<tr><td>Sweats, dizziness after gastric surgery</td><td>Dumping syndrome</td><td>Small frequent meals</td></tr>
+<tr><td>RLQ pain, oral ulcers, erythema nodosum</td><td>Crohn disease</td><td>Colonoscopy, MR enterography</td></tr>
+<tr><td>Bloody diarrhea, tenesmus, p-ANCA+</td><td>Ulcerative colitis</td><td>Colonoscopy with biopsy</td></tr>
+<tr><td>Dilated colon &gt;12 cm, fever, silent abdomen</td><td>Toxic megacolon</td><td>No barium; IV therapy/surgery</td></tr>
+<tr><td>LLQ pain, fever, CT stranding</td><td>Diverticulitis</td><td>Liquids ± antibiotics; colonoscopy 6 weeks</td></tr>
+<tr><td>Pneumaturia</td><td>Colovesical fistula</td><td>Surgery</td></tr>
+<tr><td>Pain on defecation</td><td>Anal fissure</td><td>Fiber, topical nitroglycerin</td></tr>
+<tr><td>Painless bright red blood</td><td>Internal hemorrhoid</td><td>Banding</td></tr>
+<tr><td>Hospitalized, antibiotics, diarrhea</td><td>C. difficile</td><td>Fidaxomicin or oral vancomycin</td></tr>
+<tr><td>Bloody diarrhea, no fever, undercooked beef</td><td>EHEC</td><td>No antibiotics; monitor for HUS</td></tr>
+<tr><td>No meconium by 48 hours</td><td>Hirschsprung disease</td><td>Rectal biopsy</td></tr>
+<tr><td>Colic, currant jelly stool, infant</td><td>Intussusception</td><td>Air enema</td></tr>
+<tr><td>Bilious vomiting in neonate</td><td>Malrotation/volvulus</td><td>Emergency surgery</td></tr>
+</tbody></table></div></section>
+<section class="bucket c1" id="cl-gloss"><div class="bucket-head"><span class="tag">Reference</span><h2>Abbreviations</h2></div><div class="bucket-body"><div class="gloss"><div><b>5-HIAA</b> — 5-hydroxyindoleacetic acid</div><div><b>ASCA</b> — anti-Saccharomyces cerevisiae antibody</div><div><b>CCB</b> — calcium channel blocker</div><div><b>CD / UC</b> — Crohn disease / ulcerative colitis</div><div><b>HUS</b> — hemolytic uremic syndrome</div><div><b>I&amp;D</b> — incision and drainage</div><div><b>IBS</b> — irritable bowel syndrome</div><div><b>MSM</b> — men who have sex with men</div><div><b>NPO</b> — nothing by mouth</div><div><b>ORS</b> — oral rehydration solution</div><div><b>p-ANCA</b> — perinuclear anti-neutrophil cytoplasmic antibody</div><div><b>PT</b> — prothrombin time</div><div><b>SIBO</b> — small intestinal bacterial overgrowth</div><div><b>SOG</b> — stool osmotic gap</div><div><b>STEC / EHEC</b> — Shiga toxin-producing / enterohemorrhagic E. coli</div><div><b>TCA</b> — tricyclic antidepressant</div><div><b>TNF</b> — tumor necrosis factor</div><div><b>TPN</b> — total parenteral nutrition</div><div><b>tTG</b> — tissue transglutaminase</div></div></div></section>
+</section>
+<footer>GI II · Exam 2 · Bucket Cheat Sheet</footer></div>
+<script>
+(function(){var b=document.getElementById('sidenavToggle'),p=document.getElementById('sidenavPanel');
+function show(id){document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('active',x.dataset.tab===id)});document.querySelectorAll('.tabbtn').forEach(function(x){x.classList.toggle('active',x.dataset.tab===id)});document.querySelectorAll('.sn').forEach(function(x){x.classList.toggle('show',x.dataset.tab===id)});window.scrollTo(0,0);}
+document.querySelectorAll('.tabbtn').forEach(function(x){x.addEventListener('click',function(){show(x.dataset.tab);})});
+b.addEventListener('click',function(e){e.stopPropagation();p.classList.toggle('open');});
+p.addEventListener('click',function(e){if(e.target.tagName==='A')p.classList.remove('open');});
+document.addEventListener('click',function(e){if(!p.contains(e.target)&&e.target!==b)p.classList.remove('open');});})();
+</script></body></html>
