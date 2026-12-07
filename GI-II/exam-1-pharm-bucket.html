@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GI II Exam 1 — Pharm Bucket Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6f1e6; --cream-card:#fffdf8; --forest-dark:#1f3d2e; --forest:#2f5d43;
+  --sage:#7ba384; --sage-light:#e4ecdf; --border:#d8cfb8; --accent:#b3562a;
+  --text-main:#26291f; --text-soft:#5a5f4f;
+  --obs:#2b5a8c; --obs-light:#e3ecf4;
+  --rst:#b3562a; --rst-light:#fbeee2;
+  --neo:#6b3fa0; --neo-light:#eee6f6;
+  --aty:#2f8a7a; --aty-light:#e2f3ef;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Lora',Georgia,serif;background:var(--cream);color:var(--text-main);line-height:1.5;}
+h1,h2,h3,h4{font-family:'IBM Plex Mono',monospace;color:var(--forest-dark);letter-spacing:.02em;}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 70px;}
+header.hero{background:linear-gradient(135deg,var(--forest-dark),var(--forest));color:#f6f1e6;padding:46px 20px 30px;text-align:center;}
+header.hero h1{color:#fff;font-size:1.7rem;margin:0 0 6px;}
+header.hero p{color:#dfe9de;font-family:'Lora',serif;font-size:.98rem;margin:4px 0;}
+header.hero .src{font-size:.8rem;color:#b9d0bb;margin-top:10px;font-family:'IBM Plex Mono',monospace;}
+nav.toc{background:var(--cream-card);border:1px solid var(--border);border-radius:10px;margin:24px 0;padding:14px 18px;font-size:.88rem;}
+nav.toc h2{font-size:.92rem;margin:0 0 8px;}
+nav.toc .toc-row{display:flex;flex-wrap:wrap;gap:6px 16px;}
+nav.toc a{color:var(--forest);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:.78rem;}
+nav.toc a:hover{text-decoration:underline;}
+
+.bucket{border-radius:14px;margin:30px 0;overflow:hidden;border:1px solid var(--border);}
+.bucket-head{padding:18px 22px;color:#fff;}
+.bucket-head h2{color:#fff;margin:0 0 4px;font-size:1.25rem;}
+.bucket-head .tag{font-family:'IBM Plex Mono',monospace;font-size:.72rem;opacity:.85;text-transform:uppercase;letter-spacing:.07em;}
+.bucket-body{background:var(--cream-card);padding:16px 22px 22px;}
+.bucket-hy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px;}
+@media(max-width:620px){.bucket-hy{grid-template-columns:1fr;}}
+.hy-box{border-radius:8px;padding:10px 13px;font-size:.84rem;}
+.hy-box b.hy-label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+
+
+.subbucket{border:1px solid var(--border);border-radius:10px;margin:14px 0;padding:12px 16px 14px;background:#fffefb;}
+.subbucket h3{font-size:.95rem;margin:0 0 2px;}
+.sub-note{font-size:.82rem;color:var(--text-soft);margin:0 0 10px;font-style:italic;}
+
+.dz-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:700px){.dz-grid{grid-template-columns:1fr;}}
+.dz-card{background:var(--sage-light);border-radius:7px;padding:8px 11px;font-size:.84rem;}
+.dz-name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.8rem;color:var(--forest-dark);display:block;margin-bottom:2px;}
+.dz-ids{font-size:.81rem;}
+.dz-ids b{color:var(--text-main);}
+
+.spectrum{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.82rem;margin:6px 0;}
+.spectrum .step{background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-family:'IBM Plex Mono',monospace;font-size:.74rem;max-width:100%;}
+.spectrum .arrow{color:var(--text-soft);}
+
+.pearl{background:#fdf2e4;border-left:4px solid var(--accent);border-radius:6px;padding:9px 13px;margin:12px 0;font-size:.86rem;}
+.pearl-label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+
+.back-btn{position:fixed;top:14px;left:14px;background:var(--forest-dark);color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:.78rem;z-index:50;}
+footer{text-align:center;padding:26px;font-size:.78rem;color:var(--text-soft);}
+.master-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0;}
+.master-table th{background:var(--forest-dark);color:#fff;padding:6px 9px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.7rem;}
+.master-table td{padding:6px 9px;border-bottom:1px solid var(--border);}
+.master-table tr:nth-child(even) td{background:var(--sage-light);}
+
+.sidenav-toggle{position:fixed;top:14px;right:14px;background:var(--forest);color:#fff;border:none;border-radius:20px;padding:8px 14px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;cursor:pointer;z-index:50;}
+.sidenav-panel{position:fixed;top:56px;right:14px;background:var(--cream-card);border:1px solid var(--border);border-radius:10px;padding:14px;max-height:78vh;overflow-y:auto;width:250px;display:none;z-index:49;box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.sidenav-panel.open{display:block;}
+.sidenav-panel h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-soft);margin:12px 0 4px;}
+.sidenav-panel h4:first-child{margin-top:0;}
+.sidenav-panel a{display:block;font-size:.82rem;color:var(--text-main);text-decoration:none;padding:4px 6px;border-radius:5px;}
+.sidenav-panel a:hover{background:var(--sage-light);}
+.c1 .bucket-head{background:#2b5a8c;} .c1 .hy-box{background:#e3ecf4;color:#1b3a57;} .c1 .hy-box b.hy-label{color:#2b5a8c;} .c1 .subbucket h3{color:#2b5a8c;} .c1 .dz-card{background:#e3ecf4;}
+.c2 .bucket-head{background:#6b3fa0;} .c2 .hy-box{background:#eee6f6;color:#452869;} .c2 .hy-box b.hy-label{color:#6b3fa0;} .c2 .subbucket h3{color:#6b3fa0;} .c2 .dz-card{background:#eee6f6;}
+.c3 .bucket-head{background:#b3562a;} .c3 .hy-box{background:#fbeee2;color:#6e331a;} .c3 .hy-box b.hy-label{color:#b3562a;} .c3 .subbucket h3{color:#b3562a;} .c3 .dz-card{background:#fbeee2;}
+.c4 .bucket-head{background:#a23b5a;} .c4 .hy-box{background:#f8e4ea;color:#5d1f33;} .c4 .hy-box b.hy-label{color:#a23b5a;} .c4 .subbucket h3{color:#a23b5a;} .c4 .dz-card{background:#f8e4ea;}
+.c5 .bucket-head{background:#2f8a7a;} .c5 .hy-box{background:#e2f3ef;color:#1c5349;} .c5 .hy-box b.hy-label{color:#2f8a7a;} .c5 .subbucket h3{color:#2f8a7a;} .c5 .dz-card{background:#e2f3ef;}
+.c6 .bucket-head{background:#7a5c1e;} .c6 .hy-box{background:#f4ecd6;color:#4d3a10;} .c6 .hy-box b.hy-label{color:#7a5c1e;} .c6 .subbucket h3{color:#7a5c1e;} .c6 .dz-card{background:#f4ecd6;}
+.c7 .bucket-head{background:#3f6b2f;} .c7 .hy-box{background:#e6f0df;color:#26421c;} .c7 .hy-box b.hy-label{color:#3f6b2f;} .c7 .subbucket h3{color:#3f6b2f;} .c7 .dz-card{background:#e6f0df;}
+.c8 .bucket-head{background:#4a4f8f;} .c8 .hy-box{background:#e6e8f6;color:#2b2e5c;} .c8 .hy-box b.hy-label{color:#4a4f8f;} .c8 .subbucket h3{color:#4a4f8f;} .c8 .dz-card{background:#e6e8f6;}
+.hero-sub{font-size:.82rem;}
+.gloss{font-size:.8rem;columns:2;column-gap:24px;} @media(max-width:620px){.gloss{columns:1;}}
+.rule{border-left:3px solid var(--accent);padding:2px 10px;margin:4px 0;font-size:.82rem;}
+</style>
+</head>
+
+<body>
+<a href="../index.html" class="back-btn">← Back to Study Guides</a>
+<button class="sidenav-toggle" id="sidenavToggle">Sections ☰</button>
+<div class="sidenav-panel" id="sidenavPanel">
+<h4>1. Acid Suppression: PPIs &amp; the P-CAB</h4>
+<a href="#ppi-drugs">Proton Pump Inhibitors (red-font core)</a>
+<a href="#ppi-pcab">Potassium-Competitive Acid Blocker (red-font core)</a>
+<h4>2. H2 Blockers &amp; Antacids: Mild or Intermittent Disease</h4>
+<a href="#h2-drugs">H2 Receptor Antagonists (red-font core)</a>
+<a href="#ant-drugs">Antacids (red-font core)</a>
+<h4>3. Mucosal Protection &amp; “Which Drug When”</h4>
+<a href="#muc-drugs">Mucosal Protective Agents (red-font core)</a>
+<a href="#muc-when">Which Drug When</a>
+<h4>4. H. pylori Regimens</h4>
+<a href="#hp-first">First-Line Regimens (Treatment-Naive)</a>
+<a href="#hp-old">Older / Alternative Combinations</a>
+<h4>5. Hepatitis B Therapy</h4>
+<a href="#hbv-drugs">HBV Agents (red-font core)</a>
+<h4>6. Hepatitis C Therapy: Direct-Acting Antivirals &amp; Ribavirin</h4>
+<a href="#hcv-regs">Guideline Regimens (Treatment-Naive)</a>
+<a href="#hcv-drugs">Individual DAAs by Target (red-font core)</a>
+<h4>Reference</h4><a href="#gloss">Abbreviations</a></div>
+<header class="hero"><h1>GI II Exam 1 — Pharm Bucket Cheat Sheet</h1><p>PPIs &amp; P-CAB · H2 Blockers &amp; Antacids · Mucosal Protection · H. pylori Regimens · Hepatitis B · Hepatitis C</p><p class="hero-sub">Every red-font (core) drug from Dr. Waller's GERD/PUD/H. pylori and viral hepatitis lectures, condensed to mechanism, use, adverse effects, cautions and stem clues. Each bucket opens with the mechanism, the highest-yield points and the typical regimens.</p><p class="src">Quick-reference organizational guide — not a replacement for the full study guides</p></header><div class="wrap"><nav class="toc"><h2>Jump to a bucket</h2><div class="toc-row">
+<a href="#ppi">1. Acid Suppression: PPIs &amp; the P-CAB</a>
+<a href="#h2">2. H2 Blockers &amp; Antacids: Mild or Intermittent Disease</a>
+<a href="#muc">3. Mucosal Protection &amp; “Which Drug When”</a>
+<a href="#hp">4. H. pylori Regimens</a>
+<a href="#hbv">5. Hepatitis B Therapy</a>
+<a href="#hcv">6. Hepatitis C Therapy: Direct-Acting Antivirals &amp; Ribavirin</a>
+</div></nav><div class="pearl"><span class="pearl-label">How to use this</span>Each bucket opens with the mechanism, the high-yield points and the typical regimens. Dr. Waller chose no prototype drugs: the red-font drugs are the ones she spent the most time on, so know those cold and just recognize the rest.</div>
+<section class="bucket c1" id="ppi"><div class="bucket-head"><span class="tag">Bucket 1</span><h2>Acid Suppression: PPIs &amp; the P-CAB</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Parietal cell secretes acid via the <b>H+/K+ ATPase (proton pump)</b>. <b>PPIs = prodrugs, activated by acid → bind the pump covalently and irreversibly</b>, so they only hit <b>actively secreting pumps</b> (give <b>30–60 min before the first meal</b>; full effect <b>3–4 days</b>; new pumps must be made). <b>P-CAB (vonoprazan)</b> blocks the <b>K+ site reversibly and competitively</b>, hits <b>active and inactive pumps</b>, needs <b>no acid activation</b>, works from <b>dose 1</b>, fed or fasted. PPIs shut off <b>90–98%</b> of 24-h acid (H2RAs 60–70%, and H2RAs develop <b>tolerance</b>, PPIs do not).</div><div class="hy-box"><b class="hy-label">High yield</b><b>Clopidogrel</b> (prodrug needing <b>CYP2C19</b>): <b>avoid omeprazole/esomeprazole; use pantoprazole or rabeprazole</b>. <b>Only 2 IV PPIs = esomeprazole + pantoprazole.</b> <b>Omeprazole + sodium bicarbonate = only PPI for ICU stress ulcer (via tube).</b> <b>Pantoprazole</b> = fewest interactions, preferred in <b>pregnancy</b>. Long-term PPI: <b>C. difficile (2–3x), ↓ B12, ↓ Mg, hip fracture, nosocomial pneumonia</b>; ↓ absorption of acid-dependent drugs (<b>ketoconazole, itraconazole, atazanavir</b>). <b>Vonoprazan = erosive esophagitis LA C/D, PPI-refractory GERD.</b></div><div class="hy-box" style="grid-column:1/-1"><b class="hy-label">Typical regimens</b><b>Dose 30–60 min before breakfast (empty stomach); full effect 3–4 days.</b> <b>Frequent GERD (≥2 episodes/week): standard PPI daily × 8 weeks.</b> <b>Erosive esophagitis LA B–D: vonoprazan daily × 8 weeks preferred</b> (PPI if cost). <b>NSAID ulcer: PPI 4–8 weeks; if NSAID must continue, omeprazole 20 mg daily maintenance.</b> <b>Idiopathic ulcer: 4 weeks duodenal, 8 weeks gastric.</b> <b>Complicated/bleeding ulcer: high-dose PPI BID, then daily after 4 weeks</b> (duodenal 4–8, gastric 8–12 weeks; confirm gastric healing by EGD).</div></div>
+<div class="subbucket" id="ppi-drugs"><h3>Proton Pump Inhibitors (red-font core)</h3><p class="sub-note">Same mechanism; differences are IV availability, CYP interactions, special uses</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Omeprazole (Prilosec, Zegerid)</span><span class="dz-ids"><b>Irreversible H+/K+ ATPase inhibitor.</b> GERD, PUD, H. pylori, <b>NSAID ulcer (required if NSAID must continue; 20 mg daily maintenance)</b>, Zollinger-Ellison, rebleed prevention. <b>Omeprazole-bicarbonate = ICU stress-related mucosal injury.</b> Oral only. ⚠ <b>Clopidogrel (CYP2C19)</b>; ↑ warfarin, diazepam, phenytoin, methotrexate levels. <b>C. difficile, ↓ B12.</b></span></div>
+<div class="dz-card"><span class="dz-name">Esomeprazole (Nexium)</span><span class="dz-ids"><b>S-isomer of omeprazole.</b> One of <b>two IV PPIs</b>. Same indications. ⚠ <b>Clopidogrel</b> (CYP2C19). Stem: “IV PPI for upper GI bleed.”</span></div>
+<div class="dz-card"><span class="dz-name">Pantoprazole (Protonix)</span><span class="dz-ids"><b>IV or oral.</b> <b>Preferred with clopidogrel</b>; <b>preferred PPI in pregnancy</b>; <b>fewest drug interactions</b>. <b>High-dose BID for complicated ulcer bleed.</b> (Weaker acid inhibition: not preferred in H. pylori regimens.)</span></div>
+<div class="dz-card"><span class="dz-name">Rabeprazole (Aciphex)</span><span class="dz-ids">Oral only. <b>Preferred with clopidogrel</b>; minimal CYP effect. GERD, PUD, H. pylori (<b>20 mg BID</b> in regimens).</span></div>
+<div class="dz-card"><span class="dz-name">Recognition only</span><span class="dz-ids"><b>Lansoprazole (Prevacid), dexlansoprazole (Dexilant).</b> Efficacy is similar across the class at equivalent doses.</span></div>
+<div class="dz-card"><span class="dz-name">PPI timing &amp; adverse effects</span><span class="dz-ids"><b>30–60 min before breakfast</b>, empty stomach; <b>3–4 days</b> to full effect; not on-demand. Class AEs: headache, diarrhea, abdominal pain; <b>C. difficile, ↓ B12, ↓ Mg, hip fracture (modest), pneumonia</b>.</span></div>
+</div></div>
+<div class="subbucket" id="ppi-pcab"><h3>Potassium-Competitive Acid Blocker (red-font core)</h3><p class="sub-note">Reversible, fast, acid-independent</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Vonoprazan (Voquezna)</span><span class="dz-ids"><b>Reversible K+-competitive blocker</b> of the H+/K+ ATPase; <b>active and inactive pumps; no acid activation</b>. <b>Maximal effect in 1 day</b>, fed or fasted. <b>Erosive esophagitis LA C/D (8 weeks, superior healing)</b>, nonerosive GERD, <b>PPI-refractory GERD</b>, PUD, NSAID/aspirin ulcer protection, H. pylori. ⚠ <b>Strong CYP3A4/5 inhibitors/inducers.</b> AEs mild: diarrhea, nasopharyngitis, dyspepsia, headache; cost.</span></div>
+<div class="dz-card"><span class="dz-name">PPI vs P-CAB</span><span class="dz-ids">PPI: <b>prodrug, covalent, irreversible, needs acid and active pumps, 3–4 days, before meals.</b> P-CAB: <b>active drug, ionic/reversible, any pump, day 1, any time.</b></span></div>
+</div></div>
+</div></section>
+<section class="bucket c2" id="h2"><div class="bucket-head"><span class="tag">Bucket 2</span><h2>H2 Blockers &amp; Antacids: Mild or Intermittent Disease</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b><b>H2RAs</b> competitively block <b>histamine at the H2 receptor</b> on parietal cells (histamine from ECL cells; <b>ACh and gastrin still stimulate directly</b>). They suppress <b>basal and nocturnal acid</b> (best for <b>evening dosing</b>; heals duodenal ulcer) with a modest effect on meal-stimulated acid. <b>Antacids</b> are weak bases that <b>neutralize HCl</b> directly: <b>fastest onset, shortest duration (1–2 h)</b>.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Cimetidine</b> = <b>CYP inhibitor</b> (↑ theophylline, warfarin, phenytoin, lidocaine) + <b>anti-androgen: gynecomastia, impotence (men), galactorrhea (women)</b>; confusion in elderly. <b>Famotidine</b> = no CYP effect, <b>IV H2RA for ICU without a feeding tube</b>, safe in pregnancy; renal dose adjust. <b>Antacid side effects by metal:</b> <b>Mg = diarrhea; Al = constipation; Ca = milk-alkali; bicarbonate = belching + alkalosis + sodium load.</b> Separate antacids <b>2 h</b> from tetracyclines, fluoroquinolones, iron.</div><div class="hy-box" style="grid-column:1/-1"><b class="hy-label">Typical regimens</b><b>Mild, intermittent GERD (&lt;2 episodes/week): lifestyle + as-needed antacid or low-dose H2RA.</b> Persists → <b>twice-daily H2RA</b> or <b>once-daily PPI</b> (step-up). <b>H2RAs: evening dose</b> (nocturnal acid; duodenal ulcer). <b>Antacids PRN, not long-term; 2 h apart from tetracyclines, fluoroquinolones, iron.</b> Famotidine IV over 30 min.</div></div>
+<div class="subbucket" id="h2-drugs"><h3>H2 Receptor Antagonists (red-font core)</h3><p class="sub-note">Tolerance develops with repeated dosing</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Cimetidine (Tagamet)</span><span class="dz-ids">Intermittent heartburn, <b>evening dose for duodenal ulcer</b>. <b>Gynecomastia, impotence, galactorrhea.</b> <b>Inhibits CYP450</b> → ↑ warfarin, phenytoin, theophylline, lidocaine. Confusion in elderly/ICU/renal-hepatic dysfunction. Reduce dose in renal impairment.</span></div>
+<div class="dz-card"><span class="dz-name">Famotidine (Pepcid)</span><span class="dz-ids">Intermittent heartburn; <b>IV H2RA preferred for stress ulcer when no nasoenteric tube</b>; <b>safe in pregnancy as add-on</b>. <b>No meaningful CYP inhibition.</b> Renal dose adjust; rapid IV push → bradycardia/hypotension (give over 30 min). Mental status change in elderly/ICU.</span></div>
+<div class="dz-card"><span class="dz-name">Recognition only</span><span class="dz-ids"><b>Nizatidine (Axid)</b>; <b>ranitidine (Zantac) withdrawn 2020</b> (contaminant levels rise over time, possible cancer risk).</span></div>
+</div></div>
+<div class="subbucket" id="ant-drugs"><h3>Antacids (red-font core)</h3><p class="sub-note">Match the side effect to the metal</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Sodium bicarbonate</span><span class="dz-ids"><b>Fastest</b> neutralizer → NaCl + CO2 + water. <b>Belching/gastric distention, metabolic alkalosis, sodium and fluid load.</b> ⚠ Heart failure, hypertension, renal insufficiency; <b>avoid in pregnancy</b>. Not for long-term use.</span></div>
+<div class="dz-card"><span class="dz-name">Calcium carbonate (Tums, Os-Cal)</span><span class="dz-ids">→ CaCl2 + CO2 (slower). Belching, alkalosis, <b>constipation</b>. <b>Milk-alkali syndrome</b> (hypercalcemia + renal insufficiency) with dairy/high calcium. ⚠ Renal insufficiency.</span></div>
+<div class="dz-card"><span class="dz-name">Magnesium / aluminum hydroxide (Maalox, Mylanta)</span><span class="dz-ids"><b>Mg = osmotic diarrhea; Al = constipation</b> (combined to balance). <b>No CO2, no belching.</b> ⚠ <b>Renal insufficiency</b> (Mg/Al accumulate).</span></div>
+</div></div>
+</div></section>
+<section class="bucket c3" id="muc"><div class="bucket-head"><span class="tag">Bucket 3</span><h2>Mucosal Protection &amp; “Which Drug When”</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>Ulcers form when <b>aggressive factors (acid, pepsin, bile) overwhelm defensive factors (mucus, bicarbonate, prostaglandins, blood flow)</b>. <b>NSAIDs block COX → ↓ PGE2/PGI2</b> (less mucus/bicarbonate/blood flow, more acid). <b>Misoprostol replaces the lost PGE1; sucralfate and bismuth coat the ulcer base; none of the three needs acid suppression.</b> Over 90% of ulcers = <b>H. pylori or NSAIDs</b>.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Misoprostol: contraindicated in pregnancy (abortifacient); diarrhea/cramps.</b> <b>Sucralfate: GERD in pregnancy, ICU stress ulcer without acid suppression (no pneumonia risk); constipation; binds other drugs.</b> <b>Bismuth: harmless BLACK stool/tongue; Reye syndrome risk (children with flu or varicella); salicylate toxicity.</b> <b>Clopidogrel → pantoprazole/rabeprazole.</b></div><div class="hy-box" style="grid-column:1/-1"><b class="hy-label">Typical regimens</b><b>Sucralfate 1 g orally TID (GERD in pregnancy); ICU: sucralfate slurry via NG tube.</b> <b>Misoprostol 3–4 times daily (NSAID ulcer prevention).</b> <b>Bismuth QID inside bismuth quadruple therapy.</b> <b>Pregnancy ladder: lifestyle → antacid or sucralfate → H2RA → PPI (pantoprazole/lansoprazole/omeprazole).</b> <b>ICU: omeprazole-bicarbonate via tube → IV famotidine → sucralfate.</b> <b>Clopidogrel: pantoprazole or rabeprazole.</b></div></div>
+<div class="subbucket" id="muc-drugs"><h3>Mucosal Protective Agents (red-font core)</h3><p class="sub-note">Three drugs, three mechanisms</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Bismuth subsalicylate (Pepto-Bismol; subcitrate in Pylera)</span><span class="dz-ids"><b>Coats ulcers; ↑ prostaglandin, mucus, bicarbonate; direct anti-H. pylori effect;</b> salicylate ↓ stool frequency (traveler’s diarrhea). <b>Black stool/tongue (mimics GI bleed).</b> ⚠ <b>Reye syndrome</b> (flu/varicella in children), renal impairment, aspirin allergy; encephalopathy with prolonged use. <b>Part of bismuth quadruple therapy (QID).</b></span></div>
+<div class="dz-card"><span class="dz-name">Misoprostol</span><span class="dz-ids"><b>PGE1 analog:</b> ↑ mucus, bicarbonate, blood flow; <b>EP3 on parietal cells (↓ cAMP)</b>, modest acid inhibition. <b>Prevents NSAID ulcers (rarely used; PPIs as good and better tolerated).</b> <b>Diarrhea/cramping 10–20%.</b> ⚠ <b>Pregnancy or childbearing potential without negative test (uterine contractions, abortifacient).</b></span></div>
+<div class="dz-card"><span class="dz-name">Sucralfate (Carafate)</span><span class="dz-ids"><b>Sucrose + sulfated aluminum hydroxide:</b> negatively charged, <b>binds positive proteins at the ulcer base → viscous barrier up to 6 h, acid-independent.</b> <b>GERD in pregnancy (1 g TID); ICU stress ulcer (NG slurry).</b> &lt;3% absorbed. <b>Constipation.</b> ⚠ Renal failure (aluminum). <b>Binds and separates from other drugs.</b></span></div>
+</div></div>
+<div class="subbucket" id="muc-when"><h3>Which Drug When</h3><p class="sub-note">Scenario → first line</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Erosive esophagitis (LA B–D)</span><span class="dz-ids"><b>Vonoprazan daily × 8 weeks</b> (superior healing); PPI reasonable if cost.</span></div>
+<div class="dz-card"><span class="dz-name">GERD in pregnancy</span><span class="dz-ids">Lifestyle + <b>antacid</b> (avoid bicarbonate, magnesium trisilicate) or <b>sucralfate</b> → add <b>H2RA</b> (safe) → <b>PPI</b> (omeprazole, lansoprazole, <b>pantoprazole</b>).</span></div>
+<div class="dz-card"><span class="dz-name">H. pylori-positive ulcer</span><span class="dz-ids"><b>PPI + antibiotics × 14 days.</b> Eradication alone heals <b>&gt;90% of duodenal ulcers.</b></span></div>
+<div class="dz-card"><span class="dz-name">NSAID-induced ulcer</span><span class="dz-ids"><b>Stop NSAID; PPI 4–8 weeks.</b> If NSAID must continue: <b>daily PPI maintenance (omeprazole 20 mg)</b>; misoprostol rarely.</span></div>
+<div class="dz-card"><span class="dz-name">Idiopathic ulcer</span><span class="dz-ids">PPI <b>4 weeks (duodenal), 8 weeks (gastric)</b>; repeat EGD for gastric before stopping.</span></div>
+<div class="dz-card"><span class="dz-name">Complicated ulcer (bleed, perforation, obstruction)</span><span class="dz-ids"><b>High-dose PPI BID, then daily after 4 weeks.</b> Duodenal 4–8 weeks; gastric 8–12 weeks; <b>confirm healing endoscopically.</b></span></div>
+<div class="dz-card"><span class="dz-name">ICU stress-related mucosal injury</span><span class="dz-ids"><b>Omeprazole-bicarbonate via tube</b>; <b>IV famotidine</b> if no nasoenteric tube/ileus; <b>sucralfate slurry.</b></span></div>
+<div class="dz-card"><span class="dz-name">On clopidogrel</span><span class="dz-ids"><b>Pantoprazole or rabeprazole. Avoid omeprazole/esomeprazole.</b></span></div>
+</div></div>
+</div></section>
+<section class="bucket c4" id="hp"><div class="bucket-head"><span class="tag">Bucket 4</span><h2>H. pylori Regimens</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b><b>No single drug eradicates H. pylori.</b> Regimen = <b>PPI (± bismuth) + ≥2 antibiotics for 10–14 days.</b> PPIs add a minor antimicrobial effect and <b>raise gastric pH, lowering antibiotic MICs.</b> You <b>recognize</b> an appropriate regimen; you don’t design one. <b>Penicillin allergy rules out every amoxicillin-containing regimen.</b> First course gives the best chance of eradication.</div><div class="hy-box"><b class="hy-label">High yield</b><b>Preferred in North America = optimized bismuth quadruple therapy (BQT), 14 days.</b> <b>Prior macrolide exposure → no clarithromycin triple.</b> Doxycycline must <b>not</b> replace tetracycline. <b>Metronidazole → alcohol intolerance/metallic taste; tetracycline → photosensitivity, avoid in pregnancy; clarithromycin → altered taste (50S); amoxicillin → cell wall; rifabutin → RNA polymerase.</b> Test of cure: PPI off <b>2 weeks</b>, bismuth/antibiotics off <b>4 weeks</b>.</div><div class="hy-box" style="grid-column:1/-1"><b class="hy-label">Typical regimens</b><b>Preferred: optimized BQT = PPI BID + bismuth subsalicylate QID + tetracycline 500 mg QID + metronidazole 500 mg 3–4×/day × 14 days</b> (Pylera + PPI × 10 days). <b>Vonoprazan 20 mg BID + amoxicillin 1 g TID × 14 days.</b> <b>Talicia (omeprazole + rifabutin + amoxicillin) TID × 14 days.</b> <b>Vonoprazan + amoxicillin + clarithromycin BID × 14 days (susceptible strains only).</b> <b>Older: PPI + clarithromycin + amoxicillin (or metronidazole) × 10–14 days; concomitant therapy (PPI + clarithromycin + amoxicillin + metronidazole, BID) × 10–14 days.</b></div></div>
+<div class="subbucket" id="hp-first"><h3>First-Line Regimens (Treatment-Naive)</h3><p class="sub-note">Know the components and duration</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Optimized bismuth quadruple therapy (BQT): PREFERRED</span><span class="dz-ids"><b>PPI BID + bismuth subsalicylate QID + tetracycline 500 mg QID + metronidazole 500 mg 3–4×/day × 14 days.</b> Best when clarithromycin resistance is likely. <b>Salicylate allergy → bismuth subcitrate.</b></span></div>
+<div class="dz-card"><span class="dz-name">BQT as Pylera + PPI</span><span class="dz-ids"><b>Pylera (bismuth subcitrate, metronidazole, tetracycline) 3 capsules QID + PPI BID × 10 days.</b> Helidac not recommended (metronidazole dose too low).</span></div>
+<div class="dz-card"><span class="dz-name">Vonoprazan-amoxicillin dual (Voquezna Dual Pak)</span><span class="dz-ids"><b>Vonoprazan 20 mg BID + amoxicillin 1 g TID × 14 days.</b> Two-drug regimen. ⚠ Penicillin allergy.</span></div>
+<div class="dz-card"><span class="dz-name">Rifabutin-amoxicillin-PPI (Talicia)</span><span class="dz-ids"><b>One capsule: omeprazole 40 mg + rifabutin 50 mg + amoxicillin 1 g; 4 capsules TID × 14 days.</b> ⚠ Penicillin allergy; TB-endemic caution (rifabutin).</span></div>
+<div class="dz-card"><span class="dz-name">Vonoprazan-amoxicillin-clarithromycin triple (Voquezna Triple Pak)</span><span class="dz-ids"><b>Vonoprazan 20 mg + amoxicillin 1 g + clarithromycin 500 mg BID × 14 days.</b> Only with <b>documented clarithromycin susceptibility.</b></span></div>
+</div></div>
+<div class="subbucket" id="hp-old"><h3>Older / Alternative Combinations</h3><p class="sub-note">Efficacy has fallen with macrolide resistance</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Traditional triple therapy</span><span class="dz-ids"><b>PPI BID + clarithromycin BID + amoxicillin BID (or metronidazole TID) × 10–14 days.</b> ⚠ <b>Avoid with prior macrolide use.</b></span></div>
+<div class="dz-card"><span class="dz-name">Concomitant therapy</span><span class="dz-ids"><b>PPI + clarithromycin + amoxicillin + metronidazole (all BID) × 10–14 days.</b> Four drugs, <b>no bismuth;</b> alternative when BQT cannot be used.</span></div>
+<div class="dz-card"><span class="dz-name">Standard PPI doses in regimens</span><span class="dz-ids"><b>Lansoprazole 30 mg BID, omeprazole 20 mg BID, rabeprazole 20 mg BID, esomeprazole 20 mg BID.</b> Pantoprazole 40 mg BID is non-preferred. PPIs 30–60 min before meals; antibiotics with/after meals.</span></div>
+</div></div>
+</div></section>
+<section class="bucket c5" id="hbv"><div class="bucket-head"><span class="tag">Bucket 5</span><h2>Hepatitis B Therapy</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b><b>HBV = partially double-stranded DNA virus that replicates by reverse transcription; covalently closed circular DNA (cccDNA) persists in the nucleus.</b> Therefore <b>HBV is SUPPRESSED, not cured:</b> goal = <b>suppress HBV DNA, normalize ALT, lose HBeAg.</b> <b>Nucleos(t)ide analogs (entecavir, tenofovir)</b> inhibit the viral polymerase (long-term); <b>peginterferon</b> is a finite immune-modulating course. Treat when <b>cirrhosis or high risk of liver-related morbidity.</b></div><div class="hy-box"><b class="hy-label">High yield</b><b>Do NOT stop a nucleos(t)ide abruptly → severe acute exacerbation (HBV reactivation).</b> <b>Entecavir</b> = guanosine analog, <b>very low resistance (&lt;1% at 4 years)</b>, first line. <b>Tenofovir</b> = adenosine nucleotide analog; <b>also treats HIV</b> (HBV + HIV coinfection); <b>TDF → renal toxicity + ↓ bone density; TAF safer.</b> <b>Peginterferon</b> = <b>weekly subcutaneous, 48–52 weeks</b>, flu-like illness, <b>depression</b>, myelosuppression; avoid in decompensated liver disease, autoimmune disease, pregnancy.</div><div class="hy-box" style="grid-column:1/-1"><b class="hy-label">Typical regimens</b><b>Chronic HBV: entecavir OR tenofovir (TDF/TAF) once daily, long term (4–5 years to indefinite), renally dosed.</b> <b>Finite option: peginterferon alfa weekly subcutaneous × 48–52 weeks.</b> <b>Never stop a nucleos(t)ide abruptly.</b> Goal: suppress HBV DNA, normalize ALT, lose HBeAg (not cure).</div></div>
+<div class="subbucket" id="hbv-drugs"><h3>HBV Agents (red-font core)</h3><p class="sub-note">Two nucleos(t)ides and one interferon</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Entecavir</span><span class="dz-ids"><b>Guanosine nucleoside analog;</b> competes with <b>dGTP</b>; inhibits <b>all three polymerase steps (priming, reverse transcription, DNA synthesis).</b> <b>First-line, once daily, renally dosed, 4–5 years to indefinite.</b> Well tolerated (headache, fatigue, nausea). Class: lactic acidosis, steatosis. ⚠ <b>Flare if stopped abruptly.</b></span></div>
+<div class="dz-card"><span class="dz-name">Tenofovir (TDF, TAF)</span><span class="dz-ids"><b>Adenosine nucleotide analog;</b> inhibits HBV DNA polymerase, <b>chain termination.</b> First-line HBV; <b>HIV NRTI backbone;</b> treats <b>lamivudine- or entecavir-resistant HBV.</b> <b>↓ bone mineral density (calcium/vitamin D), renal toxicity (TDF); TAF has less.</b> Renal dosing; stopping causes flare.</span></div>
+<div class="dz-card"><span class="dz-name">Peginterferon alfa</span><span class="dz-ids"><b>Cytokine: antiviral + immunomodulatory + antiproliferative</b> (↑ macrophage phagocytosis, cytotoxic T/NK cells, ↑ MHC I); PEGylation slows clearance (~40 h). <b>Weekly SC, 48–52 weeks (finite).</b> <b>Flu-like illness hours after injection (tolerance develops), depression, confusion, seizures, myelosuppression.</b> ⚠ Decompensated liver disease, autoimmune disease, arrhythmia history, pregnancy. Best for a young patient with compensated disease wanting a finite course.</span></div>
+<div class="dz-card"><span class="dz-name">Recognition only</span><span class="dz-ids"><b>Adefovir</b> (nephrotoxic, up to 30% resistance at 4 years); <b>lamivudine</b> (rapid suppression, 15–30% resistance at 1 year, <b>safe in pregnancy</b>); <b>telbivudine</b> (22% resistance; peripheral neuropathy with interferon, ↑ CK).</span></div>
+</div></div>
+</div></section>
+<section class="bucket c6" id="hcv"><div class="bucket-head"><span class="tag">Bucket 6</span><h2>Hepatitis C Therapy: Direct-Acting Antivirals &amp; Ribavirin</h2></div><div class="bucket-body"><div class="bucket-hy"><div class="hy-box"><b class="hy-label">Mechanism</b>HCV is <b>+ssRNA replicating in the cytoplasm with no latency</b>, so it is <b>curable.</b> Goal = <b>SVR12 (no HCV RNA 12 weeks after treatment; &gt;90% cure).</b> <b>Direct-acting antivirals (DAAs) are combined (8–12 weeks)</b> and named by suffix: <b>-previr = NS3/4A protease inhibitor</b> (blocks polyprotein cleavage), <b>-asvir = NS5A inhibitor</b> (replication complex/assembly), <b>-buvir = NS5B RNA polymerase inhibitor</b> (nucleotide, <b>chain terminator</b>). Common ADRs: <b>headache, fatigue, nausea, diarrhea.</b></div><div class="hy-box"><b class="hy-label">High yield</b><b>Before any DAA: screen for HBV (boxed warning: reactivation → fulminant hepatitis, failure, death).</b> <b>Ledipasvir/velpatasvir: acid suppressants (PPIs) lower levels.</b> <b>Sofosbuvir + amiodarone → bradycardia.</b> <b>Ribavirin = hemolytic anemia + teratogenic (avoid conception during and 6 months after).</b> Genotype 1 for Zepatier/Harvoni; <b>Mavyret and Epclusa are pangenotypic (1, 2, 3).</b></div><div class="hy-box" style="grid-column:1/-1"><b class="hy-label">Typical regimens</b><b>Screen for HBV first.</b> <b>Mavyret (glecaprevir + pibrentasvir): genotype 1, 2, 3 × 8 weeks.</b> <b>Epclusa (sofosbuvir + velpatasvir): genotype 1, 2, 3 × 12 weeks.</b> <b>Zepatier (elbasvir + grazoprevir): genotype 1 (1b) × 12 weeks.</b> <b>Harvoni (ledipasvir + sofosbuvir): genotype 1 × 12 weeks.</b> <b>Ribavirin: older peginterferon regimens or add-on; oral.</b> Endpoint: <b>SVR12.</b></div></div>
+<div class="subbucket" id="hcv-regs"><h3>Guideline Regimens (Treatment-Naive)</h3><p class="sub-note">Memorize name, partners, genotype, duration</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Mavyret (glecaprevir + pibrentasvir)</span><span class="dz-ids"><b>Protease + NS5A. Pangenotypic (1, 2, 3). 8 weeks: shortest course.</b> ⚠ HBV coinfection; strong CYP3A/P-gp inducers (rifampin, St. John’s wort, carbamazepine).</span></div>
+<div class="dz-card"><span class="dz-name">Epclusa (sofosbuvir + velpatasvir)</span><span class="dz-ids"><b>NS5B + NS5A. Pangenotypic (1, 2, 3). 12 weeks.</b> ⚠ <b>Acid suppressants</b> lower velpatasvir; <b>amiodarone</b>; HBV coinfection.</span></div>
+<div class="dz-card"><span class="dz-name">Zepatier (elbasvir + grazoprevir)</span><span class="dz-ids"><b>NS5A + protease. Genotype 1 (1b). 12 weeks.</b> ⚠ <b>CYP3A inducers/inhibitors</b>; HBV coinfection.</span></div>
+<div class="dz-card"><span class="dz-name">Harvoni (ledipasvir + sofosbuvir)</span><span class="dz-ids"><b>NS5A + NS5B. Genotype 1. 12 weeks.</b> ⚠ <b>PPIs/H2 blockers lower ledipasvir;</b> <b>amiodarone → bradycardia;</b> HBV coinfection. ↑ lipase.</span></div>
+</div></div>
+<div class="subbucket" id="hcv-drugs"><h3>Individual DAAs by Target (red-font core)</h3><p class="sub-note">Suffix = target</p><div class="dz-grid">
+<div class="dz-card"><span class="dz-name">Glecaprevir, grazoprevir (-previr)</span><span class="dz-ids"><b>NS3/4A protease inhibitors:</b> block the catalytic site → no polyprotein cleavage. Glecaprevir in Mavyret (<b>8 wk, pangenotypic</b>); grazoprevir in Zepatier (<b>genotype 1</b>). CYP3A, P-gp interactions.</span></div>
+<div class="dz-card"><span class="dz-name">Pibrentasvir, elbasvir, ledipasvir, velpatasvir (-asvir)</span><span class="dz-ids"><b>NS5A inhibitors</b> (exact mechanism unknown; replication complex and assembly). Pibrentasvir (Mavyret), elbasvir (Zepatier), <b>ledipasvir (Harvoni) and velpatasvir (Epclusa): absorption depends on gastric pH → avoid acid suppressants.</b></span></div>
+<div class="dz-card"><span class="dz-name">Sofosbuvir (Sovaldi) (-buvir)</span><span class="dz-ids"><b>NS5B RNA-dependent RNA polymerase nucleotide inhibitor:</b> <b>phosphorylated in hepatocytes; RNA chain terminator.</b> Backbone of Epclusa and Harvoni. <b>Amiodarone → bradycardia;</b> fatigue, headache, insomnia, pruritus.</span></div>
+<div class="dz-card"><span class="dz-name">Ribavirin</span><span class="dz-ids"><b>Guanosine analog:</b> ↓ GTP synthesis; <b>blocks mRNA capping</b> and RNA initiation/elongation. Older HCV regimens (with peginterferon) or added to DAAs; <b>also RSV (aerosolized), influenza, parainfluenza.</b> <b>Dose-dependent hemolytic anemia (10–20%), depression, fatigue, rash.</b> ⚠ <b>Teratogenic/embryotoxic</b> (also partners of pregnant women; avoid conception 6 months after), anemia, ESRD, ischemic vascular disease.</span></div>
+<div class="dz-card"><span class="dz-name">Older / name-recognition only</span><span class="dz-ids">Dasabuvir, telaprevir, boceprevir, simeprevir, daclatasvir, paritaprevir, ombitasvir (discontinued or struck through on slide).</span></div>
+</div></div>
+</div></section>
+<section class="bucket c1" id="gloss"><div class="bucket-head"><span class="tag">Reference</span><h2>Abbreviations</h2></div><div class="bucket-body"><div class="gloss"><div><b>ADR / AE</b> — adverse drug reaction / adverse effect</div><div><b>BQT</b> — bismuth quadruple therapy</div><div><b>CYP</b> — cytochrome P450</div><div><b>DAA</b> — direct-acting antiviral</div><div><b>ECL</b> — enterochromaffin-like (cell)</div><div><b>EGD</b> — esophagogastroduodenoscopy</div><div><b>H2RA</b> — histamine-2 receptor antagonist</div><div><b>HBV / HCV</b> — hepatitis B / C virus</div><div><b>HBeAg</b> — hepatitis B e antigen</div><div><b>LA</b> — Los Angeles (esophagitis grade)</div><div><b>MIC</b> — minimum inhibitory concentration</div><div><b>NA</b> — nucleos(t)ide analog</div><div><b>NS3/4A, NS5A, NS5B</b> — hepatitis C nonstructural proteins (protease, replication complex, polymerase)</div><div><b>NSAID</b> — nonsteroidal anti-inflammatory drug</div><div><b>P-CAB</b> — potassium-competitive acid blocker</div><div><b>P-gp</b> — P-glycoprotein</div><div><b>PG</b> — prostaglandin</div><div><b>PPI</b> — proton pump inhibitor</div><div><b>QID / TID / BID</b> — four / three / two times daily</div><div><b>RdRp</b> — RNA-dependent RNA polymerase</div><div><b>SVR12</b> — sustained virologic response 12 weeks after treatment</div><div><b>TAF / TDF</b> — tenofovir alafenamide / disoproxil fumarate</div><div><b>cccDNA</b> — covalently closed circular DNA</div></div></div></section>
+<footer>GI II · Exam 1 · Pharm Bucket Cheat Sheet</footer></div>
+<script>
+(function(){var b=document.getElementById('sidenavToggle'),p=document.getElementById('sidenavPanel');if(!b||!p)return;
+b.addEventListener('click',function(e){e.stopPropagation();p.classList.toggle('open');});
+p.addEventListener('click',function(e){if(e.target.tagName==='A')p.classList.remove('open');});
+document.addEventListener('click',function(e){if(!p.contains(e.target)&&e.target!==b)p.classList.remove('open');});})();
+</script></body></html>
